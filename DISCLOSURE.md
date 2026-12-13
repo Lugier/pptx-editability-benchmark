@@ -2,9 +2,7 @@
 
 ## Maintainer & Commercial Relationship
 
-The open-source package `pptx-editability-audit` (Python PyPI / CLI / Research MCP), `pptx-editability-audit` (npm), and the initial `Mobility 2035` benchmark dataset were authored and open-sourced under the MIT license by **[Slaide](https://www.slaide.de/editable-powerpoint-export-benchmark)** (`slaide.de`) alongside public benchmark publication on `best-ai-presentation-maker.com`, GitHub (`Lugier/pptx-editability-benchmark`), and the Hugging Face organization `best-ai-presentation-makers`.
-
-**This is NOT an independent non-profit laboratory.** Where platform metadata fields historically displayed `Non-Profit` or generic neutrality wording, we explicitly clarify here and across all repository cards that the project originates from a commercial participant (`Slaide`).
+The open-source package `pptx-editability-audit` (Python PyPI / CLI / Research MCP), `pptx-editability-audit` (npm), and the initial `Mobility 2035` benchmark dataset originate from MIT-licensed tooling open-sourced by **[Slaide](https://www.slaide.de/editable-powerpoint-export-benchmark)** (`slaide.de`) alongside public benchmark publication on `best-ai-presentation-maker.com`, GitHub (`Lugier/pptx-editability-benchmark`), and the Hugging Face organization `best-ai-presentation-makers`.
 
 ## Structural Safeguards Against Bias (`v0.2` Redesign)
 
