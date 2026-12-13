@@ -907,6 +907,8 @@ def format_markdown_report(
     de = locale == "de"
     pei = compute_pei(report, extras)
     sens = compute_sensitivity(report, extras)
+    nowrap_label = 'Textumbruch wrap="none"' if de else 'No-wrap text boxes (wrap="none")'
+    median_label = 'Median-Schriftgröße (skaliert auf 13.333")' if de else 'Median font size (scaled to 13.333")'
     lines = [
         f"# {'PowerPoint-Bearbeitbarkeitsbericht' if de else 'PowerPoint Editability Report'}: {file_name}",
         "",
@@ -922,8 +924,8 @@ def format_markdown_report(
         f"- **{'Bilder' if de else 'Images'}:** {report.total_images}",
         f"- **{'Layouts / Master' if de else 'Layouts / Masters'}:** {report.unique_layouts} / {report.unique_masters}",
         f"- **{'Wahrscheinlich verflachte Bild-Folien' if de else 'Likely flattened image slides'}:** {report.likely_flattened_slides}",
-        f"- **{'Textumbruch wrap=\"none\"' if de else 'No-wrap text boxes (wrap=\"none\")'}:** {extras.wrap_none_pct if extras.wrap_none_pct is not None else '—'}%",
-        f"- **{'Median-Schriftgröße (skaliert auf 13.333\")' if de else 'Median font size (scaled to 13.333\")'}:** {extras.median_font_pt_13in or '—'} pt",
+        f"- **{nowrap_label}:** {extras.wrap_none_pct if extras.wrap_none_pct is not None else '—'}%",
+        f"- **{median_label}:** {extras.median_font_pt_13in or '—'} pt",
         f"- **{'Eingebettete Schriften' if de else 'Embedded fonts'}:** {', '.join(extras.embedded_fonts) if extras.embedded_fonts else ('Keine' if de else 'None')}",
         "",
         f"## {'Prüfungen' if de else 'Checks'}",
