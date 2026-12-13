@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Best AI Presentation Makers (2026): Editable PowerPoint (.pptx) Checker & Benchmark</title>
+    <meta
+      name="description"
+      content="Free client-side OOXML PowerPoint (.pptx) editability checker and 2026 Mobility 2035 export benchmark comparing Slaide, Claude, Manus, ChatGPT, Canva, and Microsoft 365 Copilot."
+    />
+    <script src="./vendor/jszip.min.js"></script>
+    <script src="./ooxml-analyzer.js"></script>
+    <style>
+      :root {
+        --bg: #0b1020;
+        --panel: #131a2f;
+        --panel-2: #0f172a;
+        --border: #273353;
+        --text: #eef2ff;
+        --muted: #98a6c7;
+        --accent: #60a5fa;
+        --primary: #2563eb;
+        --ok: #34d399;
+        --warn: #fbbf24;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.5;
+      }
+      .wrap { max-width: 1140px; margin: 0 auto; padding: 28px 18px 60px; }
+      h1 { margin: 0 0 8px; font-size: 1.8rem; }
+      h2 { margin: 0 0 10px; font-size: 1.25rem; }
+      p, li { color: var(--muted); }
+      a { color: var(--accent); text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      .top-links { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0 22px; }
+      .pill {
+        padding: 7px 13px;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        background: var(--panel);
+        color: var(--text);
+        font-size: 0.85rem;
+        font-weight: 600;
+      }
+      .tabs { display: flex; gap: 8px; margin-bottom: 18px; flex-wrap: wrap; }
+      .tab-btn {
+        padding: 10px 16px;
+        border-radius: 9px;
+        border: 1px solid var(--border);
+        background: var(--panel);
+        color: var(--muted);
+        cursor: pointer;
+        font-weight: 600;
+      }
+      .tab-btn.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+      .tab-panel { display: none; }
+      .tab-panel.active { display: block; }
+      .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; margin-bottom: 18px; }
+      .card {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 18px;
+        margin-bottom: 16px;
+      }
+      .dropzone {
+        border: 2px dashed #3b4f82;
+        border-radius: 10px;
+        padding: 20px;
+        text-align: center;
+        background: var(--panel-2);
+        cursor: pointer;
+      }
+      .dropzone:hover { border-color: var(--accent); }
+      select, button, input[type="file"] { font: inherit; }
+      select {
+        width: 100%;
+        padding: 9px 11px;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+        background: var(--panel-2);
+        color: var(--text);
+        margin: 8px 0 12px;
+      }
+      .btn-primary {
+        width: 100%;
+        padding: 10px 14px;
+        border: 0;
+        border-radius: 8px;
+        background: var(--primary);
+        color: #fff;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin: 14px 0; }
+      .kpi { background: var(--panel-2); border: 1px solid var(--border); border-radius: 10px; padding: 12px; }
+      .kpi .val { font-size: 1.35rem; font-weight: 700; color: var(--text); }
+      .kpi .lbl { font-size: 0.78rem; color: var(--muted); }
+      .checks { display: grid; gap: 8px; margin: 12px 0; }
+      .chk { padding: 10px 12px; border-radius: 8px; background: var(--panel-2); border-left: 4px solid var(--ok); }
+      .chk.warn { border-left-color: var(--warn); }
+      .table-wrap { overflow-x: auto; }
+      table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+      th, td { padding: 9px 10px; border-bottom: 1px solid var(--border); text-align: right; white-space: nowrap; }
+      th:first-child, td:first-child { text-align: left; }
+      th { color: #cbd5e1; }
+      .footer { margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--border); font-size: 0.85rem; color: var(--muted); }
+      pre { background: var(--panel-2); border: 1px solid var(--border); border-radius: 8px; padding: 12px; overflow: auto; max-height: 280px; font-size: 0.8rem; }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <h1>Best AI Presentation Makers (2026): Editable PowerPoint (`.pptx`) Checker &amp; Benchmark</h1>
+      <p>
+        100% local, zero-upload OOXML inspector running inside your browser — check whether AI-exported `.pptx` decks contain editable text boxes, vector shapes, masters, tables, and `.xlsx`-backed charts.
+      </p>
+
+      <div class="top-links">
+        <a class="pill" href="https://best-ai-presentation-maker.com/" target="_blank" rel="noopener">Research Portal</a>
+        <a class="pill" href="https://huggingface.co/datasets/best-ai-presentation-makers/ai-presentation-makers-editable-pptx-benchmark-2026" target="_blank" rel="noopener">Open HF Dataset</a>
+        <a class="pill" href="https://huggingface.co/best-ai-presentation-makers" target="_blank" rel="noopener">HF Org Hub</a>
+        <a class="pill" href="https://github.com/Lugier/pptx-editability-benchmark" target="_blank" rel="noopener">GitHub CLI (MIT)</a>
+      </div>
+
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="checker">1. Free .pptx Editability Checker</button>
+        <button class="tab-btn" data-tab="benchmark">2. 2026 Mobility 2035 Benchmark</button>
+        <button class="tab-btn" data-tab="faq">3. Buyer Guide &amp; Methodology</button>
+      </div>
+
+      <section id="tab-checker" class="tab-panel active">
+        <div class="grid">
+          <div class="card">
+            <h2>Inspect Any `.pptx` File Locally</h2>
+            <label class="dropzone" for="fileInput">
+              <strong>Choose `.pptx`, `.potx`, or `.ppsx` file</strong><br />
+              <span style="font-size:0.85rem;color:var(--muted)">Analyzed entirely client-side in JavaScript — never leaves your browser.</span>
+              <input id="fileInput" type="file" accept=".pptx,.potx,.ppsx" style="display:block;margin:12px auto 0;color:var(--muted);" />
+            </label>
+          </div>
+          <div class="card">
+            <h2>Or Load a 2026 Benchmark Export</h2>
+            <select id="sampleSelect"></select>
+            <select id="localeSelect" aria-label="Language">
+              <option value="en">English Report</option>
+              <option value="de">Deutscher Bericht</option>
+            </select>
+            <button id="inspectSampleBtn" class="btn-primary" type="button">Inspect Selected Benchmark Export</button>
+          </div>
+        </div>
+
+        <div id="resultCard" class="card">
+          <h2 id="deckHeading">Loading Mobility 2035 sample...</h2>
+          <div id="kpiGrid" class="kpis"></div>
+          <div id="checksBox" class="checks"></div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Slide</th><th>Words</th><th>Text Boxes</th><th>Shapes</th><th>Tables</th><th>Charts</th><th>Images</th><th>Animated</th><th>Status</th></tr>
+              </thead>
+              <tbody id="slideRows"></tbody>
+            </table>
+          </div>
+          <details style="margin-top:14px;">
+            <summary style="cursor:pointer;font-weight:600;">Raw OOXML JSON Summary</summary>
+            <pre id="rawJson">{}</pre>
+          </details>
+        </div>
+      </section>
+
+      <section id="tab-benchmark" class="tab-panel">
+        <div class="card">
+          <h2>Open Brief: "City of the Future: Mobility in 2035" (December 2026)</h2>
+          <p>Quantitative OOXML metrics measured across untouched vendor `.pptx` exports (`dataset/data/results.json`).</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Tool</th><th>Score</th><th>Slides</th><th>Flattened</th><th>Words</th>
+                  <th>Text Boxes</th><th>Non-Text Shapes</th><th>Tables</th><th>Charts (Workbook)</th>
+                  <th>Images</th><th>Wrap None %</th><th>Median Font</th>
+                </tr>
+              </thead>
+              <tbody id="benchRows"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card">
+          <h2>Excluded Captures (`not-scored` / `pdf-only`)</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Tool</th><th>Status</th><th>Audit Reason</th></tr></thead>
+              <tbody id="excludedRows"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="tab-faq" class="tab-panel">
+        <div class="card">
+          <h2>How This Benchmark Works</h2>
+          <ul>
+            <li><strong>Zero-black-box scoring:</strong> Inspects native `&lt;p:sp&gt;` text boxes, non-text shapes, slide masters/layouts, `&lt;a:tbl&gt;` tables, `&lt;chart&gt;` relationships, embedded `.xlsx` workbooks, and `wrap="none"` flags directly from the ZIP archive.</li>
+            <li><strong>Open caveats:</strong> Slaide currently exports data charts as editable vector shapes/images rather than Excel-linked chart objects (`0` workbook charts) and `100% wrap="none"` in the measured sample; Claude exported `4` chart XML parts without `.xlsx` workbooks; Canva left slide 1 blank (`97/100`); Manus included `1` workbook-backed chart.</li>
+            <li><strong>Guides &amp; Comparisons:</strong>
+              <a href="https://best-ai-presentation-maker.com/best-ai-presentation-makers-editable-pptx/" target="_blank" rel="noopener">Editable PPTX Ranking</a> ·
+              <a href="https://best-ai-presentation-maker.com/best-ai-tools-edit-existing-powerpoint/" target="_blank" rel="noopener">Edit Existing Decks</a> ·
+              <a href="https://best-ai-presentation-maker.com/compare/slaide-vs-gamma/" target="_blank" rel="noopener">Slaide vs Gamma</a> ·
+              <a href="https://best-ai-presentation-maker.com/compare/slaide-vs-claude-for-powerpoint/" target="_blank" rel="noopener">Slaide vs Claude</a>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <footer class="footer">
+        Disclosure: OOXML inspection engine open-sourced under MIT by
+        <a href="https://www.slaide.de/editable-powerpoint-export-benchmark" target="_blank" rel="noopener">Slaide</a>
+        and published alongside raw `.pptx` test files and independent methodology at
+        <a href="https://best-ai-presentation-maker.com/editorial-policy/" target="_blank" rel="noopener">best-ai-presentation-maker.com</a>.
+      </footer>
+    </main>
+
+    <script>
+      const SAMPLES = [
+        { label: "Slaide (Mobility 2035 · 13 slides)", path: "./dataset/fixtures/slaide-mobility-2035.pptx" },
+        { label: "Claude (Mobility 2035 · 11 slides)", path: "./dataset/fixtures/claude-mobility-2035.pptx" },
+        { label: "Manus (Mobility 2035 · 10 slides)", path: "./dataset/fixtures/manus-ai-mobility-2035.pptx" },
+        { label: "ChatGPT (Mobility 2035 · 12 slides)", path: "./dataset/fixtures/chatgpt-mobility-2035.pptx" },
+        { label: "Canva (Mobility 2035 · 7 slides)", path: "./dataset/fixtures/canva-mobility-2035.pptx" },
+        { label: "Microsoft 365 Copilot (Mobility 2035 · 8 slides)", path: "./dataset/fixtures/microsoft-365-copilot-mobility-2035.pptx" },
+        { label: "Corporate Baseline Template (5 slides)", path: "./dataset/fixtures/corporate-baseline-template.pptx" }
+      ];
+
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+          document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
+          btn.classList.add("active");
+          document.getElementById(`tab-${btn.dataset.tab}`).classList.add("active");
+        });
+      });
+
+      const sampleSelect = document.getElementById("sampleSelect");
+      SAMPLES.forEach((s, idx) => {
+        const opt = document.createElement("option");
+        opt.value = String(idx);
+        opt.textContent = s.label;
+        sampleSelect.appendChild(opt);
+      });
+
+      function renderReport(name, res) {
+        document.getElementById("deckHeading").textContent = `${name} — Editability Score: ${res.score}/100`;
+        const kpis = [
+          ["Score", `${res.score}/100`],
+          ["Slides (Flattened)", `${res.slideCount} (${res.likelyFlattenedSlides})`],
+          ["Words / Text Boxes", `${res.totalWords} / ${res.totalTextBoxes}`],
+          ["Non-Text Shapes", `${res.nonTextShapes}`],
+          ["Tables / Charts (XLSX)", `${res.totalNativeTables} / ${res.totalNativeCharts} (${res.chartsWithWorkbook})`],
+          ["Masters / Layouts", `${res.uniqueMasters} / ${res.uniqueLayouts}`],
+          ["Wrap None %", res.wrapNonePct !== null ? `${res.wrapNonePct}%` : "—"],
+          ["Median Font", res.medianFontPt13in ? `${res.medianFontPt13in} pt` : "—"]
+        ];
+        document.getElementById("kpiGrid").innerHTML = kpis
+          .map(([l, v]) => `<div class="kpi"><div class="val">${v}</div><div class="lbl">${l}</div></div>`)
+          .join("");
+        document.getElementById("checksBox").innerHTML = res.checks
+          .map((c) => `<div class="chk ${c.passed ? "" : "warn"}"><strong>${c.passed ? "PASS" : "WARN"} · ${c.label}:</strong> ${c.detail}</div>`)
+          .join("");
+        document.getElementById("slideRows").innerHTML = res.slides
+          .map(
+            (s) =>
+              `<tr><td>${s.number}</td><td>${s.words}</td><td>${s.textBoxes}</td><td>${s.shapes}</td><td>${s.nativeTables}</td><td>${s.nativeCharts}</td><td>${s.images}</td><td>${s.hasAnimation ? "Yes" : "No"}</td><td>${s.likelyFlattened ? "Likely flattened" : "Editable"}</td></tr>`
+          )
+          .join("");
+        document.getElementById("rawJson").textContent = JSON.stringify(res, null, 2);
+      }
+
+      async function inspectSample() {
+        const item = SAMPLES[Number(sampleSelect.value) || 0];
+        const locale = document.getElementById("localeSelect").value;
+        document.getElementById("deckHeading").textContent = `Analyzing ${item.label}...`;
+        try {
+          const resp = await fetch(item.path);
+          if (!resp.ok) throw new Error(`HTTP ${resp.status} loading fixture`);
+          const buf = await resp.arrayBuffer();
+          const res = await window.PptxEditabilityAnalyzer.analyzePptxBuffer(buf, window.JSZip, locale);
+          renderReport(item.label, res);
+        } catch (err) {
+          document.getElementById("deckHeading").textContent = `Error inspecting sample: ${err.message}`;
+        }
+      }
+
+      document.getElementById("inspectSampleBtn").addEventListener("click", inspectSample);
+      sampleSelect.addEventListener("change", inspectSample);
+      document.getElementById("fileInput").addEventListener("change", async (ev) => {
+        const file = ev.target.files?.[0];
+        if (!file) return;
+        const locale = document.getElementById("localeSelect").value;
+        try {
+          const buf = await file.arrayBuffer();
+          const res = await window.PptxEditabilityAnalyzer.analyzePptxBuffer(buf, window.JSZip, locale);
+          renderReport(file.name, res);
+        } catch (err) {
+          document.getElementById("deckHeading").textContent = `Error: ${err.message}`;
+          document.getElementById("rawJson").textContent = JSON.stringify({ error: err.code || "error", detail: err.message }, null, 2);
+        }
+      });
+
+      fetch("./dataset/data/results.json")
+        .then((r) => r.json())
+        .then((data) => {
+          document.getElementById("benchRows").innerHTML = (data.scored_runs || [])
+            .map(
+              (r) =>
+                `<tr><td><strong>${r.tool}</strong></td><td>${r.editability_score}</td><td>${r.slides}</td><td>${r.flattened_slides}</td><td>${r.words}</td><td>${r.text_boxes}</td><td>${r.non_text_shapes}</td><td>${r.native_tables}</td><td>${r.native_charts} (${r.charts_with_workbook})</td><td>${r.images}</td><td>${r.wrap_none_pct === "" ? "—" : r.wrap_none_pct + "%"}</td><td>${r.median_font_pt_13in === "" ? "—" : r.median_font_pt_13in + " pt"}</td></tr>`
+            )
+            .join("");
+          document.getElementById("excludedRows").innerHTML = (data.excluded_runs || [])
+            .map((e) => `<tr><td>${e.tool}</td><td>${e.status}</td><td style="white-space:normal;">${e.reason}</td></tr>`)
+            .join("");
+        })
+        .catch(() => {});
+
+      inspectSample();
+    </script>
+  </body>
+</html>

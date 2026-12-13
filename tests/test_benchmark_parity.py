@@ -168,3 +168,32 @@ def test_gradio_app_handlers_and_samples(tmp_path: Path) -> None:
     assert err_rows == []
     assert json.loads(err_json)["error"] == "not-pptx"
 
+
+def test_static_space_js_analyzer_parity() -> None:
+    node_script = """
+    const fs = require("fs");
+    const path = require("path");
+    const JSZip = require("./hf/static-checker-space/vendor/jszip.min.js");
+    const { analyzePptxBuffer } = require("./hf/static-checker-space/ooxml-analyzer.js");
+    const data = JSON.parse(fs.readFileSync("./dataset/data/results.json", "utf8"));
+    (async () => {
+      for (const row of data.scored_runs) {
+        const buf = fs.readFileSync(path.join("./dataset", row.fixture_file));
+        const res = await analyzePptxBuffer(buf, JSZip, "en");
+        if (res.score !== row.editability_score) throw new Error(row.slug + " score mismatch: " + res.score);
+        if (res.slideCount !== row.slides) throw new Error(row.slug + " slides mismatch");
+        if (res.totalWords !== row.words) throw new Error(row.slug + " words mismatch");
+        if (res.totalTextBoxes !== row.text_boxes) throw new Error(row.slug + " textBoxes mismatch");
+        if (res.nonTextShapes !== row.non_text_shapes) throw new Error(row.slug + " nonTextShapes mismatch");
+        if (res.totalNativeTables !== row.native_tables) throw new Error(row.slug + " tables mismatch");
+        if (res.totalNativeCharts !== row.native_charts) throw new Error(row.slug + " charts mismatch");
+        if (res.chartsWithWorkbook !== row.charts_with_workbook) throw new Error(row.slug + " workbooks mismatch");
+        if (res.totalImages !== row.images) throw new Error(row.slug + " images mismatch");
+      }
+      console.log("JS_PARITY_OK", data.scored_runs.length);
+    })();
+    """
+    out = subprocess.run(["node", "-e", node_script], cwd=ROOT, capture_output=True, text=True, check=True)
+    assert "JS_PARITY_OK 7" in out.stdout
+
+

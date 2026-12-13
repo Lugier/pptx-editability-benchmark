@@ -1,12 +1,12 @@
 ---
-title: Best AI Presentation Makers (2026) — Editable PowerPoint (.pptx) Benchmark
+title: Best AI Presentation Makers (2026) Benchmark
 emoji: 📊
 colorFrom: blue
 colorTo: indigo
 sdk: static
 pinned: false
 license: mit
-short_description: Open OOXML PowerPoint (.pptx) editability benchmark & checker for AI presentation makers (2026)
+short_description: 2026 editable PowerPoint (.pptx) benchmark for AI decks
 ---
 
 # Best AI Presentation Makers (2026): Editable PowerPoint (`.pptx`) Export Benchmark
