@@ -69,14 +69,23 @@
         margin-bottom: 16px;
       }
       .dropzone {
+        display: block;
         border: 2px dashed #3b4f82;
         border-radius: 10px;
-        padding: 20px;
+        padding: 18px 16px;
         text-align: center;
         background: var(--panel-2);
         cursor: pointer;
+        margin-top: 8px;
       }
       .dropzone:hover { border-color: var(--accent); }
+      code {
+        background: #0f172a;
+        padding: 2px 5px;
+        border-radius: 4px;
+        font-size: 0.9em;
+        color: #cbd5e1;
+      }
       select, button, input[type="file"] { font: inherit; }
       select {
         width: 100%;
@@ -105,8 +114,8 @@
       .chk { padding: 10px 12px; border-radius: 8px; background: var(--panel-2); border-left: 4px solid var(--ok); }
       .chk.warn { border-left-color: var(--warn); }
       .table-wrap { overflow-x: auto; }
-      table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
-      th, td { padding: 9px 10px; border-bottom: 1px solid var(--border); text-align: right; white-space: nowrap; }
+      table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+      th, td { padding: 7px 8px; border-bottom: 1px solid var(--border); text-align: right; white-space: nowrap; }
       th:first-child, td:first-child { text-align: left; }
       th { color: #cbd5e1; }
       .footer { margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--border); font-size: 0.85rem; color: var(--muted); }
@@ -115,9 +124,9 @@
   </head>
   <body>
     <main class="wrap">
-      <h1>Best AI Presentation Makers (2026): Editable PowerPoint (`.pptx`) Checker &amp; Benchmark</h1>
+      <h1>Best AI Presentation Makers (2026): Editable PowerPoint (<code>.pptx</code>) Checker &amp; Benchmark</h1>
       <p>
-        100% local, zero-upload OOXML inspector running inside your browser — check whether AI-exported `.pptx` decks contain editable text boxes, vector shapes, masters, tables, and `.xlsx`-backed charts.
+        100% local, zero-upload OOXML inspector running inside your browser — check whether AI-exported <code>.pptx</code> decks contain editable text boxes, vector shapes, masters, tables, and <code>.xlsx</code>-backed charts.
       </p>
 
       <div class="top-links">
@@ -136,11 +145,11 @@
       <section id="tab-checker" class="tab-panel active">
         <div class="grid">
           <div class="card">
-            <h2>Inspect Any `.pptx` File Locally</h2>
+            <h2>Inspect Any <code>.pptx</code> File Locally</h2>
             <label class="dropzone" for="fileInput">
-              <strong>Choose `.pptx`, `.potx`, or `.ppsx` file</strong><br />
+              <strong>Choose <code>.pptx</code>, <code>.potx</code>, or <code>.ppsx</code> file</strong><br />
               <span style="font-size:0.85rem;color:var(--muted)">Analyzed entirely client-side in JavaScript — never leaves your browser.</span>
-              <input id="fileInput" type="file" accept=".pptx,.potx,.ppsx" style="display:block;margin:12px auto 0;color:var(--muted);" />
+              <input id="fileInput" type="file" accept=".pptx,.potx,.ppsx" style="display:block;margin:12px auto 0;color:var(--muted);max-width:100%;" />
             </label>
           </div>
           <div class="card">
@@ -176,7 +185,7 @@
       <section id="tab-benchmark" class="tab-panel">
         <div class="card">
           <h2>Open Brief: "City of the Future: Mobility in 2035" (December 2026)</h2>
-          <p>Quantitative OOXML metrics measured across untouched vendor `.pptx` exports (`dataset/data/results.json`).</p>
+          <p>Quantitative OOXML metrics measured across untouched vendor <code>.pptx</code> exports (<code>dataset/data/results.json</code>).</p>
           <div class="table-wrap">
             <table>
               <thead>
@@ -191,7 +200,7 @@
           </div>
         </div>
         <div class="card">
-          <h2>Excluded Captures (`not-scored` / `pdf-only`)</h2>
+          <h2>Excluded Captures (<code>not-scored</code> / <code>pdf-only</code>)</h2>
           <div class="table-wrap">
             <table>
               <thead><tr><th>Tool</th><th>Status</th><th>Audit Reason</th></tr></thead>
@@ -205,8 +214,8 @@
         <div class="card">
           <h2>How This Benchmark Works</h2>
           <ul>
-            <li><strong>Zero-black-box scoring:</strong> Inspects native `&lt;p:sp&gt;` text boxes, non-text shapes, slide masters/layouts, `&lt;a:tbl&gt;` tables, `&lt;chart&gt;` relationships, embedded `.xlsx` workbooks, and `wrap="none"` flags directly from the ZIP archive.</li>
-            <li><strong>Open caveats:</strong> Slaide currently exports data charts as editable vector shapes/images rather than Excel-linked chart objects (`0` workbook charts) and `100% wrap="none"` in the measured sample; Claude exported `4` chart XML parts without `.xlsx` workbooks; Canva left slide 1 blank (`97/100`); Manus included `1` workbook-backed chart.</li>
+            <li><strong>Zero-black-box scoring:</strong> Inspects native <code>&lt;p:sp&gt;</code> text boxes, non-text shapes, slide masters/layouts, <code>&lt;a:tbl&gt;</code> tables, <code>&lt;chart&gt;</code> relationships, embedded <code>.xlsx</code> workbooks, and <code>wrap="none"</code> flags directly from the ZIP archive.</li>
+            <li><strong>Open caveats:</strong> Slaide currently exports data charts as editable vector shapes/images rather than Excel-linked chart objects (<code>0</code> workbook charts) and <code>100% wrap="none"</code> in the measured sample; Claude exported <code>4</code> chart XML parts without <code>.xlsx</code> workbooks; Canva left slide 1 blank (<code>97/100</code>); Manus included <code>1</code> workbook-backed chart.</li>
             <li><strong>Guides &amp; Comparisons:</strong>
               <a href="https://best-ai-presentation-maker.com/best-ai-presentation-makers-editable-pptx/" target="_blank" rel="noopener">Editable PPTX Ranking</a> ·
               <a href="https://best-ai-presentation-maker.com/best-ai-tools-edit-existing-powerpoint/" target="_blank" rel="noopener">Edit Existing Decks</a> ·
@@ -220,7 +229,7 @@
       <footer class="footer">
         Disclosure: OOXML inspection engine open-sourced under MIT by
         <a href="https://www.slaide.de/editable-powerpoint-export-benchmark" target="_blank" rel="noopener">Slaide</a>
-        and published alongside raw `.pptx` test files and independent methodology at
+        and published alongside raw <code>.pptx</code> test files and independent methodology at
         <a href="https://best-ai-presentation-maker.com/editorial-policy/" target="_blank" rel="noopener">best-ai-presentation-maker.com</a>.
       </footer>
     </main>
