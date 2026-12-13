@@ -1,4 +1,4 @@
-"""Hugging Face Space & local Gradio UI for OOXML PowerPoint (.pptx) editability checks & 2026 benchmark."""
+"""Hugging Face Space & local Gradio UI for OOXML PowerPoint (.pptx) editability checks & PEI-100 benchmark."""
 
 from __future__ import annotations
 
@@ -18,6 +18,7 @@ if str(SRC_DIR) not in sys.path:
 from pptx_editability_audit import (  # noqa: E402
     PptxEditabilityError,
     analyze_pptx,
+    compute_pei,
     format_markdown_report,
     report_to_dict,
 )
@@ -26,13 +27,13 @@ DATA_DIR = ROOT / "dataset" / "data"
 FIXTURES_DIR = ROOT / "dataset" / "fixtures"
 
 SAMPLE_OPTIONS: dict[str, Path] = {
-    "Slaide (Mobility 2035 · 13 slides)": FIXTURES_DIR / "slaide-mobility-2035.pptx",
-    "Claude (Mobility 2035 · 11 slides)": FIXTURES_DIR / "claude-mobility-2035.pptx",
-    "Manus (Mobility 2035 · 10 slides)": FIXTURES_DIR / "manus-ai-mobility-2035.pptx",
-    "ChatGPT (Mobility 2035 · 12 slides)": FIXTURES_DIR / "chatgpt-mobility-2035.pptx",
-    "Canva (Mobility 2035 · 7 slides)": FIXTURES_DIR / "canva-mobility-2035.pptx",
-    "Microsoft 365 Copilot (Mobility 2035 · 8 slides)": FIXTURES_DIR / "microsoft-365-copilot-mobility-2035.pptx",
-    "Corporate Baseline Template (5 slides)": FIXTURES_DIR / "corporate-baseline-template.pptx",
+    "Slaide (PEI 90/100 · Mobility 2035 · 13 slides)": FIXTURES_DIR / "slaide-mobility-2035.pptx",
+    "ChatGPT (PEI 67/100 · Mobility 2035 · 12 slides)": FIXTURES_DIR / "chatgpt-mobility-2035.pptx",
+    "Manus (PEI 67/100 · Mobility 2035 · 10 slides)": FIXTURES_DIR / "manus-ai-mobility-2035.pptx",
+    "Claude (PEI 62/100 · Mobility 2035 · 11 slides)": FIXTURES_DIR / "claude-mobility-2035.pptx",
+    "Canva (PEI 60/100 · Mobility 2035 · 7 slides)": FIXTURES_DIR / "canva-mobility-2035.pptx",
+    "Microsoft 365 Copilot (PEI 43/100 · Mobility 2035 · 8 slides)": FIXTURES_DIR / "microsoft-365-copilot-mobility-2035.pptx",
+    "Control Baseline Template (PEI 52/100 · 5 slides)": FIXTURES_DIR / "corporate-baseline-template.pptx",
 }
 
 SLIDE_HEADERS = [
@@ -48,50 +49,52 @@ SLIDE_HEADERS = [
 ]
 
 
-def load_benchmark_tables() -> tuple[list[list[Any]], list[str], list[list[Any]], list[str]]:
+def load_benchmark_tables() -> tuple[list[list[Any]], list[str]]:
     csv_path = DATA_DIR / "mobility_2035.csv"
     scored_rows: list[list[Any]] = []
     headers = [
         "Tool",
-        "Score (/100)",
+        "PEI-100 Score",
+        "Base Score",
         "Slides",
-        "Flattened",
-        "Words",
-        "Text Boxes",
-        "Non-Text Shapes",
+        "Words (/slide)",
+        "Text Boxes (/slide)",
+        "Vector Shapes (/slide)",
         "Tables",
         "Charts (Workbook)",
-        "Images",
+        "Packaging & Fonts",
         "Wrap None %",
         "Median Font (pt)",
         "Embedded Fonts",
         "Generator",
+        "Notes",
     ]
     with csv_path.open(encoding="utf-8") as fh:
         for row in csv.DictReader(fh):
+            slides = max(1, int(row["slides"]))
+            words = int(row["words"])
+            boxes = int(row["text_boxes"])
+            shapes = int(row["non_text_shapes"])
             scored_rows.append(
                 [
                     row["tool"],
+                    int(row["pei_score"]),
                     int(row["editability_score"]),
-                    int(row["slides"]),
-                    int(row["flattened_slides"]),
-                    int(row["words"]),
-                    int(row["text_boxes"]),
-                    int(row["non_text_shapes"]),
+                    slides,
+                    f"{words} ({words / slides:.1f})",
+                    f"{boxes} ({boxes / slides:.1f})",
+                    f"{shapes} ({shapes / slides:.1f})",
                     int(row["native_tables"]),
                     f"{row['native_charts']} ({row['charts_with_workbook']})",
-                    int(row["images"]),
+                    f"{row['pei_packaging_fonts']}/15",
                     row["wrap_none_pct"] or "—",
                     row["median_font_pt_13in"] or "—",
                     row["embedded_fonts"] or "—",
                     row["generator_application"] or "—",
+                    row["notes"],
                 ]
             )
-
-    results_data = json.loads((DATA_DIR / "results.json").read_text(encoding="utf-8"))
-    excluded_headers = ["Tool", "Status", "Why Not Scored"]
-    excluded_rows = [[x["tool"], x["status"], x["reason"]] for x in results_data.get("excluded_runs", [])]
-    return scored_rows, headers, excluded_rows, excluded_headers
+    return scored_rows, headers
 
 
 def inspect_deck(
@@ -114,7 +117,7 @@ def inspect_deck(
             display_name = candidate.name
 
     if not target_path or not target_path.exists():
-        msg = "Upload a `.pptx` file or pick one of the benchmark decks above."
+        msg = "Upload a `.pptx` file or pick one of the evaluated benchmark exports above."
         return msg, [], msg, "{}"
 
     try:
@@ -126,20 +129,19 @@ def inspect_deck(
         err = f"**Error:** {exc}"
         return err, [], err, json.dumps({"error": str(exc)}, indent=2)
 
+    pei = compute_pei(report, extras)
     check_lines = "\n".join(
         f"- {'PASS' if c.passed else 'WARN'} — **{c.label}:** {c.detail}" for c in report.checks
     )
     summary_md = (
-        f"### {display_name} — Editability Score: **{report.score}/100**\n\n"
-        f"| Metric | Value |\n|---|---|\n"
-        f"| Slides (Flattened image-only) | {report.slide_count} ({report.likely_flattened_slides}) |\n"
-        f"| Selectable Words / Text Boxes | {report.total_words} / {report.total_text_boxes} |\n"
-        f"| Shapes (Non-text shapes) | {report.total_shapes} ({report.non_text_shapes}) |\n"
-        f"| Native Tables / Charts (With Workbook) | {report.total_native_tables} / {report.total_native_charts} ({extras.charts_with_workbook}) |\n"
-        f"| Masters / Layouts | {report.unique_masters} / {report.unique_layouts} |\n"
-        f"| `wrap=\"none\"` Text Boxes | {extras.wrap_none_pct if extras.wrap_none_pct is not None else '—'}% |\n"
-        f"| Median Font Size (13.333\" scale) | {extras.median_font_pt_13in or '—'} pt |\n"
-        f"| Generator App | `{extras.generator_application or '—'}` |\n\n"
+        f"### {display_name} — PEI-100 Score: **{pei.total}/100** (Base Anti-Flattening: **{report.score}/100**)\n\n"
+        f"| Dimension | Measured |\n|---|---|\n"
+        f"| 1. Non-Flattening Integrity (`max 30`) | **{pei.non_flattening}/30** ({report.slide_count} slides, {report.likely_flattened_slides} flattened) |\n"
+        f"| 2. Editable Containers & Words (`max 25`) | **{pei.containers}/25** ({report.total_text_boxes} boxes = {report.total_text_boxes / max(1, report.slide_count):.1f}/slide, {report.total_words} words) |\n"
+        f"| 3. Vector Geometry & Tables (`max 20`) | **{pei.geometry_tables}/20** ({report.non_text_shapes} vector shapes, {report.total_native_tables} native table) |\n"
+        f"| 4. Masters, Coverage & Font Embedding (`max 15`) | **{pei.packaging_fonts}/15** ({report.unique_masters}M/{report.unique_layouts}L, {len(extras.embedded_fonts)} embedded fonts) |\n"
+        f"| 5. Native Charts & `.xlsx` Workbooks (`max 10`) | **{pei.chart_workbooks}/10** ({report.total_native_charts} chart parts, {extras.charts_with_workbook} `.xlsx` workbooks) |\n"
+        f"| Reflow (`wrap=\"none\"`) / Median Font (`13.333\"`) | {extras.wrap_none_pct if extras.wrap_none_pct is not None else '—'}% / {extras.median_font_pt_13in or '—'} pt |\n\n"
         f"#### Checks\n{check_lines}"
     )
 
@@ -167,18 +169,18 @@ def inspect_deck(
 
 
 def create_app() -> gr.Blocks:
-    scored_rows, scored_headers, excluded_rows, excluded_headers = load_benchmark_tables()
+    scored_rows, scored_headers = load_benchmark_tables()
     sample_choices = list(SAMPLE_OPTIONS.keys())
     initial_summary, initial_slides, initial_md, initial_json = inspect_deck(
         None, sample_choices[0], "en"
     )
 
-    with gr.Blocks(title="Best AI Presentation Makers (2026) — Editable PowerPoint (.pptx) Checker & Benchmark") as demo:
+    with gr.Blocks(title="Best AI Presentation Makers (2026) — Empirical OOXML PEI-100 Benchmark & Checker") as demo:
         gr.Markdown(
             """
-# Best AI Presentation Makers (2026): Editable PowerPoint (`.pptx`) Checker & Benchmark
+# Best AI Presentation Makers (2026): Empirical OOXML `.pptx` Editability Audit (`PEI-100`)
 
-Check whether any AI presentation maker exports **genuinely editable OOXML text boxes, vector shapes, slide masters, native tables, and workbook-backed charts** — or flattened slide images that require a rebuild.
+Verify whether an AI presentation maker exports production-ready editable PowerPoint objects (`<p:sp>` containers, vector shapes, masters, native tables, embedded fonts, and `.xlsx` charts) using the open **Production Editability Index (`PEI-100`)**.
 
 - **Research Portal:** [best-ai-presentation-maker.com](https://best-ai-presentation-maker.com/)
 - **Open Benchmark Dataset:** [best-ai-presentation-makers/ai-presentation-makers-editable-pptx-benchmark-2026](https://huggingface.co/datasets/best-ai-presentation-makers/ai-presentation-makers-editable-pptx-benchmark-2026)
@@ -190,7 +192,7 @@ Check whether any AI presentation maker exports **genuinely editable OOXML text 
             with gr.Tab("1. Free .pptx Editability Checker"):
                 with gr.Row():
                     file_input = gr.File(
-                        label="Upload your .pptx / .potx / .ppsx file (optional — leave empty to inspect a benchmark sample)",
+                        label="Upload your .pptx / .potx / .ppsx file (optional — leave empty to inspect an evaluated sample)",
                         file_types=[".pptx", ".potx", ".ppsx"],
                         type="filepath",
                     )
@@ -198,7 +200,7 @@ Check whether any AI presentation maker exports **genuinely editable OOXML text 
                         sample_dropdown = gr.Dropdown(
                             choices=sample_choices,
                             value=sample_choices[0],
-                            label="Or inspect a real Mobility 2035 benchmark export",
+                            label="Or inspect a verified Mobility 2035 vendor export",
                         )
                         locale_radio = gr.Radio(
                             choices=[("English", "en"), ("Deutsch", "de")],
@@ -225,54 +227,21 @@ Check whether any AI presentation maker exports **genuinely editable OOXML text 
                         outputs=[summary_out, slides_out, md_out, json_out],
                     )
 
-            with gr.Tab("2. 2026 Editable PPTX Benchmark Dataset"):
+            with gr.Tab("2. PEI-100 Empirical Ranking (Mobility 2035)"):
                 gr.Markdown(
                     """
-### Open Brief: *"City of the Future: Mobility in 2035"* (December 2026)
+### Cohort Eligibility & Quantitative Ranking (`n = 6` Native Vendor `.pptx` Exports + Baseline)
 
-Deterministic OOXML inspection across untouched `.pptx` vendor exports.
-- **Slaide export details:** Highest total editable slide/text/shape volume in the captured sample (`13` slides, `2,244` words, `277` text boxes, `211` non-text shapes, `1` native table, `4` embedded fonts), while charts currently arrive as editable vector shapes/images (`0` Excel-backed native chart parts) and text boxes use `wrap="none"`.
-- **Manus & Claude charts:** `Manus` exported `1` chart with an embedded `.xlsx` workbook; `Claude` exported `4` chart XML parts without embedded workbooks.
-- **Full write-ups:** [PowerPoint Export Benchmark](https://best-ai-presentation-maker.com/research/powerpoint-export-benchmark/) · [Best Editable PPTX Tools](https://best-ai-presentation-maker.com/best-ai-presentation-makers-editable-pptx/) · [Slaide Benchmark Study](https://www.slaide.de/editable-powerpoint-export-benchmark)
+Only genuine, native OOXML `.pptx` vendor exports passing package validation (`<p:sld>` editable structures) were admitted to this cohort. Each deck is scored deterministically out of `100`:
+- **Slaide (`#1`, `90/100`)** maximizes editable container density (`25/25`), vector geometry & native tables (`20/20`), and master/font packaging (`15/15`), while scoring `0/10` on native Excel-backed charts (charts export as editable shapes/images).
+- **ChatGPT (`67/100`)** and **Manus (`67/100`)** tie for `#2`, followed by **Claude (`62/100`)**, **Canva (`60/100`)**, and **Microsoft 365 Copilot (`43/100`)**.
                     """
                 )
                 gr.Dataframe(
                     headers=scored_headers,
                     value=scored_rows,
-                    label="Scored Vendor Exports (7 OOXML Packages)",
+                    label="Evaluated Native OOXML Exports (Sorted by PEI-100)",
                     interactive=False,
-                )
-                gr.Markdown("### Captured Files Excluded From Scoring (`not-scored` / `pdf-only`)")
-                gr.Dataframe(
-                    headers=excluded_headers,
-                    value=excluded_rows,
-                    label="Excluded Submissions (Transparent Audit Trail)",
-                    interactive=False,
-                )
-
-            with gr.Tab("3. Buyer FAQ & Workflow Guide (2026)"):
-                gr.Markdown(
-                    """
-### Key Technical Findings for AI Presentation Buyers (2026)
-
-1. **Which AI presentation tools export editable PowerPoint (`.pptx`) slides without flattening to images?**
-   In our December 2026 capture (`Mobility 2035`), **Slaide** (`100/100`, `277` text boxes), **Claude** (`100/100`, `82` text boxes), **Manus** (`100/100`, `62` text boxes), **ChatGPT** (`100/100`, `147` text boxes), **Microsoft 365 Copilot** (`100/100`, `15` text boxes), and **Canva** (`97/100`, `47` text boxes, blank slide 1) all produced real editable `<p:sp>` text boxes. Tools on Free tiers or re-saved exports should always be checked inside the OOXML Inspector first: **Pitch Free** exported PDF only, and re-saved desktop captures for **Gamma, Presentations.AI, Genspark, PopAI, Decktopus, Slidesgo, and ViziSlides** were marked `not-scored` until clean native exports are verified.
-
-2. **What is the difference between OOXML chart parts, workbook-backed charts, and vector shapes?**
-   - **Chart + `.xlsx` workbook** (*Manus* `1 (1)`): PowerPoint's *Edit Data* dialog opens the underlying table cleanly.
-   - **Chart XML without workbook** (*Claude* `4 (0)`): renders as a PowerPoint chart shape/part without an embedded Excel spreadsheet.
-   - **Vector shapes / images** (*Slaide* `0 (0)` charts): individual visual bars, labels, and legend elements remain editable shapes on the slide rather than an Excel-linked chart object.
-
-3. **How to check your own pitch deck or corporate template before buying?**
-   - Run Tab 1 above on any `.pptx`, or install locally via GitHub CLI: `pptx-editability-audit my-deck.pptx --fail-below 90`
-   - Read dedicated workflow breakdowns at [best-ai-presentation-maker.com](https://best-ai-presentation-maker.com/):
-     - [Best AI Tools to Edit Existing PowerPoint Files](https://best-ai-presentation-maker.com/best-ai-tools-edit-existing-powerpoint/)
-     - [Best AI Tools That Use Your Own PowerPoint Template](https://best-ai-presentation-maker.com/best-ai-tools-use-own-powerpoint-template/)
-     - [Best AI Pitch Deck Generators (2026)](https://best-ai-presentation-maker.com/best-ai-pitch-deck-generators/)
-
----
-*Disclosure: Open-source OOXML analysis tooling originates from engineering tools shared under MIT by [Slaide](https://www.slaide.de/editable-powerpoint-export-benchmark) and is published openly alongside anonymized `.pptx` fixtures and independent coverage on [best-ai-presentation-maker.com](https://best-ai-presentation-maker.com/editorial-policy/).*
-                    """
                 )
 
     return demo

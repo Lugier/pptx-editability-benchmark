@@ -89,6 +89,7 @@ def main(argv: list[str] | None = None) -> int:
         buf = io.StringIO()
         fieldnames = [
             "file",
+            "pei_score",
             "editability_score",
             "slides",
             "flattened_slides",
@@ -113,10 +114,12 @@ def main(argv: list[str] | None = None) -> int:
         for rec in records:
             r = rec["report"]
             x = rec["extras"]
-            assert isinstance(r, dict) and isinstance(x, dict)
+            p = rec["pei"]
+            assert isinstance(r, dict) and isinstance(x, dict) and isinstance(p, dict)
             writer.writerow(
                 {
                     "file": rec["file"],
+                    "pei_score": p["total"],
                     "editability_score": r["score"],
                     "slides": r["slide_count"],
                     "flattened_slides": r["likely_flattened_slides"],

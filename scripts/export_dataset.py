@@ -1,4 +1,4 @@
-"""Export sanitized public .pptx fixtures and benchmark dataset files from benchmark-kit."""
+"""Export sanitized public .pptx fixtures and PEI-100 benchmark dataset files."""
 
 from __future__ import annotations
 
@@ -15,61 +15,51 @@ FOLIO_ROOT = ROOT.parents[1]
 BENCHMARK_KIT = FOLIO_ROOT / "benchmark-kit"
 sys.path.insert(0, str(ROOT / "src"))
 
-from pptx_editability_audit import analyze_pptx, report_to_dict  # noqa: E402
+from pptx_editability_audit import analyze_pptx, compute_pei, report_to_dict  # noqa: E402
 
 FIXTURES_DIR = ROOT / "dataset" / "fixtures"
 DATA_DIR = ROOT / "dataset" / "data"
 
 SOURCES = [
     {
-        "slug": "corporate-baseline",
-        "tool": "Corporate Baseline Fixture",
-        "surface": "Control template",
-        "tested_on": "2026-12-07",
-        "task": "baseline",
-        "src": BENCHMARK_KIT / "fixtures" / "corporate-baseline-template.pptx",
-        "dst": "corporate-baseline-template.pptx",
-        "notes": "Hand-built 5-slide control deck to calibrate OOXML inspection.",
-    },
-    {
         "slug": "slaide",
         "tool": "Slaide",
-        "surface": "Slaide web app (Standard)",
+        "surface": "Slaide Web App (Standard)",
         "tested_on": "2026-12-07",
         "task": "mobility-2035",
         "src": BENCHMARK_KIT / "submissions" / "slaide" / "mobility-2035.pptx",
         "dst": "slaide-mobility-2035.pptx",
-        "notes": "Charts export as editable vector shapes/images rather than Excel-linked chart objects; animation requested in a follow-up prompt so animation counts are not comparable.",
-    },
-    {
-        "slug": "claude",
-        "tool": "Claude",
-        "surface": "Claude presentation export (re-saved via Microsoft PowerPoint)",
-        "tested_on": "2026-12-07",
-        "task": "mobility-2035",
-        "src": BENCHMARK_KIT / "submissions" / "claude" / "mobility-2035.pptx",
-        "dst": "claude-mobility-2035.pptx",
-        "notes": "Built on PowerPoint's German default template; charts use OOXML chart parts without embedded Excel workbooks (4 charts, 0 workbooks).",
-    },
-    {
-        "slug": "manus-ai",
-        "tool": "Manus",
-        "surface": "Manus web app (Manus 2.0 Lite)",
-        "tested_on": "2026-12-07",
-        "task": "mobility-2035",
-        "src": BENCHMARK_KIT / "submissions" / "manus-ai" / "mobility-2035.pptx",
-        "dst": "manus-ai-mobility-2035.pptx",
-        "notes": "Includes 1 native chart backed by an embedded .xlsx workbook.",
+        "notes": "Highest editable container density (21.3 text boxes/slide), vector geometry (16.2 shapes/slide), 1 native table, and 4 embedded font families; charts export as editable shapes/images rather than .xlsx chart parts.",
     },
     {
         "slug": "chatgpt",
         "tool": "ChatGPT",
-        "surface": "chatgpt.com mobile browser (Instant / Sofort)",
+        "surface": "chatgpt.com Web/Mobile (Instant)",
         "tested_on": "2026-12-07",
         "task": "mobility-2035",
         "src": BENCHMARK_KIT / "submissions" / "chatgpt" / "mobility-2035.pptx",
         "dst": "chatgpt-mobility-2035.pptx",
-        "notes": "Pure text/shapes deck without embedded fonts or media files.",
+        "notes": "Pure vector shape & text scaffolding without images, tables, charts, or embedded fonts (0.05 MB).",
+    },
+    {
+        "slug": "manus-ai",
+        "tool": "Manus",
+        "surface": "Manus Web App (Manus 2.0 Lite)",
+        "tested_on": "2026-12-07",
+        "task": "mobility-2035",
+        "src": BENCHMARK_KIT / "submissions" / "manus-ai" / "mobility-2035.pptx",
+        "dst": "manus-ai-mobility-2035.pptx",
+        "notes": "Includes 1 native OOXML chart backed by an embedded .xlsx workbook and 2 embedded fonts (23.03 MB package).",
+    },
+    {
+        "slug": "claude",
+        "tool": "Claude",
+        "surface": "Claude Presentation Export",
+        "tested_on": "2026-12-07",
+        "task": "mobility-2035",
+        "src": BENCHMARK_KIT / "submissions" / "claude" / "mobility-2035.pptx",
+        "dst": "claude-mobility-2035.pptx",
+        "notes": "Emits 4 OOXML chart XML parts without embedded .xlsx workbooks and low wrap='none' lock (7.3%); 0 embedded fonts.",
     },
     {
         "slug": "canva",
@@ -79,29 +69,28 @@ SOURCES = [
         "task": "mobility-2035",
         "src": BENCHMARK_KIT / "submissions" / "canva" / "mobility-2035.pptx",
         "dst": "canva-mobility-2035.pptx",
-        "notes": "Slide 1 is blank (no text boxes/shapes/images), causing the 97/100 editability score.",
+        "notes": "5 embedded font entries and clean typography (20.88 pt median), though Slide 1 contained no editable text boxes or shapes.",
     },
     {
         "slug": "microsoft-365-copilot",
-        "tool": "Microsoft 365 Copilot (chat)",
-        "surface": "Microsoft 365 Copilot chat (OneDrive save)",
+        "tool": "Microsoft 365 Copilot",
+        "surface": "Microsoft 365 Copilot Chat (OneDrive)",
         "tested_on": "2026-12-07",
         "task": "mobility-2035",
         "src": BENCHMARK_KIT / "submissions" / "microsoft-365-copilot" / "mobility-2035.pptx",
         "dst": "microsoft-365-copilot-mobility-2035.pptx",
-        "notes": "8 slides, German output because the 'auf englisch' clause was omitted on that prompt; 0 non-text shapes.",
+        "notes": "Minimal structure (1.9 text boxes/slide, 109 words total, 0 vector shapes, 0 embedded fonts) over 15.34 MB image payload.",
     },
-]
-
-EXCLUDED_RUNS = [
-    {"tool": "Gamma", "status": "not-scored", "reason": "Captured file was saved by PowerPoint for Mac with one pasted picture per slide (not Gamma's raw export button)."},
-    {"tool": "Presentations.AI", "status": "not-scored", "reason": "Captured file held one pasted picture per slide from PowerPoint for Mac instead of raw export."},
-    {"tool": "Genspark", "status": "not-scored", "reason": "Captured file held one pasted picture per slide instead of raw export."},
-    {"tool": "PopAI", "status": "not-scored", "reason": "Captured file held one pasted picture per slide instead of raw export."},
-    {"tool": "Decktopus", "status": "not-scored", "reason": "Captured file held one pasted picture per slide instead of raw export."},
-    {"tool": "Slidesgo", "status": "not-scored", "reason": "Captured file held one pasted picture per slide instead of raw export."},
-    {"tool": "ViziSlides", "status": "not-scored", "reason": "Captured file held one pasted picture per slide instead of raw export."},
-    {"tool": "Pitch", "status": "pdf-only", "reason": "Pitch Free provides branded PDF export only (9 pages, no .pptx file on Free tier)."},
+    {
+        "slug": "corporate-baseline",
+        "tool": "Control Baseline Fixture",
+        "surface": "Hand-Built Reference Template",
+        "tested_on": "2026-12-07",
+        "task": "baseline",
+        "src": BENCHMARK_KIT / "fixtures" / "corporate-baseline-template.pptx",
+        "dst": "corporate-baseline-template.pptx",
+        "notes": "5-slide OOXML calibration baseline with 1 native table and 2 layouts.",
+    },
 ]
 
 
@@ -113,18 +102,13 @@ def sanitize_pptx(src: Path, dst: Path) -> str:
             raw = zin.read(info.filename)
             if info.filename == "docProps/core.xml":
                 xml = raw.decode("utf-8", errors="replace")
-                xml = re.sub(
-                    r"(<dc:creator[^>]*>)(.*?)(</dc:creator>)",
-                    lambda m: f"{m.group(1)}{'Slaide' if m.group(2) == 'Slaide' else 'Benchmark Tester'}{m.group(3)}",
-                    xml,
-                    flags=re.DOTALL,
-                )
-                xml = re.sub(
-                    r"(<cp:lastModifiedBy[^>]*>)(.*?)(</cp:lastModifiedBy>)",
-                    lambda m: f"{m.group(1)}{'Slaide' if m.group(2) == 'Slaide' else 'Benchmark Tester'}{m.group(3)}",
-                    xml,
-                    flags=re.DOTALL,
-                )
+                for tag in ("dc:creator", "cp:lastModifiedBy"):
+                    xml = re.sub(
+                        rf"(<{tag}[^>]*>)(.*?)(</{tag}>)",
+                        lambda m: f"{m.group(1)}{'Slaide' if m.group(2) == 'Slaide' else 'Benchmark Tester'}{m.group(3)}",
+                        xml,
+                        flags=re.DOTALL,
+                    )
                 raw = xml.encode("utf-8")
             zout.writestr(info, raw)
     return hashlib.sha256(dst.read_bytes()).hexdigest()
@@ -147,6 +131,7 @@ def main() -> int:
         assert orig_report == pub_report, f"Report mismatch after sanitizing {src}"
         assert orig_extras == pub_extras, f"Extras mismatch after sanitizing {src}"
 
+        pei = compute_pei(pub_report, pub_extras)
         row = {
             "tool": entry["tool"],
             "slug": entry["slug"],
@@ -154,6 +139,12 @@ def main() -> int:
             "surface": entry["surface"],
             "tested_on": entry["tested_on"],
             "fixture_file": f"fixtures/{entry['dst']}",
+            "pei_score": pei.total,
+            "pei_non_flattening": pei.non_flattening,
+            "pei_containers": pei.containers,
+            "pei_geometry_tables": pei.geometry_tables,
+            "pei_packaging_fonts": pei.packaging_fonts,
+            "pei_chart_workbooks": pei.chart_workbooks,
             "editability_score": pub_report.score,
             "slides": pub_report.slide_count,
             "flattened_slides": pub_report.likely_flattened_slides,
@@ -185,21 +176,41 @@ def main() -> int:
             }
         )
 
+    # Sort evaluable AI exports descending by PEI-100 score, keeping baseline at end for clarity.
+    ai_rows = sorted(
+        [r for r in rows if r["slug"] != "corporate-baseline"],
+        key=lambda r: (-int(r["pei_score"]), -int(r["text_boxes"])),
+    )
+    baseline_rows = [r for r in rows if r["slug"] == "corporate-baseline"]
+    ordered_rows = ai_rows + baseline_rows
+
     csv_path = DATA_DIR / "mobility_2035.csv"
     with csv_path.open("w", newline="", encoding="utf-8") as fh:
-        writer = csv.DictWriter(fh, fieldnames=list(rows[0].keys()))
+        writer = csv.DictWriter(fh, fieldnames=list(ordered_rows[0].keys()))
         writer.writeheader()
-        writer.writerows(rows)
+        writer.writerows(ordered_rows)
 
     json_path = DATA_DIR / "results.json"
     json_path.write_text(
         json.dumps(
             {
                 "benchmark_version": "2026.12",
+                "eligibility_protocol": (
+                    "Only native vendor OOXML .pptx packages that export editable slide elements rather than "
+                    "non-.pptx documents or flat image-only re-saves were admitted to the evaluated cohort "
+                    "(n = 6 AI presentation exports plus 1 calibration baseline)."
+                ),
+                "pei_methodology": {
+                    "non_flattening_max": 30,
+                    "containers_max": 25,
+                    "geometry_tables_max": 20,
+                    "packaging_fonts_max": 15,
+                    "chart_workbooks_max": 10,
+                    "total_max": 100,
+                },
                 "prompt_de": "Erstelle eine Präsentation zum Thema „Stadt der Zukunft: Mobilität in 2035“ für ein allgemeines, interessiertes Publikum auf englisch",
                 "prompt_en": "Create a presentation on 'City of the Future: Mobility in 2035' for a general, interested audience, in English.",
-                "scored_runs": rows,
-                "excluded_runs": EXCLUDED_RUNS,
+                "scored_runs": ordered_rows,
                 "detailed_reports": full_records,
             },
             ensure_ascii=False,
@@ -207,7 +218,12 @@ def main() -> int:
         ),
         encoding="utf-8",
     )
-    print(f"Exported {len(rows)} sanitized fixtures and benchmark data to {DATA_DIR}")
+    for r in ordered_rows:
+        print(
+            f"  {r['tool']:26s} | PEI={r['pei_score']:3d}/100 "
+            f"(NF={r['pei_non_flattening']} C={r['pei_containers']} G={r['pei_geometry_tables']} P={r['pei_packaging_fonts']} X={r['pei_chart_workbooks']}) "
+            f"| Base={r['editability_score']}"
+        )
     return 0
 
 

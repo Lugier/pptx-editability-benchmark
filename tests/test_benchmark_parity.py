@@ -17,7 +17,13 @@ ROOT = Path(__file__).resolve().parents[1]
 FOLIO_ROOT = ROOT.parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from pptx_editability_audit import PptxEditabilityError, analyze_pptx, analyze_pptx_bytes, format_markdown_report  # noqa: E402
+from pptx_editability_audit import (  # noqa: E402
+    PptxEditabilityError,
+    analyze_pptx,
+    analyze_pptx_bytes,
+    compute_pei,
+    format_markdown_report,
+)
 from pptx_editability_audit.cli import main as cli_main  # noqa: E402
 
 
@@ -69,7 +75,9 @@ def test_parity_with_benchmark_kit_comparison_csv() -> None:
         fixture = ROOT / "dataset" / str(pub["fixture_file"])
         assert fixture.exists()
         report, extras, _ = analyze_pptx(fixture)
+        pei = compute_pei(report, extras)
 
+        assert pei.total == int(pub["pei_score"]), slug
         assert report.score == int(ref["editability_score"]), slug
         assert report.slide_count == int(ref["slides"]), slug
         assert report.likely_flattened_slides == int(ref["flattened_slides"]), slug
@@ -135,6 +143,7 @@ def test_cli_json_and_fail_below_gate(capsys: pytest.CaptureFixture[str]) -> Non
     rc = cli_main([str(sample), "--format", "json", "--fail-below", "95"])
     assert rc == 0
     out = json.loads(capsys.readouterr().out)
+    assert out["pei"]["total"] == 90
     assert out["report"]["score"] == 100
     assert out["report"]["slide_count"] == 13
 
@@ -147,19 +156,17 @@ def test_gradio_app_handlers_and_samples(tmp_path: Path) -> None:
     sys.path.insert(0, str(ROOT))
     import app as hf_app  # noqa: E402
 
-    scored_rows, scored_headers, excluded_rows, excluded_headers = hf_app.load_benchmark_tables()
+    scored_rows, scored_headers = hf_app.load_benchmark_tables()
     assert len(scored_rows) == 7
-    assert len(scored_headers) == 14
-    assert len(excluded_rows) == 8
-    assert len(excluded_headers) == 3
+    assert len(scored_headers) == 15
 
     for label in hf_app.SAMPLE_OPTIONS:
         summary, slides, md, raw_json = hf_app.inspect_deck(None, label, "de")
-        assert "Editability Score:" in summary
+        assert "PEI-100 Score:" in summary
         assert len(slides) >= 5
         assert "PowerPoint-Bearbeitbarkeitsbericht" in md
         parsed = json.loads(raw_json)
-        assert "report" in parsed and "extras" in parsed
+        assert "pei" in parsed and "report" in parsed and "extras" in parsed
 
     bad_file = tmp_path / "broken.pptx"
     bad_file.write_bytes(b"corrupt")
@@ -180,6 +187,7 @@ def test_static_space_js_analyzer_parity() -> None:
       for (const row of data.scored_runs) {
         const buf = fs.readFileSync(path.join("./dataset", row.fixture_file));
         const res = await analyzePptxBuffer(buf, JSZip, "en");
+        if (res.pei.total !== row.pei_score) throw new Error(row.slug + " pei mismatch: " + res.pei.total + " vs " + row.pei_score);
         if (res.score !== row.editability_score) throw new Error(row.slug + " score mismatch: " + res.score);
         if (res.slideCount !== row.slides) throw new Error(row.slug + " slides mismatch");
         if (res.totalWords !== row.words) throw new Error(row.slug + " words mismatch");

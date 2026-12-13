@@ -299,9 +299,34 @@
     return {
       ...base,
       score: computeScore(base),
+      pei: computePei(base),
       checks: buildChecks(base, locale),
     };
   }
 
-  return { analyzePptxBuffer };
+  function computePei(base) {
+    if (!base.slideCount) {
+      return { nonFlattening: 0, containers: 0, geometryTables: 0, packagingFonts: 0, chartWorkbooks: 0, total: 0 };
+    }
+    const n = base.slideCount;
+    const nonFlattening = Math.round(30 * ((n - base.likelyFlattenedSlides) / n));
+    const containers =
+      Math.min(15, Math.round(15 * ((base.totalTextBoxes / n) / 15))) +
+      Math.min(10, Math.round(10 * ((base.totalWords / n) / 120)));
+    const geometryTables =
+      Math.min(15, Math.round(15 * ((base.nonTextShapes / n) / 12))) +
+      (base.totalNativeTables > 0 ? 5 : 0);
+    const slidesWithContent = base.slides.filter(
+      (s) => s.textBoxes > 0 || s.nativeTables > 0 || s.nativeCharts > 0
+    ).length;
+    const masterPts = base.uniqueMasters > 0 && base.uniqueLayouts > 0 ? 5 : 0;
+    const contentPts = Math.min(5, Math.round(5 * (slidesWithContent / n)));
+    const fontPts = base.embeddedFonts.length >= 3 ? 5 : base.embeddedFonts.length >= 1 ? 3 : 0;
+    const packagingFonts = masterPts + contentPts + fontPts;
+    const chartWorkbooks = (base.totalNativeCharts > 0 ? 5 : 0) + (base.chartsWithWorkbook > 0 ? 5 : 0);
+    const total = nonFlattening + containers + geometryTables + packagingFonts + chartWorkbooks;
+    return { nonFlattening, containers, geometryTables, packagingFonts, chartWorkbooks, total };
+  }
+
+  return { analyzePptxBuffer, computePei };
 });

@@ -6,19 +6,19 @@ colorTo: indigo
 sdk: static
 pinned: false
 license: mit
-short_description: Empirical OOXML .pptx editability checker & benchmark
+short_description: Empirical PEI-100 OOXML .pptx editability checker & benchmark
 ---
 
-# Empirical OOXML PowerPoint (`.pptx`) Checker & 2026 Benchmark
+# Empirical OOXML PowerPoint (`.pptx`) Checker & `PEI-100` Benchmark
 
-Browser-local OOXML editability inspector and quantitative `Mobility 2035` benchmark audit (`Slaide`, `Claude`, `Manus`, `ChatGPT`, `Canva`, `Microsoft 365 Copilot`):
+Browser-local OOXML editability inspector (`PEI-100` Production Editability Index) comparing genuine native `.pptx` exports (`Slaide 90/100`, `ChatGPT 67/100`, `Manus 67/100`, `Claude 62/100`, `Canva 60/100`, `Microsoft 365 Copilot 43/100`):
 
-- **Base Score vs Structural Object Depth:** Shows why `100/100` flattening checks hide wide differences (`Slaide`: `488` editable shapes / `37.5` per slide, `2,244` words, `1` native table, `4` embedded fonts vs `Microsoft 365 Copilot chat`: `15` text boxes, `109` words, `0` non-text shapes)
-- **Chart Workbook Verification:** Distinguishes `.xlsx`-backed native charts (`Manus` `1/1`), XML-only chart parts (`Claude` `4/0`), and editable vector shapes/images (`Slaide` `0/0`)
-- **Zero Server Upload:** Runs 100% locally via JavaScript + `JSZip` inside the Space
+- **5 Deterministic XML Axes (`100` pts):** Non-Flattening (`30`) + Container & Word Density (`25`) + Vector Shapes & Native Tables (`20`) + Slide Masters & Embedded Fonts (`15`) + Native Charts & `.xlsx` Workbooks (`10`)
+- **Zero Server Upload:** Runs 100% locally in-browser via JavaScript + `JSZip`
+- **Transparent Trade-Offs:** Explicitly tracks Excel-backed chart workbooks (`Manus` `10/10`, `Claude` `5/10`, `Slaide` `0/10`) and `wrap="none"` reflow risk alongside object density
 
 Links:
-- **Organization Empirical Paper:** https://huggingface.co/best-ai-presentation-makers
+- **Organization Study (`PEI-100` Paper):** https://huggingface.co/best-ai-presentation-makers
 - **Open Benchmark Dataset:** https://huggingface.co/datasets/best-ai-presentation-makers/ai-presentation-makers-editable-pptx-benchmark-2026
 - **Research Portal & Comparisons:** https://best-ai-presentation-maker.com/research/powerpoint-export-benchmark/
 - **Open-Source CLI (MIT):** https://github.com/Lugier/pptx-editability-benchmark

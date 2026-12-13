@@ -55,6 +55,18 @@ class EditabilityCheck:
 
 
 @dataclass(frozen=True)
+class PeiBreakdown:
+    """PowerPoint Production Editability Index (PEI-100) deterministic sub-scores."""
+
+    non_flattening: int  # max 30
+    containers: int  # max 25
+    geometry_tables: int  # max 20
+    packaging_fonts: int  # max 15
+    chart_workbooks: int  # max 10
+    total: int  # max 100
+
+
+@dataclass(frozen=True)
 class EditabilityReport:
     slide_count: int
     total_words: int
@@ -644,6 +656,42 @@ def inspect_package_extras(path: str | Path) -> PackageExtras:
     return extras
 
 
+def _js_round(val: float) -> int:
+    return int(val + 0.5)
+
+
+def compute_pei(report: EditabilityReport, extras: PackageExtras) -> PeiBreakdown:
+    """Compute the deterministic 5-axis Production Editability Index (PEI-100)."""
+    if report.slide_count == 0:
+        return PeiBreakdown(0, 0, 0, 0, 0, 0)
+
+    n = report.slide_count
+    non_flat = _js_round(30 * ((n - report.likely_flattened_slides) / n))
+    containers = min(15, _js_round(15 * ((report.total_text_boxes / n) / 15.0))) + min(
+        10, _js_round(10 * ((report.total_words / n) / 120.0))
+    )
+    geom = min(15, _js_round(15 * ((report.non_text_shapes / n) / 12.0))) + (
+        5 if report.total_native_tables > 0 else 0
+    )
+    slides_with_content = sum(
+        1 for s in report.slides if s.text_boxes > 0 or s.native_tables > 0 or s.native_charts > 0
+    )
+    master_pts = 5 if (report.unique_masters > 0 and report.unique_layouts > 0) else 0
+    content_pts = min(5, _js_round(5 * (slides_with_content / n)))
+    font_pts = 5 if len(extras.embedded_fonts) >= 3 else (3 if len(extras.embedded_fonts) >= 1 else 0)
+    pkg = master_pts + content_pts + font_pts
+    charts = (5 if report.total_native_charts > 0 else 0) + (5 if extras.charts_with_workbook > 0 else 0)
+    total = non_flat + containers + geom + pkg + charts
+    return PeiBreakdown(
+        non_flattening=non_flat,
+        containers=containers,
+        geometry_tables=geom,
+        packaging_fonts=pkg,
+        chart_workbooks=charts,
+        total=total,
+    )
+
+
 def report_to_dict(
     report: EditabilityReport,
     extras: PackageExtras,
@@ -655,6 +703,7 @@ def report_to_dict(
         "file": file_name,
         "sha256": sha256,
         "file_size_bytes": file_size_bytes,
+        "pei": asdict(compute_pei(report, extras)),
         "report": asdict(report),
         "extras": asdict(extras),
     }
@@ -667,10 +716,12 @@ def format_markdown_report(
     locale: Locale = "en",
 ) -> str:
     de = locale == "de"
+    pei = compute_pei(report, extras)
     lines = [
         f"# {'PowerPoint-Bearbeitbarkeitsbericht' if de else 'PowerPoint Editability Report'}: {file_name}",
         "",
-        f"- **Score:** {report.score}/100",
+        f"- **PEI-100 Score:** {pei.total}/100 (Non-Flat {pei.non_flattening}/30 · Containers {pei.containers}/25 · Vector/Tables {pei.geometry_tables}/20 · Packaging/Fonts {pei.packaging_fonts}/15 · Charts/XLSX {pei.chart_workbooks}/10)",
+        f"- **{'Basis-Score (Anti-Flattening)' if de else 'Base Score (Anti-Flattening)'}:** {report.score}/100",
         f"- **{'Folien' if de else 'Slides'}:** {report.slide_count}",
         f"- **{'Wörter' if de else 'Words'}:** {report.total_words}",
         f"- **{'Textfelder' if de else 'Text boxes'}:** {report.total_text_boxes}",
