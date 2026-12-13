@@ -1,24 +1,23 @@
-# PowerPoint (`.pptx`) Editability Checker & 2026 AI Export Benchmark
+# Best AI Presentation Makers (2026): Open PowerPoint (`.pptx`) Editability Checker & Benchmark
 
-Open-source OOXML editability inspector (`pptx-editability-audit`), interactive Gradio web app, and reproducible 2026 benchmark dataset measuring how well AI presentation generators preserve editable PowerPoint (`.pptx`) text boxes, shapes, slide masters, tables, and charts.
+Open-source OOXML PowerPoint editability inspector (`pptx-editability-audit`), interactive Gradio web app on Hugging Face, and reproducible 2026 benchmark dataset measuring how AI presentation makers handle editable `.pptx` exports.
 
-- **Web App / Online Checker:** [slaide.de/check-powerpoint-editability](https://www.slaide.de/check-powerpoint-editability)
-- **Full Benchmark Report:** [slaide.de/editable-powerpoint-export-benchmark](https://www.slaide.de/editable-powerpoint-export-benchmark)
-- **Independent Guide:** [best-ai-presentation-maker.com/research/powerpoint-export-benchmark](https://best-ai-presentation-maker.com/research/powerpoint-export-benchmark/)
-- **MCP Server (PowerPoint, Word & Excel in Claude / Cursor):** [Lugier/slaide-mcp](https://github.com/Lugier/slaide-mcp)
+- **Research Portal & Comparisons:** [best-ai-presentation-maker.com](https://best-ai-presentation-maker.com/)
+- **Live Hugging Face Org:** [`huggingface.co/best-ai-presentation-makers`](https://huggingface.co/best-ai-presentation-makers)
+- **Live Hugging Face Space (Free `.pptx` Checker):** [`best-ai-presentation-maker-pptx-checker`](https://huggingface.co/spaces/best-ai-presentation-makers/best-ai-presentation-maker-pptx-checker)
+- **Open Hugging Face Dataset:** [`ai-presentation-makers-editable-pptx-benchmark-2026`](https://huggingface.co/datasets/best-ai-presentation-makers/ai-presentation-makers-editable-pptx-benchmark-2026)
+- **GitHub Pages Mirror:** [lugier.github.io/pptx-editability-benchmark](https://lugier.github.io/pptx-editability-benchmark/)
 
 ---
 
-## Why This Exists
+## Why This Benchmark Exists
 
-Most AI presentation comparisons rate slides by screenshots in a web browser. In real business workflows, the export decides everything:
+Most AI presentation reviews judge slides from browser screenshots. For consultants, finance teams, and operators handing decks over in PowerPoint, OOXML export fidelity decides whether a file saves time or triggers a full rebuild:
 
-- Are slides made of **editable `<p:sp>` text boxes and shapes**, or rasterized screenshots pasted onto blank canvases?
-- Are **layouts and slide masters** properly linked?
-- Are **charts native `<c:chart>` objects with embedded `.xlsx` data workbooks**, or shapes/images?
-- Does `wrap="none"` break text reflow, or do embedded fonts actually ship inside the package?
-
-This repository releases the zero-dependency Python OOXML audit engine, public dataset (`dataset/data/mobility_2035.csv` + `dataset/fixtures/*.pptx`), and Hugging Face Space UI so anyone can reproduce and verify `.pptx` exports locally or in CI.
+- Are slides built with **editable `<p:sp>` text boxes and non-text vector shapes**, or pasted screenshots?
+- Are **layouts and slide masters** connected cleanly?
+- Do charts ship as **embedded `.xlsx`-backed native `<c:chart>` objects**, chart XML without workbooks, or vector shapes?
+- What is the real **`wrap="none"` overflow risk**, median font size, and font embedding footprint?
 
 ---
 
@@ -26,10 +25,11 @@ This repository releases the zero-dependency Python OOXML audit engine, public d
 
 ```bash
 pip install .
-# Or build/install via wheel: python -m build && pip install dist/*.whl
+# Or install directly from GitHub:
+pip install git+https://github.com/Lugier/pptx-editability-benchmark.git
 ```
 
-Analyze one file or an entire folder:
+Audit any deck or benchmark folder:
 
 ```bash
 pptx-editability-audit dataset/fixtures/slaide-mobility-2035.pptx
@@ -51,7 +51,7 @@ print(format_markdown_report(report, extras, "slaide-mobility-2035.pptx"))
 
 ## 2026 Open Brief Benchmark (*City of the Future: Mobility in 2035*)
 
-Untouched vendor exports tested on **7 December 2026** (full methodology and raw SHA-256 checksums in [`dataset/README.md`](dataset/README.md)):
+Untouched vendor exports inspected with `pptx-editability-audit` (full metadata and raw SHA-256 values in [`dataset/README.md`](dataset/README.md)):
 
 | Tool | Score | Slides | Flattened | Words | Text Boxes | Non-Text Shapes | Tables | Charts (Workbook) | Images | Wrap None % | Median Font (pt) |
 |---|---:|---:|---:|---:|---:|---:|---:|---|---:|---:|---:|
@@ -63,11 +63,11 @@ Untouched vendor exports tested on **7 December 2026** (full methodology and raw
 | **Microsoft 365 Copilot (chat)** | 100 | 8 | 0 | 109 | 15 | 0 | 0 | 0 (0) | 6 | 0.0% | 20.0 |
 | **Canva** | 97 | 7 | 0 | 189 | 47 | 37 | 0 | 0 (0) | 0 | 0.0% | 20.88 |
 
-> **Honest Limitations:** Slaide currently exports data charts as editable vector shapes/images rather than embedded Excel-linked PowerPoint chart objects (`0` native charts in the test run). Gamma, Presentations.AI, Genspark, PopAI, Decktopus, Slidesgo, and ViziSlides files in the initial batch were re-saved via PowerPoint for Mac as flattened pasted images and were excluded from scoring rather than misattributed; Pitch Free exported PDF only.
+> **Limitations & Disclosure:** Slaide exports data charts as editable vector shapes/images rather than embedded `.xlsx`-backed chart objects (`0` native charts in the test run). Captured files for Gamma, Presentations.AI, Genspark, PopAI, Decktopus, Slidesgo, and ViziSlides had been re-saved via PowerPoint for Mac as flattened pasted pictures and were marked `not-scored` pending clean raw vendor exports; Pitch Free exported PDF only. This benchmark suite reuses OOXML inspection tooling open-sourced by [Slaide](https://www.slaide.de/editable-powerpoint-export-benchmark) and is published openly for independent reproduction on [`best-ai-presentation-maker.com`](https://best-ai-presentation-maker.com/research/powerpoint-export-benchmark/).
 
 ---
 
-## Run the Hugging Face Space Locally & Tests
+## Run Locally & Deploy to Hugging Face
 
 ```bash
 python3 -m venv .venv
@@ -77,13 +77,13 @@ pytest -v
 python app.py
 ```
 
-Publish directly to Hugging Face (`dataset` + `Space`) once `HF_TOKEN` is set:
+Deploy Organization Card, Dataset, Gradio Space, and Collection to Hugging Face:
 
 ```bash
 export HF_TOKEN=hf_...
-python scripts/publish_hf.py --owner slaide
+python scripts/publish_hf.py --owner best-ai-presentation-makers
 ```
 
 ## License
 
-MIT ([`LICENSE`](LICENSE)). Maintained by [Slaide](https://www.slaide.de).
+MIT ([`LICENSE`](LICENSE)).

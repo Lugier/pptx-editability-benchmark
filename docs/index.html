@@ -3,11 +3,64 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>PowerPoint (.pptx) Editability Benchmark 2026 — Open OOXML Audit &amp; Dataset</title>
+    <title>Best AI Presentation Makers (2026): Editable PowerPoint (.pptx) Export Benchmark</title>
     <meta
       name="description"
-      content="Open-source OOXML editability checker and 2026 AI presentation PowerPoint (.pptx) export benchmark comparing Slaide, Claude, ChatGPT, Manus, Canva, and Microsoft 365 Copilot."
+      content="Independent open-source OOXML PowerPoint (.pptx) editability benchmark and checker comparing Slaide, Claude, ChatGPT, Manus, Canva, and Microsoft 365 Copilot in 2026."
     />
+    <link rel="canonical" href="https://best-ai-presentation-maker.com/research/powerpoint-export-benchmark/" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Dataset",
+            "name": "Best AI Presentation Makers Editable PowerPoint (.pptx) Export Benchmark 2026",
+            "description": "Reproducible OOXML editability benchmark comparing native PowerPoint (.pptx) exports across Slaide, Claude, Manus, ChatGPT, Canva, and Microsoft 365 Copilot on the Mobility 2035 prompt.",
+            "url": "https://lugier.github.io/pptx-editability-benchmark/",
+            "sameAs": [
+              "https://huggingface.co/datasets/best-ai-presentation-makers/ai-presentation-makers-editable-pptx-benchmark-2026",
+              "https://best-ai-presentation-maker.com/research/powerpoint-export-benchmark/",
+              "https://www.slaide.de/editable-powerpoint-export-benchmark"
+            ],
+            "license": "https://opensource.org/licenses/MIT",
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "text/csv",
+                "contentUrl": "https://raw.githubusercontent.com/Lugier/pptx-editability-benchmark/main/dataset/data/mobility_2035.csv"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/Lugier/pptx-editability-benchmark/main/dataset/data/results.json"
+              }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Which AI presentation makers export editable PowerPoint (.pptx) slides without flattening to images?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "In the December 2026 Mobility 2035 OOXML benchmark, Slaide (100/100 score, 13 slides, 277 text boxes, 211 non-text shapes, 1 native table), Claude (100/100, 11 slides, 82 text boxes, 4 OOXML chart parts), Manus (100/100, 10 slides, 62 text boxes, 1 workbook-backed chart), ChatGPT (100/100, 12 slides, 147 text boxes), Microsoft 365 Copilot (100/100, 8 slides, 15 text boxes), and Canva (97/100, 7 slides, 47 text boxes) all exported live editable text boxes rather than image-only slides."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Do AI presentation makers export native Excel-backed charts in PowerPoint?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Most tools do not include embedded Excel workbooks: in the measured sample, Manus exported 1 chart backed by 1 .xlsx workbook, Claude exported 4 OOXML chart parts without embedded workbooks, and Slaide exported charts as editable vector shapes or images."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
     <style>
       :root {
         --bg: #0b1020;
@@ -26,7 +79,7 @@
         color: var(--text);
         line-height: 1.55;
       }
-      main { max-width: 1120px; margin: 0 auto; padding: 36px 20px 64px; }
+      main { max-width: 1140px; margin: 0 auto; padding: 36px 20px 64px; }
       h1 { font-size: 2rem; margin: 0 0 8px; }
       h2 { font-size: 1.35rem; margin: 32px 0 12px; }
       p, li { color: var(--muted); }
@@ -67,17 +120,17 @@
   </head>
   <body>
     <main>
-      <h1>AI Presentation Makers: Editable PowerPoint (`.pptx`) Export Benchmark (2026)</h1>
+      <h1>Best AI Presentation Makers (2026): Editable PowerPoint (`.pptx`) Export Benchmark</h1>
       <p>
-        Open-source OOXML inspection engine (<code>pptx-editability-audit</code>), reproducible benchmark metrics,
-        and sanitized <code>.pptx</code> sample exports curated by <a href="https://www.slaide.de">Slaide</a>.
+        Reproducible OOXML editability inspection engine (<code>pptx-editability-audit</code>), raw dataset, and sanitized
+        <code>.pptx</code> fixtures published alongside <a href="https://best-ai-presentation-maker.com/">best-ai-presentation-maker.com</a>.
       </p>
 
       <div class="cta-row">
-        <a class="btn primary" href="https://www.slaide.de/check-powerpoint-editability">Online PPTX Editability Checker</a>
-        <a class="btn" href="https://www.slaide.de/editable-powerpoint-export-benchmark">Full Slaide Benchmark Study</a>
+        <a class="btn primary" href="https://huggingface.co/spaces/best-ai-presentation-makers/best-ai-presentation-maker-pptx-checker">Open Free HF `.pptx` Checker</a>
+        <a class="btn" href="https://huggingface.co/datasets/best-ai-presentation-makers/ai-presentation-makers-editable-pptx-benchmark-2026">Hugging Face Dataset</a>
+        <a class="btn" href="https://best-ai-presentation-maker.com/research/powerpoint-export-benchmark/">Full Research Study</a>
         <a class="btn" href="https://github.com/Lugier/pptx-editability-benchmark">GitHub Repo &amp; CLI</a>
-        <a class="btn" href="https://best-ai-presentation-maker.com/research/powerpoint-export-benchmark/">Methodology &amp; Cross-Check</a>
       </div>
 
       <h2>CLI Quickstart</h2>
@@ -115,7 +168,7 @@
           </tbody>
         </table>
         <p class="note">
-          <strong>Transparent caveat:</strong> Slaide exports data visualizations as editable vector shapes/images rather than embedded Excel-linked chart objects (<code>0</code> native charts). Gamma, Presentations.AI, Genspark, PopAI, Decktopus, Slidesgo, and ViziSlides captured files were re-saved by PowerPoint for Mac as single pasted pictures per slide and excluded from scoring rather than misattributed; Pitch Free exported PDF only.
+          <strong>Caveats &amp; Transparency:</strong> Slaide exports charts as editable vector shapes/images rather than Excel-linked chart objects (<code>0</code> native charts). Captured files for Gamma, Presentations.AI, Genspark, PopAI, Decktopus, Slidesgo, and ViziSlides were re-saved via PowerPoint for Mac as pasted pictures and marked <code>not-scored</code>; Pitch Free exported PDF only. Tooling is open-sourced under MIT by <a href="https://www.slaide.de/editable-powerpoint-export-benchmark">Slaide</a> and independently documented at <a href="https://best-ai-presentation-maker.com/">best-ai-presentation-maker.com</a>.
         </p>
       </div>
     </main>

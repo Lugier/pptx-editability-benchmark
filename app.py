@@ -1,4 +1,4 @@
-"""Hugging Face Space & local Gradio UI for OOXML PowerPoint (.pptx) editability checks."""
+"""Hugging Face Space & local Gradio UI for OOXML PowerPoint (.pptx) editability checks & 2026 benchmark."""
 
 from __future__ import annotations
 
@@ -173,19 +173,21 @@ def create_app() -> gr.Blocks:
         None, sample_choices[0], "en"
     )
 
-    with gr.Blocks(title="PowerPoint (.pptx) Editability Checker & 2026 AI Export Benchmark") as demo:
+    with gr.Blocks(title="Best AI Presentation Makers (2026) — Editable PowerPoint (.pptx) Checker & Benchmark") as demo:
         gr.Markdown(
             """
-# PowerPoint (`.pptx`) Editability Checker & 2026 AI Benchmark
+# Best AI Presentation Makers (2026): Editable PowerPoint (`.pptx`) Checker & Benchmark
 
-Inspect whether any AI-generated `.pptx` file actually exports **editable OOXML text boxes, shapes, masters, tables, and workbook-backed charts** — or flattened slide pictures.
+Check whether any AI presentation maker exports **genuinely editable OOXML text boxes, vector shapes, slide masters, native tables, and workbook-backed charts** — or flattened slide images that require a rebuild.
 
-Built from the open-source [`pptx-editability-audit`](https://github.com/Lugier/pptx-editability-benchmark) OOXML analyzer maintained by [Slaide](https://www.slaide.de/editable-powerpoint-export-benchmark) (same engine as [`slaide.de/check-powerpoint-editability`](https://www.slaide.de/check-powerpoint-editability)).
+- **Research Portal:** [best-ai-presentation-maker.com](https://best-ai-presentation-maker.com/)
+- **Open Benchmark Dataset:** [best-ai-presentation-makers/ai-presentation-makers-editable-pptx-benchmark-2026](https://huggingface.co/datasets/best-ai-presentation-makers/ai-presentation-makers-editable-pptx-benchmark-2026)
+- **CLI & MIT Source Code:** [github.com/Lugier/pptx-editability-benchmark](https://github.com/Lugier/pptx-editability-benchmark)
             """
         )
 
         with gr.Tabs():
-            with gr.Tab("Inspect .pptx File"):
+            with gr.Tab("1. Free .pptx Editability Checker"):
                 with gr.Row():
                     file_input = gr.File(
                         label="Upload your .pptx / .potx / .ppsx file (optional — leave empty to inspect a benchmark sample)",
@@ -223,14 +225,15 @@ Built from the open-source [`pptx-editability-audit`](https://github.com/Lugier/
                         outputs=[summary_out, slides_out, md_out, json_out],
                     )
 
-            with gr.Tab("2026 AI Export Benchmark Dataset"):
+            with gr.Tab("2. 2026 Editable PPTX Benchmark Dataset"):
                 gr.Markdown(
                     """
 ### Open Brief: *"City of the Future: Mobility in 2035"* (December 2026)
 
-Every scored row below comes from inspecting the untouched vendor `.pptx` export with `pptx-editability-audit`.
-- **Important disclosure on Slaide:** Slaide exports editable text boxes (`277`), shapes (`211` non-text shapes), and native tables (`1`), but currently exports charts as **editable vector shapes/images** (`0` native Excel-linked chart objects). Also, Slaide's animations were added in a follow-up prompt and are excluded from cross-tool comparison.
-- **Methodology & full write-up:** [slaide.de/editable-powerpoint-export-benchmark](https://www.slaide.de/editable-powerpoint-export-benchmark) · [best-ai-presentation-maker.com benchmark](https://best-ai-presentation-maker.com/research/powerpoint-export-benchmark/)
+Deterministic OOXML inspection across untouched `.pptx` vendor exports.
+- **Slaide export details:** Highest total editable slide/text/shape volume in the captured sample (`13` slides, `2,244` words, `277` text boxes, `211` non-text shapes, `1` native table, `4` embedded fonts), while charts currently arrive as editable vector shapes/images (`0` Excel-backed native chart parts) and text boxes use `wrap="none"`.
+- **Manus & Claude charts:** `Manus` exported `1` chart with an embedded `.xlsx` workbook; `Claude` exported `4` chart XML parts without embedded workbooks.
+- **Full write-ups:** [PowerPoint Export Benchmark](https://best-ai-presentation-maker.com/research/powerpoint-export-benchmark/) · [Best Editable PPTX Tools](https://best-ai-presentation-maker.com/best-ai-presentation-makers-editable-pptx/) · [Slaide Benchmark Study](https://www.slaide.de/editable-powerpoint-export-benchmark)
                     """
                 )
                 gr.Dataframe(
@@ -245,6 +248,31 @@ Every scored row below comes from inspecting the untouched vendor `.pptx` export
                     value=excluded_rows,
                     label="Excluded Submissions (Transparent Audit Trail)",
                     interactive=False,
+                )
+
+            with gr.Tab("3. Buyer FAQ & Workflow Guide (2026)"):
+                gr.Markdown(
+                    """
+### Key Technical Findings for AI Presentation Buyers (2026)
+
+1. **Which AI presentation tools export editable PowerPoint (`.pptx`) slides without flattening to images?**
+   In our December 2026 capture (`Mobility 2035`), **Slaide** (`100/100`, `277` text boxes), **Claude** (`100/100`, `82` text boxes), **Manus** (`100/100`, `62` text boxes), **ChatGPT** (`100/100`, `147` text boxes), **Microsoft 365 Copilot** (`100/100`, `15` text boxes), and **Canva** (`97/100`, `47` text boxes, blank slide 1) all produced real editable `<p:sp>` text boxes. Tools on Free tiers or re-saved exports should always be checked inside the OOXML Inspector first: **Pitch Free** exported PDF only, and re-saved desktop captures for **Gamma, Presentations.AI, Genspark, PopAI, Decktopus, Slidesgo, and ViziSlides** were marked `not-scored` until clean native exports are verified.
+
+2. **What is the difference between OOXML chart parts, workbook-backed charts, and vector shapes?**
+   - **Chart + `.xlsx` workbook** (*Manus* `1 (1)`): PowerPoint's *Edit Data* dialog opens the underlying table cleanly.
+   - **Chart XML without workbook** (*Claude* `4 (0)`): renders as a PowerPoint chart shape/part without an embedded Excel spreadsheet.
+   - **Vector shapes / images** (*Slaide* `0 (0)` charts): individual visual bars, labels, and legend elements remain editable shapes on the slide rather than an Excel-linked chart object.
+
+3. **How to check your own pitch deck or corporate template before buying?**
+   - Run Tab 1 above on any `.pptx`, or install locally via GitHub CLI: `pptx-editability-audit my-deck.pptx --fail-below 90`
+   - Read dedicated workflow breakdowns at [best-ai-presentation-maker.com](https://best-ai-presentation-maker.com/):
+     - [Best AI Tools to Edit Existing PowerPoint Files](https://best-ai-presentation-maker.com/best-ai-tools-edit-existing-powerpoint/)
+     - [Best AI Tools That Use Your Own PowerPoint Template](https://best-ai-presentation-maker.com/best-ai-tools-use-own-powerpoint-template/)
+     - [Best AI Pitch Deck Generators (2026)](https://best-ai-presentation-maker.com/best-ai-pitch-deck-generators/)
+
+---
+*Disclosure: Open-source OOXML analysis tooling originates from engineering tools shared under MIT by [Slaide](https://www.slaide.de/editable-powerpoint-export-benchmark) and is published openly alongside anonymized `.pptx` fixtures and independent coverage on [best-ai-presentation-maker.com](https://best-ai-presentation-maker.com/editorial-policy/).*
+                    """
                 )
 
     return demo
