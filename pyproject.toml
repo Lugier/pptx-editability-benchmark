@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=69.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pptx-editability-audit"
+version = "0.1.0"
+description = "Open-source OOXML editability checker and AI presentation PowerPoint (.pptx) export benchmark CLI"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [{ name = "Slaide", email = "info@slaide.de" }]
+keywords = [
+  "powerpoint",
+  "pptx",
+  "ooxml",
+  "ai-presentation-maker",
+  "editable-pptx",
+  "benchmark",
+  "audit",
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Office/Business :: Office Suites",
+]
+dependencies = []
+
+[project.optional-dependencies]
+app = ["gradio>=5.0,<7.0"]
+dev = ["pytest>=8.0", "build>=1.2", "twine>=5.0"]
+
+[project.urls]
+Homepage = "https://www.slaide.de/editable-powerpoint-export-benchmark"
+"Online Checker" = "https://www.slaide.de/check-powerpoint-editability"
+Repository = "https://github.com/Lugier/pptx-editability-benchmark"
+
+[project.scripts]
+pptx-editability-audit = "pptx_editability_audit.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
