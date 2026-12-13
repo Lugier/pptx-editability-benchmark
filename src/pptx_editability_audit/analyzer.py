@@ -18,6 +18,49 @@ import urllib.parse
 import zipfile
 
 WIDE_SLIDE_EMU = 12_192_000  # 13.333 in wide standard 16:9 PowerPoint canvas
+DEFAULT_SLIDE_HEIGHT_EMU = 6_858_000  # 7.5 in standard 16:9 PowerPoint height
+OOXML_PEI_RUBRIC_VERSION = "ooxml-pei-v0.2"
+
+# Aligned with SlidesGen-Bench (arXiv:2601.09487) Presentation Editability Intelligence,
+# scoped specifically to native OOXML structural decomposition without word-count bloat.
+SENSITIVITY_PRESETS: dict[str, dict[str, int]] = {
+    "balanced_v2": {
+        "non_flat": 20,
+        "populated": 10,
+        "modular_tb": 15,
+        "vector_shapes": 10,
+        "native_tables": 10,
+        "native_charts": 10,
+        "masters": 5,
+        "title_placeholders": 5,
+        "text_reflow": 5,
+        "embedded_fonts": 10,
+    },
+    "chart_priority": {
+        "non_flat": 17,
+        "populated": 8,
+        "modular_tb": 12,
+        "vector_shapes": 8,
+        "native_tables": 12,
+        "native_charts": 18,
+        "masters": 5,
+        "title_placeholders": 5,
+        "text_reflow": 5,
+        "embedded_fonts": 10,
+    },
+    "minimalist_semantic": {
+        "non_flat": 25,
+        "populated": 10,
+        "modular_tb": 12,
+        "vector_shapes": 8,
+        "native_tables": 7,
+        "native_charts": 8,
+        "masters": 6,
+        "title_placeholders": 8,
+        "text_reflow": 6,
+        "embedded_fonts": 10,
+    },
+}
 
 Locale = Literal["en", "de"]
 
@@ -56,14 +99,22 @@ class EditabilityCheck:
 
 @dataclass(frozen=True)
 class PeiBreakdown:
-    """PowerPoint Production Editability Index (PEI-100) deterministic sub-scores."""
+    """OOXML Production Editability Index (OOXML-PEI v0.2) deterministic sub-scores."""
 
-    non_flattening: int  # max 30
-    containers: int  # max 25
-    geometry_tables: int  # max 20
-    packaging_fonts: int  # max 15
-    chart_workbooks: int  # max 10
+    non_flattening: int  # max 30 (anti-flattening 20 + populated slides 10)
+    modular_structure: int  # max 25 (modular text boxes 15 + vector shapes 10, saturated at 4/slide)
+    tables_and_charts: int  # max 20 (native tables 10 + chart workbooks/XML 10)
+    theme_and_reflow: int  # max 15 (masters/layouts 5 + semantic title placeholders 5 + reflow 5)
+    font_portability: int  # max 10 (embedded fonts >=3 -> 10, >=1 -> 6)
     total: int  # max 100
+    rubric_version: str = OOXML_PEI_RUBRIC_VERSION
+
+
+@dataclass(frozen=True)
+class SensitivityScores:
+    balanced_v2: int
+    chart_priority: int
+    minimalist_semantic: int
 
 
 @dataclass(frozen=True)
@@ -117,6 +168,8 @@ _SP_BLOCK_RE = re.compile(r"<p:sp\b(?![^>]*/>)[^>]*>([\s\S]*?)</p:sp>")
 _CXN_SP_RE = re.compile(r"<p:cxnSp(?:\s|/|>)/?")
 _TBL_RE = re.compile(r"<a:tbl(?:\s|/|>)/?")
 _PIC_RE = re.compile(r"<p:pic(?:\s|/|>)/?")
+_PIC_BLOCK_RE = re.compile(r"<p:pic\b(?![^>]*/>)[^>]*>([\s\S]*?)</p:pic>")
+_EXT_SIZE_RE = re.compile(r'<a:ext\b[^>]*\bcx="(\d+)"[^>]*\bcy="(\d+)"')
 _TIMING_RE = re.compile(r"<p:timing(?:\s|/|>)/?")
 _SLD_ID_LST_RE = re.compile(r"<p:sldIdLst\b[\s\S]*?</p:sldIdLst>")
 _SLD_ID_RE = re.compile(r"<p:sldId\b[^>]*>")
@@ -370,8 +423,57 @@ def _open_valid_pptx_zip(data: bytes) -> zipfile.ZipFile:
     return zf
 
 
+def _read_slide_canvas_dims(zf: zipfile.ZipFile) -> tuple[int, int]:
+    pres = _read_zip_text(zf, "ppt/presentation.xml")
+    sld_sz_match = re.search(r"<p:sldSz\b[^>]*>", pres)
+    sld_sz = sld_sz_match.group(0) if sld_sz_match else ""
+    cx_m = re.search(r'\bcx="(\d+)"', sld_sz)
+    cy_m = re.search(r'\bcy="(\d+)"', sld_sz)
+    cx = int(cx_m.group(1)) if cx_m and int(cx_m.group(1)) > 0 else WIDE_SLIDE_EMU
+    cy = int(cy_m.group(1)) if cy_m and int(cy_m.group(1)) > 0 else DEFAULT_SLIDE_HEIGHT_EMU
+    return cx, cy
+
+
+def _max_image_canvas_coverage(xml: str, slide_area_emu2: int) -> float:
+    if slide_area_emu2 <= 0:
+        return 0.0
+    max_ratio = 0.0
+    for pic_match in _PIC_BLOCK_RE.finditer(xml):
+        ext_m = _EXT_SIZE_RE.search(pic_match.group(1))
+        if not ext_m:
+            continue
+        area = int(ext_m.group(1)) * int(ext_m.group(2))
+        ratio = min(1.0, area / slide_area_emu2)
+        if ratio > max_ratio:
+            max_ratio = ratio
+    return max_ratio
+
+
+def _is_slide_flattened(
+    *,
+    images: int,
+    text_boxes: int,
+    words: int,
+    shapes: int,
+    native_tables: int,
+    native_charts: int,
+    max_image_coverage: float,
+) -> bool:
+    """Detect rasterized image-only or full-canvas watermarked screenshot slides.
+
+    Does NOT penalize minimalist photo/hero title slides containing editable <p:sp> text boxes.
+    """
+    if images < 1 or native_tables > 0 or native_charts > 0:
+        return False
+    if text_boxes == 0:
+        return True
+    return max_image_coverage >= 0.65 and words <= 2 and text_boxes <= 1 and shapes <= 1
+
+
 def _analyze_open_zip(zf: zipfile.ZipFile, locale: Locale = "en") -> tuple[EditabilityReport, list[str]]:
     order = _resolve_slide_order(zf)
+    slide_cx, slide_cy = _read_slide_canvas_dims(zf)
+    slide_area = slide_cx * slide_cy
     layouts: set[str] = set()
     masters: set[str] = set()
     layout_to_master: dict[str, str | None] = {}
@@ -429,7 +531,16 @@ def _analyze_open_zip(zf: zipfile.ZipFile, locale: Locale = "en") -> tuple[Edita
         native_tables = len(_TBL_RE.findall(xml))
         images = len(_PIC_RE.findall(xml))
         has_animation = bool(_TIMING_RE.search(xml))
-        likely_flattened = images >= 1 and words <= 5 and native_tables == 0 and native_charts == 0
+        max_cov = _max_image_canvas_coverage(xml, slide_area)
+        likely_flattened = _is_slide_flattened(
+            images=images,
+            text_boxes=text_boxes,
+            words=words,
+            shapes=shapes,
+            native_tables=native_tables,
+            native_charts=native_charts,
+            max_image_coverage=max_cov,
+        )
 
         slides.append(
             SlideEditability(
@@ -660,13 +771,89 @@ def _js_round(val: float) -> int:
     return int(val + 0.5)
 
 
+def _normalized_axes(report: EditabilityReport, extras: PackageExtras) -> dict[str, float]:
+    n = report.slide_count
+    if n == 0:
+        return {k: 0.0 for k in SENSITIVITY_PRESETS["balanced_v2"]}
+
+    slides_with_content = sum(
+        1 for s in report.slides if s.text_boxes > 0 or s.native_tables > 0 or s.native_charts > 0
+    )
+    avg_tb = report.total_text_boxes / n
+    avg_nt = report.non_text_shapes / n
+    reflow_ratio = (
+        max(0.0, 1.0 - (extras.wrap_none_pct / 100.0)) if extras.wrap_none_pct is not None else 0.0
+    )
+    master_ratio = (
+        1.0
+        if (report.unique_masters > 0 and report.unique_layouts > 0)
+        else (0.6 if report.unique_layouts > 0 else 0.0)
+    )
+    return {
+        "non_flat": (n - report.likely_flattened_slides) / n,
+        "populated": slides_with_content / n,
+        "modular_tb": min(1.0, avg_tb / 4.0),
+        "vector_shapes": min(1.0, avg_nt / 4.0),
+        "native_tables": 1.0 if report.total_native_tables > 0 else 0.0,
+        "native_charts": (
+            1.0
+            if extras.charts_with_workbook > 0
+            else (0.5 if report.total_native_charts > 0 else 0.0)
+        ),
+        "masters": master_ratio,
+        "title_placeholders": min(1.0, extras.title_placeholder_slides / n),
+        "text_reflow": reflow_ratio,
+        "embedded_fonts": (
+            1.0
+            if len(extras.embedded_fonts) >= 3
+            else (0.6 if len(extras.embedded_fonts) >= 1 else 0.0)
+        ),
+    }
+
+
+def _score_weighted_axes(norm: dict[str, float], weights: dict[str, int]) -> PeiBreakdown:
+    pts = {k: _js_round(weights[k] * norm[k]) for k in weights}
+    non_flattening = pts["non_flat"] + pts["populated"]
+    modular_structure = pts["modular_tb"] + pts["vector_shapes"]
+    tables_and_charts = pts["native_tables"] + pts["native_charts"]
+    theme_and_reflow = pts["masters"] + pts["title_placeholders"] + pts["text_reflow"]
+    font_portability = pts["embedded_fonts"]
+    total = non_flattening + modular_structure + tables_and_charts + theme_and_reflow + font_portability
+    return PeiBreakdown(
+        non_flattening=non_flattening,
+        modular_structure=modular_structure,
+        tables_and_charts=tables_and_charts,
+        theme_and_reflow=theme_and_reflow,
+        font_portability=font_portability,
+        total=total,
+    )
+
+
 def compute_pei(report: EditabilityReport, extras: PackageExtras) -> PeiBreakdown:
-    """Compute the deterministic 5-axis Production Editability Index (PEI-100)."""
+    """Compute the deterministic OOXML-PEI v0.2 score (zero raw word-count bloat bias)."""
     if report.slide_count == 0:
         return PeiBreakdown(0, 0, 0, 0, 0, 0)
+    return _score_weighted_axes(_normalized_axes(report, extras), SENSITIVITY_PRESETS["balanced_v2"])
 
+
+def compute_sensitivity(report: EditabilityReport, extras: PackageExtras) -> SensitivityScores:
+    """Evaluate ranking stability across 3 explicit weight presets."""
+    if report.slide_count == 0:
+        return SensitivityScores(0, 0, 0)
+    norm = _normalized_axes(report, extras)
+    return SensitivityScores(
+        balanced_v2=_score_weighted_axes(norm, SENSITIVITY_PRESETS["balanced_v2"]).total,
+        chart_priority=_score_weighted_axes(norm, SENSITIVITY_PRESETS["chart_priority"]).total,
+        minimalist_semantic=_score_weighted_axes(norm, SENSITIVITY_PRESETS["minimalist_semantic"]).total,
+    )
+
+
+def compute_pei_legacy_v1(report: EditabilityReport, extras: PackageExtras) -> dict[str, int]:
+    """Historical v0.1 rubric retained strictly for CHANGELOG / regression reproducibility."""
+    if report.slide_count == 0:
+        return {"non_flattening": 0, "containers": 0, "geometry_tables": 0, "packaging_fonts": 0, "chart_workbooks": 0, "total": 0}
     n = report.slide_count
-    non_flat = _js_round(30 * ((n - report.likely_flattened_slides) / n))
+    nf = _js_round(30 * ((n - report.likely_flattened_slides) / n))
     containers = min(15, _js_round(15 * ((report.total_text_boxes / n) / 15.0))) + min(
         10, _js_round(10 * ((report.total_words / n) / 120.0))
     )
@@ -676,20 +863,20 @@ def compute_pei(report: EditabilityReport, extras: PackageExtras) -> PeiBreakdow
     slides_with_content = sum(
         1 for s in report.slides if s.text_boxes > 0 or s.native_tables > 0 or s.native_charts > 0
     )
-    master_pts = 5 if (report.unique_masters > 0 and report.unique_layouts > 0) else 0
-    content_pts = min(5, _js_round(5 * (slides_with_content / n)))
-    font_pts = 5 if len(extras.embedded_fonts) >= 3 else (3 if len(extras.embedded_fonts) >= 1 else 0)
-    pkg = master_pts + content_pts + font_pts
-    charts = (5 if report.total_native_charts > 0 else 0) + (5 if extras.charts_with_workbook > 0 else 0)
-    total = non_flat + containers + geom + pkg + charts
-    return PeiBreakdown(
-        non_flattening=non_flat,
-        containers=containers,
-        geometry_tables=geom,
-        packaging_fonts=pkg,
-        chart_workbooks=charts,
-        total=total,
+    pkg = (
+        (5 if (report.unique_masters > 0 and report.unique_layouts > 0) else 0)
+        + min(5, _js_round(5 * (slides_with_content / n)))
+        + (5 if len(extras.embedded_fonts) >= 3 else (3 if len(extras.embedded_fonts) >= 1 else 0))
     )
+    charts = (5 if report.total_native_charts > 0 else 0) + (5 if extras.charts_with_workbook > 0 else 0)
+    return {
+        "non_flattening": nf,
+        "containers": containers,
+        "geometry_tables": geom,
+        "packaging_fonts": pkg,
+        "chart_workbooks": charts,
+        "total": nf + containers + geom + pkg + charts,
+    }
 
 
 def report_to_dict(
@@ -704,6 +891,8 @@ def report_to_dict(
         "sha256": sha256,
         "file_size_bytes": file_size_bytes,
         "pei": asdict(compute_pei(report, extras)),
+        "sensitivity": asdict(compute_sensitivity(report, extras)),
+        "pei_legacy_v1": compute_pei_legacy_v1(report, extras),
         "report": asdict(report),
         "extras": asdict(extras),
     }
@@ -717,10 +906,12 @@ def format_markdown_report(
 ) -> str:
     de = locale == "de"
     pei = compute_pei(report, extras)
+    sens = compute_sensitivity(report, extras)
     lines = [
         f"# {'PowerPoint-Bearbeitbarkeitsbericht' if de else 'PowerPoint Editability Report'}: {file_name}",
         "",
-        f"- **PEI-100 Score:** {pei.total}/100 (Non-Flat {pei.non_flattening}/30 · Containers {pei.containers}/25 · Vector/Tables {pei.geometry_tables}/20 · Packaging/Fonts {pei.packaging_fonts}/15 · Charts/XLSX {pei.chart_workbooks}/10)",
+        f"- **OOXML-PEI Score ({pei.rubric_version}):** {pei.total}/100 (Non-Flat {pei.non_flattening}/30 · Modular/Vector {pei.modular_structure}/25 · Tables/Charts {pei.tables_and_charts}/20 · Theme/Reflow {pei.theme_and_reflow}/15 · Font Embedding {pei.font_portability}/10)",
+        f"- **Sensitivity Presets:** Balanced {sens.balanced_v2}/100 · Chart-Priority {sens.chart_priority}/100 · Minimalist-Semantic {sens.minimalist_semantic}/100",
         f"- **{'Basis-Score (Anti-Flattening)' if de else 'Base Score (Anti-Flattening)'}:** {report.score}/100",
         f"- **{'Folien' if de else 'Slides'}:** {report.slide_count}",
         f"- **{'Wörter' if de else 'Words'}:** {report.total_words}",

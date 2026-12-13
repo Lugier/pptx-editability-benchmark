@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pptx-editability-audit"
-version = "0.1.0"
-description = "Open-source OOXML editability checker and AI presentation PowerPoint (.pptx) export benchmark CLI"
+version = "0.2.0"
+description = "Open-source OOXML editability checker, OOXML-PEI v0.2 benchmark, and Research MCP server"
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
@@ -42,6 +42,10 @@ Repository = "https://github.com/Lugier/pptx-editability-benchmark"
 
 [project.scripts]
 pptx-editability-audit = "pptx_editability_audit.cli:main"
+pptx-editability-mcp = "pptx_editability_audit.mcp_server:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+pptx_editability_audit = ["data/*.json"]

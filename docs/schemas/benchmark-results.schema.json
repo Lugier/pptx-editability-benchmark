@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lugier.github.io/pptx-editability-benchmark/schemas/benchmark-results.schema.json",
+  "title": "OOXML-PEI v0.2 Benchmark Results Schema",
+  "type": "object",
+  "required": ["version", "rubric_version", "cohort_capture_summary", "scored_runs"],
+  "properties": {
+    "version": { "type": "string" },
+    "rubric_version": { "const": "ooxml-pei-v0.2" },
+    "cohort_capture_summary": {
+      "type": "object",
+      "required": ["attempted_ai_tools", "native_ooxml_evaluable", "rasterized_desktop_capture", "pdf_only_export"]
+    },
+    "scored_runs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "tool", "slug", "task", "pei_score", "pei_chart_priority",
+          "pei_minimalist_semantic", "slides", "flattened_slides",
+          "title_placeholder_slides", "words", "text_boxes", "non_text_shapes",
+          "native_tables", "native_charts", "charts_with_workbook",
+          "public_fixture_sha256"
+        ],
+        "properties": {
+          "pei_score": { "type": "integer", "minimum": 0, "maximum": 100 },
+          "pei_chart_priority": { "type": "integer", "minimum": 0, "maximum": 100 },
+          "pei_minimalist_semantic": { "type": "integer", "minimum": 0, "maximum": 100 },
+          "slides": { "type": "integer", "minimum": 0 }
+        }
+      }
+    }
+  }
+}

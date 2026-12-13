@@ -1,0 +1,241 @@
+{
+  "rubric_version": "ooxml-pei-v0.2",
+  "tools": {
+    "slaide": {
+      "tool": "Slaide",
+      "slug": "slaide",
+      "tested_native_pptx": true,
+      "outputs": [
+        ".pptx",
+        ".docx",
+        ".xlsx",
+        ".pdf",
+        ".png"
+      ],
+      "own_pptx_master": "Yes — bring your own .pptx template + single-slide versioned edits",
+      "mcp_server": {
+        "available": true,
+        "endpoint": "https://app.slaide.de/api/mcp",
+        "registry_id": "de.slaide/slaide",
+        "free_account_eligible": true,
+        "auth": "OAuth 2.1 + PKCE (Streamable-HTTP)"
+      },
+      "pricing_verified": {
+        "free_tier": "1 free starter document (3 pages, no card required)",
+        "pay_per_doc_eur": 0.99,
+        "plus_monthly_eur": 7.99,
+        "plus_annual_per_month_eur": 5.99,
+        "plus_annual_total_eur": 71.88,
+        "pro_monthly_eur": 17.99,
+        "pro_annual_per_month_eur": 14.99,
+        "pro_annual_total_eur": 179.88
+      },
+      "hosting_and_compliance": "Germany / EU hosting with public GDPR (Datenschutz) documentation",
+      "caveats": [
+        "0 native .xlsx-linked Excel chart workbooks in Mobility 2035 test export (charts exported as vector shapes/images)",
+        "100.0% wrap='none' text-container attribute and 0 <p:ph> semantic title placeholders in tested deck",
+        "9.75 pt normalized median font size across 13.333 in canvas"
+      ],
+      "disclosure": "Slaide is the sponsor and original open-source publisher of pptx-editability-audit.",
+      "official_url": "https://www.slaide.de/editable-powerpoint-export-benchmark"
+    },
+    "canva": {
+      "tool": "Canva",
+      "slug": "canva",
+      "tested_native_pptx": true,
+      "outputs": [
+        "Design suite",
+        ".pptx export",
+        ".pdf",
+        "video"
+      ],
+      "own_pptx_master": "House templates & Brand Kit (Pro tiers)",
+      "mcp_server": {
+        "available": false,
+        "details": "No public OOXML presentation generation MCP verified"
+      },
+      "pricing_verified": {
+        "free_tier": "Limited free tier (advanced AI behind Canva Pro)",
+        "note": "Seat/regional Pro pricing varies"
+      },
+      "caveats": [
+        "Slide 1 blank in tested Mobility 2035 export",
+        "0 native tables or native charts in test export"
+      ],
+      "official_url": "https://www.canva.com/"
+    },
+    "manus-ai": {
+      "tool": "Manus",
+      "slug": "manus-ai",
+      "tested_native_pptx": true,
+      "outputs": [
+        ".pptx",
+        "general agent workspace files"
+      ],
+      "own_pptx_master": "Prompt-driven workflow",
+      "mcp_server": {
+        "available": false,
+        "details": "General autonomous agent environment rather than exposed presentation MCP endpoint"
+      },
+      "pricing_verified": {
+        "note": "Credit-based usage tiers; verify current plans on vendor site"
+      },
+      "caveats": [
+        "Lower non-text shape density (1.4/slide)",
+        "23.03 MB package size in tested deck"
+      ],
+      "strengths": [
+        "Sole tested export containing a native OOXML chart backed by an embedded .xlsx workbook (1/1)"
+      ],
+      "official_url": "https://manus.im/"
+    },
+    "claude": {
+      "tool": "Claude",
+      "slug": "claude",
+      "tested_native_pptx": true,
+      "outputs": [
+        "Chat",
+        "generated .pptx via skill/sandbox"
+      ],
+      "own_pptx_master": "Attachment workflow in chat",
+      "mcp_server": {
+        "available": false,
+        "details": "MCP client/host (connects to external MCP servers like de.slaide/slaide)"
+      },
+      "pricing_verified": {
+        "note": "Included in Claude Free / Pro / Team plans"
+      },
+      "caveats": [
+        "4 OOXML chart XML parts emitted without embedded .xlsx workbooks",
+        "0 embedded fonts"
+      ],
+      "strengths": [
+        "11/11 semantic <p:ph type='title|ctrTitle'> placeholders and 92.7% wrap-enabled text boxes (7.3% wrap='none')"
+      ],
+      "official_url": "https://claude.ai/"
+    },
+    "chatgpt": {
+      "tool": "ChatGPT",
+      "slug": "chatgpt",
+      "tested_native_pptx": true,
+      "outputs": [
+        "Chat",
+        "generated .pptx via code interpreter"
+      ],
+      "own_pptx_master": "Attachment workflow in chat",
+      "mcp_server": {
+        "available": false,
+        "details": "Supports developer connectors; not an external slide SaaS MCP server"
+      },
+      "pricing_verified": {
+        "note": "Included in ChatGPT Free / Plus / Team plans"
+      },
+      "caveats": [
+        "0 images, 0 native tables, 0 native charts, 0 embedded fonts in Mobility 2035 export (0.05 MB)"
+      ],
+      "official_url": "https://chatgpt.com/"
+    },
+    "microsoft-365-copilot": {
+      "tool": "Microsoft 365 Copilot",
+      "slug": "microsoft-365-copilot",
+      "tested_native_pptx": true,
+      "outputs": [
+        "M365 PowerPoint",
+        "Word",
+        "Excel"
+      ],
+      "own_pptx_master": "Native inside PowerPoint & M365 SharePoint",
+      "mcp_server": {
+        "available": false,
+        "details": "M365 Graph enterprise ecosystem"
+      },
+      "pricing_verified": {
+        "annual_usd_range": "216-360+ USD/user/yr plus qualifying M365 license",
+        "free_tier": "None standalone"
+      },
+      "caveats": [
+        "Minimal OOXML structure in Copilot Chat export (1.9 boxes/slide, 0 vector shapes, 0 tables, 0 charts, 0 fonts)"
+      ],
+      "official_url": "https://www.microsoft.com/microsoft-365/copilot"
+    },
+    "gamma": {
+      "tool": "Gamma",
+      "slug": "gamma",
+      "tested_native_pptx": false,
+      "cohort_outcome": "rasterized_desktop_capture (9 image-only slides via PowerPoint for Mac capture; excluded from primary OOXML-PEI ranking)",
+      "outputs": [
+        "Web cards",
+        "docs",
+        "sites",
+        ".pptx export"
+      ],
+      "own_pptx_master": "Applies house theme styling; vendor docs note font/gradient shifts on .pptx export",
+      "mcp_server": {
+        "available": true,
+        "details": "Pro API/automation gated to paid Pro tier (€18/mo)"
+      },
+      "pricing_verified": {
+        "free_tier": "400 one-time credits with Gamma watermark",
+        "plus_annual_per_month_eur": 8.0,
+        "plus_annual_total_eur": 96.0,
+        "pro_monthly_eur": 18.0
+      },
+      "official_url": "https://gamma.app/"
+    },
+    "plus-ai": {
+      "tool": "Plus AI",
+      "slug": "plus-ai",
+      "tested_native_pptx": false,
+      "outputs": [
+        "Presentations only (Google Slides & PowerPoint add-in)"
+      ],
+      "own_pptx_master": "Operates natively inside PowerPoint & Google Slides (up to 30-slide generation limits documented)",
+      "mcp_server": {
+        "available": true,
+        "details": "Gated to Team tier ($30/user/mo)"
+      },
+      "pricing_verified": {
+        "free_tier": "No permanent free plan (card-required 7-day trial)",
+        "basic_annual_total_usd": 120.0,
+        "team_annual_total_usd": 360.0
+      },
+      "official_url": "https://www.plusdocs.com/"
+    },
+    "beautiful-ai": {
+      "tool": "Beautiful.ai",
+      "slug": "beautiful-ai",
+      "tested_native_pptx": false,
+      "outputs": [
+        "Presentations only"
+      ],
+      "own_pptx_master": "Smart Slide layout guardrails",
+      "mcp_server": {
+        "available": false
+      },
+      "pricing_verified": {
+        "free_tier": "No free plan (14-day card trial)",
+        "pro_annual_total_usd": 174.0
+      },
+      "official_url": "https://www.beautiful.ai/"
+    },
+    "presentations-ai": {
+      "tool": "Presentations.AI",
+      "slug": "presentations-ai",
+      "tested_native_pptx": false,
+      "cohort_outcome": "rasterized_desktop_capture (12 image-only slides via PowerPoint for Mac capture; excluded from primary OOXML-PEI ranking)",
+      "outputs": [
+        "Presentations only (.pptx / .pdf)"
+      ],
+      "own_pptx_master": "Custom corporate templates gated to Gold ($50/mo)",
+      "mcp_server": {
+        "available": false
+      },
+      "pricing_verified": {
+        "free_tier": "100 Starter credits",
+        "pro_annual_total_usd": 240.0,
+        "gold_monthly_usd": 50.0
+      },
+      "official_url": "https://www.presentations.ai/"
+    }
+  }
+}

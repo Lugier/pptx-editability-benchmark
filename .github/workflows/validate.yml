@@ -1,0 +1,26 @@
+name: Validate OOXML Benchmark & Parity
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test-python-node-parity:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Install Python test dependencies
+        run: pip install -e ".[dev,app]" pyarrow
+      - name: Run full pytest + JS parity + MCP server test suite
+        run: pytest -v
+      - name: Run npm package CLI smoke test
+        run: node packages/npm-pptx-editability-audit/bin/cli.js dataset/fixtures/slaide-mobility-2035.pptx --fail-below 75
+      - name: Run CI example script
+        run: python examples/ci-audit.py

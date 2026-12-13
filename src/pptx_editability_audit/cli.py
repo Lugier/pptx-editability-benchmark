@@ -90,9 +90,12 @@ def main(argv: list[str] | None = None) -> int:
         fieldnames = [
             "file",
             "pei_score",
+            "pei_chart_priority",
+            "pei_minimalist_semantic",
             "editability_score",
             "slides",
             "flattened_slides",
+            "title_placeholder_slides",
             "words",
             "text_boxes",
             "non_text_shapes",
@@ -115,14 +118,18 @@ def main(argv: list[str] | None = None) -> int:
             r = rec["report"]
             x = rec["extras"]
             p = rec["pei"]
-            assert isinstance(r, dict) and isinstance(x, dict) and isinstance(p, dict)
+            s = rec["sensitivity"]
+            assert isinstance(r, dict) and isinstance(x, dict) and isinstance(p, dict) and isinstance(s, dict)
             writer.writerow(
                 {
                     "file": rec["file"],
                     "pei_score": p["total"],
+                    "pei_chart_priority": s["chart_priority"],
+                    "pei_minimalist_semantic": s["minimalist_semantic"],
                     "editability_score": r["score"],
                     "slides": r["slide_count"],
                     "flattened_slides": r["likely_flattened_slides"],
+                    "title_placeholder_slides": x["title_placeholder_slides"],
                     "words": r["total_words"],
                     "text_boxes": r["total_text_boxes"],
                     "non_text_shapes": r["non_text_shapes"],

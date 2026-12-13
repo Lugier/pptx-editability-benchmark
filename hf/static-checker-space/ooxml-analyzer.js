@@ -9,6 +9,25 @@
   "use strict";
 
   const WIDE_SLIDE_EMU = 12192000;
+  const DEFAULT_SLIDE_HEIGHT_EMU = 6858000;
+  const OOXML_PEI_RUBRIC_VERSION = "ooxml-pei-v0.2";
+  const SENSITIVITY_PRESETS = {
+    balanced_v2: {
+      non_flat: 20, populated: 10, modular_tb: 15, vector_shapes: 10,
+      native_tables: 10, native_charts: 10, masters: 5, title_placeholders: 5,
+      text_reflow: 5, embedded_fonts: 10,
+    },
+    chart_priority: {
+      non_flat: 17, populated: 8, modular_tb: 12, vector_shapes: 8,
+      native_tables: 12, native_charts: 18, masters: 5, title_placeholders: 5,
+      text_reflow: 5, embedded_fonts: 10,
+    },
+    minimalist_semantic: {
+      non_flat: 25, populated: 10, modular_tb: 12, vector_shapes: 8,
+      native_tables: 7, native_charts: 8, masters: 6, title_placeholders: 8,
+      text_reflow: 6, embedded_fonts: 10,
+    },
+  };
   const NAMED_ENTS = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'" };
 
   function decodeXml(str) {
@@ -183,6 +202,10 @@
 
     const sldSz = presXml.match(/<p:sldSz\b[^>]*>/)?.[0] ?? "";
     const slideWidthEmu = Number(sldSz.match(/\bcx="(\d+)"/)?.[1] ?? 0) || null;
+    const slideHeightEmu = Number(sldSz.match(/\bcy="(\d+)"/)?.[1] ?? 0) || null;
+    const canvasCx = slideWidthEmu || WIDE_SLIDE_EMU;
+    const canvasCy = slideHeightEmu || DEFAULT_SLIDE_HEIGHT_EMU;
+    const slideAreaEmu2 = canvasCx * canvasCy;
     const scale = slideWidthEmu ? WIDE_SLIDE_EMU / slideWidthEmu : 1;
     const embeddedFonts = [...presXml.matchAll(/<p:embeddedFont>[\s\S]*?<p:font\b[^>]*\btypeface="([^"]*)"/g)].map(
       (m) => decodeXml(m[1])
@@ -196,6 +219,7 @@
     const slides = [];
     const sizedRuns = [];
     let chartsWithWorkbook = 0;
+    let titlePlaceholderSlides = 0;
     let wrapNoneBoxes = 0;
     let totalBoxesForWrap = 0;
 
@@ -233,6 +257,7 @@
       let spWords = 0;
       let textBoxes = 0;
       let shapes = 0;
+      let titleInPlaceholder = false;
       for (const sp of xml.matchAll(/<p:sp\b(?![^>]*\/>)[^>]*>([\s\S]*?)<\/p:sp>/g)) {
         shapes++;
         const txt = extractText(sp[1]);
@@ -240,16 +265,31 @@
           textBoxes++;
           totalBoxesForWrap++;
           spWords += wordCount(txt);
+          if (/<p:ph\b[^>]*\btype="(?:title|ctrTitle)"/.test(sp[1])) titleInPlaceholder = true;
           const bp = sp[1].match(/<a:bodyPr\b[^>]*>/)?.[0] ?? "";
           if (/\bwrap="none"/.test(bp)) wrapNoneBoxes++;
         }
       }
+      if (titleInPlaceholder) titlePlaceholderSlides++;
       shapes += countMatches(xml, /<p:cxnSp(?:\s|\/|>)/g);
       const words = Math.max(spWords, wordCount(extractText(xml)));
       const nativeTables = countMatches(xml, /<a:tbl(?:\s|\/|>)/g);
       const images = countMatches(xml, /<p:pic(?:\s|\/|>)/g);
       const hasAnimation = /<p:timing(?:\s|\/|>)/.test(xml);
-      const likelyFlattened = images >= 1 && words <= 5 && nativeTables === 0 && nativeCharts === 0;
+      let maxImageCoverage = 0;
+      if (slideAreaEmu2 > 0) {
+        for (const pic of xml.matchAll(/<p:pic\b(?![^>]*\/>)[^>]*>([\s\S]*?)<\/p:pic>/g)) {
+          const ext = pic[1].match(/<a:ext\b[^>]*\bcx="(\d+)"[^>]*\bcy="(\d+)"/);
+          if (ext) {
+            const cov = Math.min(1, (Number(ext[1]) * Number(ext[2])) / slideAreaEmu2);
+            if (cov > maxImageCoverage) maxImageCoverage = cov;
+          }
+        }
+      }
+      const hasNativeData = nativeTables > 0 || nativeCharts > 0;
+      const likelyFlattened = images >= 1 && !hasNativeData && (
+        textBoxes === 0 || (maxImageCoverage >= 0.65 && words <= 2 && textBoxes <= 1 && shapes <= 1)
+      );
 
       for (const r of xml.matchAll(/<a:r>([\s\S]*?)<\/a:r>/g)) {
         const w = wordCount(extractText(r[1]));
@@ -289,6 +329,7 @@
       uniqueLayouts: layouts.size,
       uniqueMasters: masters.size,
       likelyFlattenedSlides: slides.filter((s) => s.likelyFlattened).length,
+      titlePlaceholderSlides,
       wrapNonePct: totalBoxesForWrap > 0 ? Number(((wrapNoneBoxes / totalBoxesForWrap) * 100).toFixed(1)) : null,
       medianFontPt13in,
       embeddedFonts,
@@ -300,33 +341,78 @@
       ...base,
       score: computeScore(base),
       pei: computePei(base),
+      sensitivity: computeSensitivity(base),
       checks: buildChecks(base, locale),
+    };
+  }
+
+  function normalizedAxes(base) {
+    const n = base.slideCount;
+    if (!n) {
+      return {
+        non_flat: 0, populated: 0, modular_tb: 0, vector_shapes: 0,
+        native_tables: 0, native_charts: 0, masters: 0, title_placeholders: 0,
+        text_reflow: 0, embedded_fonts: 0,
+      };
+    }
+    const slidesWithContent = base.slides.filter(
+      (s) => s.textBoxes > 0 || s.nativeTables > 0 || s.nativeCharts > 0
+    ).length;
+    return {
+      non_flat: (n - base.likelyFlattenedSlides) / n,
+      populated: slidesWithContent / n,
+      modular_tb: Math.min(1, (base.totalTextBoxes / n) / 4),
+      vector_shapes: Math.min(1, (base.nonTextShapes / n) / 4),
+      native_tables: base.totalNativeTables > 0 ? 1 : 0,
+      native_charts: base.chartsWithWorkbook > 0 ? 1 : (base.totalNativeCharts > 0 ? 0.5 : 0),
+      masters: (base.uniqueMasters > 0 && base.uniqueLayouts > 0) ? 1 : (base.uniqueLayouts > 0 ? 0.6 : 0),
+      title_placeholders: Math.min(1, (base.titlePlaceholderSlides || 0) / n),
+      text_reflow: base.wrapNonePct !== null ? Math.max(0, 1 - (base.wrapNonePct / 100)) : 0,
+      embedded_fonts: base.embeddedFonts.length >= 3 ? 1 : (base.embeddedFonts.length >= 1 ? 0.6 : 0),
+    };
+  }
+
+  function scoreWeightedAxes(norm, weights) {
+    const pts = {};
+    for (const k of Object.keys(weights)) pts[k] = Math.round(weights[k] * norm[k]);
+    const nonFlattening = pts.non_flat + pts.populated;
+    const modularStructure = pts.modular_tb + pts.vector_shapes;
+    const tablesAndCharts = pts.native_tables + pts.native_charts;
+    const themeAndReflow = pts.masters + pts.title_placeholders + pts.text_reflow;
+    const fontPortability = pts.embedded_fonts;
+    const total = nonFlattening + modularStructure + tablesAndCharts + themeAndReflow + fontPortability;
+    return {
+      nonFlattening,
+      modularStructure,
+      tablesAndCharts,
+      themeAndReflow,
+      fontPortability,
+      total,
+      rubricVersion: OOXML_PEI_RUBRIC_VERSION,
     };
   }
 
   function computePei(base) {
     if (!base.slideCount) {
-      return { nonFlattening: 0, containers: 0, geometryTables: 0, packagingFonts: 0, chartWorkbooks: 0, total: 0 };
+      return {
+        nonFlattening: 0, modularStructure: 0, tablesAndCharts: 0,
+        themeAndReflow: 0, fontPortability: 0, total: 0, rubricVersion: OOXML_PEI_RUBRIC_VERSION,
+      };
     }
-    const n = base.slideCount;
-    const nonFlattening = Math.round(30 * ((n - base.likelyFlattenedSlides) / n));
-    const containers =
-      Math.min(15, Math.round(15 * ((base.totalTextBoxes / n) / 15))) +
-      Math.min(10, Math.round(10 * ((base.totalWords / n) / 120)));
-    const geometryTables =
-      Math.min(15, Math.round(15 * ((base.nonTextShapes / n) / 12))) +
-      (base.totalNativeTables > 0 ? 5 : 0);
-    const slidesWithContent = base.slides.filter(
-      (s) => s.textBoxes > 0 || s.nativeTables > 0 || s.nativeCharts > 0
-    ).length;
-    const masterPts = base.uniqueMasters > 0 && base.uniqueLayouts > 0 ? 5 : 0;
-    const contentPts = Math.min(5, Math.round(5 * (slidesWithContent / n)));
-    const fontPts = base.embeddedFonts.length >= 3 ? 5 : base.embeddedFonts.length >= 1 ? 3 : 0;
-    const packagingFonts = masterPts + contentPts + fontPts;
-    const chartWorkbooks = (base.totalNativeCharts > 0 ? 5 : 0) + (base.chartsWithWorkbook > 0 ? 5 : 0);
-    const total = nonFlattening + containers + geometryTables + packagingFonts + chartWorkbooks;
-    return { nonFlattening, containers, geometryTables, packagingFonts, chartWorkbooks, total };
+    return scoreWeightedAxes(normalizedAxes(base), SENSITIVITY_PRESETS.balanced_v2);
   }
 
-  return { analyzePptxBuffer, computePei };
+  function computeSensitivity(base) {
+    if (!base.slideCount) {
+      return { balancedV2: 0, chartPriority: 0, minimalistSemantic: 0 };
+    }
+    const norm = normalizedAxes(base);
+    return {
+      balancedV2: scoreWeightedAxes(norm, SENSITIVITY_PRESETS.balanced_v2).total,
+      chartPriority: scoreWeightedAxes(norm, SENSITIVITY_PRESETS.chart_priority).total,
+      minimalistSemantic: scoreWeightedAxes(norm, SENSITIVITY_PRESETS.minimalist_semantic).total,
+    };
+  }
+
+  return { analyzePptxBuffer, computePei, computeSensitivity, OOXML_PEI_RUBRIC_VERSION, SENSITIVITY_PRESETS };
 });

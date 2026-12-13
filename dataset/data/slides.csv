@@ -1,0 +1,67 @@
+tool,slug,slide_number,slide_path,words,text_boxes,shapes,non_text_shapes,native_tables,native_charts,images,has_animation,layout,master,likely_flattened
+Slaide,slaide,1,ppt/slides/slide1.xml,54,6,9,3,0,0,1,True,ppt/slideLayouts/slideLayout1.xml,ppt/slideMasters/slideMaster1.xml,False
+Slaide,slaide,2,ppt/slides/slide2.xml,121,13,22,9,0,0,1,True,ppt/slideLayouts/slideLayout1.xml,ppt/slideMasters/slideMaster1.xml,False
+Slaide,slaide,3,ppt/slides/slide3.xml,147,18,36,18,0,0,1,True,ppt/slideLayouts/slideLayout1.xml,ppt/slideMasters/slideMaster1.xml,False
+Slaide,slaide,4,ppt/slides/slide4.xml,165,24,36,12,0,0,0,True,ppt/slideLayouts/slideLayout1.xml,ppt/slideMasters/slideMaster1.xml,False
+Slaide,slaide,5,ppt/slides/slide5.xml,174,32,61,29,0,0,0,True,ppt/slideLayouts/slideLayout1.xml,ppt/slideMasters/slideMaster1.xml,False
+Slaide,slaide,6,ppt/slides/slide6.xml,135,24,48,24,0,0,0,True,ppt/slideLayouts/slideLayout1.xml,ppt/slideMasters/slideMaster1.xml,False
+Slaide,slaide,7,ppt/slides/slide7.xml,259,30,45,15,0,0,1,True,ppt/slideLayouts/slideLayout1.xml,ppt/slideMasters/slideMaster1.xml,False
+Slaide,slaide,8,ppt/slides/slide8.xml,180,19,32,13,0,0,0,True,ppt/slideLayouts/slideLayout1.xml,ppt/slideMasters/slideMaster1.xml,False
+Slaide,slaide,9,ppt/slides/slide9.xml,152,34,69,35,0,0,0,True,ppt/slideLayouts/slideLayout1.xml,ppt/slideMasters/slideMaster1.xml,False
+Slaide,slaide,10,ppt/slides/slide10.xml,185,14,36,22,0,0,11,True,ppt/slideLayouts/slideLayout1.xml,ppt/slideMasters/slideMaster1.xml,False
+Slaide,slaide,11,ppt/slides/slide11.xml,201,5,7,2,1,0,0,True,ppt/slideLayouts/slideLayout1.xml,ppt/slideMasters/slideMaster1.xml,False
+Slaide,slaide,12,ppt/slides/slide12.xml,256,17,31,14,0,0,1,True,ppt/slideLayouts/slideLayout1.xml,ppt/slideMasters/slideMaster1.xml,False
+Slaide,slaide,13,ppt/slides/slide13.xml,215,41,56,15,0,0,1,False,ppt/slideLayouts/slideLayout1.xml,ppt/slideMasters/slideMaster1.xml,False
+Canva,canva,1,ppt/slides/slide1.xml,0,0,0,0,0,0,0,False,ppt/slideLayouts/slideLayout7.xml,ppt/slideMasters/slideMaster1.xml,False
+Canva,canva,2,ppt/slides/slide2.xml,12,2,6,4,0,0,0,False,ppt/slideLayouts/slideLayout7.xml,ppt/slideMasters/slideMaster1.xml,False
+Canva,canva,3,ppt/slides/slide3.xml,18,4,8,4,0,0,0,False,ppt/slideLayouts/slideLayout7.xml,ppt/slideMasters/slideMaster1.xml,False
+Canva,canva,4,ppt/slides/slide4.xml,54,11,20,9,0,0,0,False,ppt/slideLayouts/slideLayout7.xml,ppt/slideMasters/slideMaster1.xml,False
+Canva,canva,5,ppt/slides/slide5.xml,32,6,16,10,0,0,0,False,ppt/slideLayouts/slideLayout7.xml,ppt/slideMasters/slideMaster1.xml,False
+Canva,canva,6,ppt/slides/slide6.xml,46,19,25,6,0,0,0,False,ppt/slideLayouts/slideLayout7.xml,ppt/slideMasters/slideMaster1.xml,False
+Canva,canva,7,ppt/slides/slide7.xml,27,5,9,4,0,0,0,False,ppt/slideLayouts/slideLayout7.xml,ppt/slideMasters/slideMaster1.xml,False
+Manus,manus-ai,1,ppt/slides/slide1.xml,23,3,4,1,0,0,1,False,ppt/slideLayouts/slideLayout1.xml,ppt/slideMasters/slideMaster1.xml,False
+Manus,manus-ai,2,ppt/slides/slide2.xml,77,8,10,2,0,0,4,False,ppt/slideLayouts/slideLayout1.xml,ppt/slideMasters/slideMaster1.xml,False
+Manus,manus-ai,3,ppt/slides/slide3.xml,76,5,6,1,0,0,1,False,ppt/slideLayouts/slideLayout1.xml,ppt/slideMasters/slideMaster1.xml,False
+Manus,manus-ai,4,ppt/slides/slide4.xml,88,7,9,2,0,0,1,False,ppt/slideLayouts/slideLayout1.xml,ppt/slideMasters/slideMaster1.xml,False
+Manus,manus-ai,5,ppt/slides/slide5.xml,65,5,6,1,0,1,1,False,ppt/slideLayouts/slideLayout1.xml,ppt/slideMasters/slideMaster1.xml,False
+Manus,manus-ai,6,ppt/slides/slide6.xml,72,5,7,2,0,0,1,False,ppt/slideLayouts/slideLayout1.xml,ppt/slideMasters/slideMaster1.xml,False
+Manus,manus-ai,7,ppt/slides/slide7.xml,89,6,7,1,0,0,1,False,ppt/slideLayouts/slideLayout1.xml,ppt/slideMasters/slideMaster1.xml,False
+Manus,manus-ai,8,ppt/slides/slide8.xml,64,5,6,1,0,0,1,False,ppt/slideLayouts/slideLayout1.xml,ppt/slideMasters/slideMaster1.xml,False
+Manus,manus-ai,9,ppt/slides/slide9.xml,79,14,15,1,0,0,1,False,ppt/slideLayouts/slideLayout1.xml,ppt/slideMasters/slideMaster1.xml,False
+Manus,manus-ai,10,ppt/slides/slide10.xml,56,4,6,2,0,0,1,False,ppt/slideLayouts/slideLayout1.xml,ppt/slideMasters/slideMaster1.xml,False
+Claude,claude,1,ppt/slides/slide1.xml,24,3,4,1,0,0,1,False,ppt/slideLayouts/slideLayout1.xml,ppt/slideMasters/slideMaster1.xml,False
+Claude,claude,2,ppt/slides/slide2.xml,126,11,15,4,0,0,0,False,ppt/slideLayouts/slideLayout6.xml,ppt/slideMasters/slideMaster1.xml,False
+Claude,claude,3,ppt/slides/slide3.xml,70,4,4,0,0,1,0,False,ppt/slideLayouts/slideLayout6.xml,ppt/slideMasters/slideMaster1.xml,False
+Claude,claude,4,ppt/slides/slide4.xml,112,7,7,0,0,0,0,False,ppt/slideLayouts/slideLayout6.xml,ppt/slideMasters/slideMaster1.xml,False
+Claude,claude,5,ppt/slides/slide5.xml,70,4,4,0,0,1,0,False,ppt/slideLayouts/slideLayout6.xml,ppt/slideMasters/slideMaster1.xml,False
+Claude,claude,6,ppt/slides/slide6.xml,102,8,8,0,0,0,5,False,ppt/slideLayouts/slideLayout6.xml,ppt/slideMasters/slideMaster1.xml,False
+Claude,claude,7,ppt/slides/slide7.xml,104,4,4,0,0,1,0,False,ppt/slideLayouts/slideLayout6.xml,ppt/slideMasters/slideMaster1.xml,False
+Claude,claude,8,ppt/slides/slide8.xml,114,16,24,8,0,0,0,False,ppt/slideLayouts/slideLayout6.xml,ppt/slideMasters/slideMaster1.xml,False
+Claude,claude,9,ppt/slides/slide9.xml,79,4,4,0,0,1,0,False,ppt/slideLayouts/slideLayout6.xml,ppt/slideMasters/slideMaster1.xml,False
+Claude,claude,10,ppt/slides/slide10.xml,102,9,13,4,0,0,5,False,ppt/slideLayouts/slideLayout6.xml,ppt/slideMasters/slideMaster1.xml,False
+Claude,claude,11,ppt/slides/slide11.xml,88,12,12,0,0,0,0,False,ppt/slideLayouts/slideLayout6.xml,ppt/slideMasters/slideMaster1.xml,False
+ChatGPT,chatgpt,1,ppt/slides/slide1.xml,22,3,35,32,0,0,0,False,ppt/slideLayouts/slideLayout7.xml,ppt/slideMasters/slideMaster1.xml,False
+ChatGPT,chatgpt,2,ppt/slides/slide2.xml,64,14,21,7,0,0,0,False,ppt/slideLayouts/slideLayout7.xml,ppt/slideMasters/slideMaster1.xml,False
+ChatGPT,chatgpt,3,ppt/slides/slide3.xml,68,14,21,7,0,0,0,False,ppt/slideLayouts/slideLayout7.xml,ppt/slideMasters/slideMaster1.xml,False
+ChatGPT,chatgpt,4,ppt/slides/slide4.xml,64,14,21,7,0,0,0,False,ppt/slideLayouts/slideLayout7.xml,ppt/slideMasters/slideMaster1.xml,False
+ChatGPT,chatgpt,5,ppt/slides/slide5.xml,53,14,21,7,0,0,0,False,ppt/slideLayouts/slideLayout7.xml,ppt/slideMasters/slideMaster1.xml,False
+ChatGPT,chatgpt,6,ppt/slides/slide6.xml,63,14,21,7,0,0,0,False,ppt/slideLayouts/slideLayout7.xml,ppt/slideMasters/slideMaster1.xml,False
+ChatGPT,chatgpt,7,ppt/slides/slide7.xml,49,15,24,9,0,0,0,False,ppt/slideLayouts/slideLayout7.xml,ppt/slideMasters/slideMaster1.xml,False
+ChatGPT,chatgpt,8,ppt/slides/slide8.xml,71,14,21,7,0,0,0,False,ppt/slideLayouts/slideLayout7.xml,ppt/slideMasters/slideMaster1.xml,False
+ChatGPT,chatgpt,9,ppt/slides/slide9.xml,58,14,21,7,0,0,0,False,ppt/slideLayouts/slideLayout7.xml,ppt/slideMasters/slideMaster1.xml,False
+ChatGPT,chatgpt,10,ppt/slides/slide10.xml,65,14,21,7,0,0,0,False,ppt/slideLayouts/slideLayout7.xml,ppt/slideMasters/slideMaster1.xml,False
+ChatGPT,chatgpt,11,ppt/slides/slide11.xml,43,6,8,2,0,0,0,False,ppt/slideLayouts/slideLayout7.xml,ppt/slideMasters/slideMaster1.xml,False
+ChatGPT,chatgpt,12,ppt/slides/slide12.xml,54,11,12,1,0,0,0,False,ppt/slideLayouts/slideLayout7.xml,ppt/slideMasters/slideMaster1.xml,False
+Microsoft 365 Copilot,microsoft-365-copilot,1,ppt/slides/slide1.xml,6,1,1,0,0,0,1,False,ppt/slideLayouts/slideLayout1.xml,ppt/slideMasters/slideMaster1.xml,False
+Microsoft 365 Copilot,microsoft-365-copilot,2,ppt/slides/slide2.xml,16,2,2,0,0,0,1,False,ppt/slideLayouts/slideLayout1.xml,ppt/slideMasters/slideMaster1.xml,False
+Microsoft 365 Copilot,microsoft-365-copilot,3,ppt/slides/slide3.xml,16,2,2,0,0,0,1,False,ppt/slideLayouts/slideLayout1.xml,ppt/slideMasters/slideMaster1.xml,False
+Microsoft 365 Copilot,microsoft-365-copilot,4,ppt/slides/slide4.xml,14,2,2,0,0,0,1,False,ppt/slideLayouts/slideLayout1.xml,ppt/slideMasters/slideMaster1.xml,False
+Microsoft 365 Copilot,microsoft-365-copilot,5,ppt/slides/slide5.xml,10,2,2,0,0,0,1,False,ppt/slideLayouts/slideLayout1.xml,ppt/slideMasters/slideMaster1.xml,False
+Microsoft 365 Copilot,microsoft-365-copilot,6,ppt/slides/slide6.xml,19,2,2,0,0,0,1,False,ppt/slideLayouts/slideLayout1.xml,ppt/slideMasters/slideMaster1.xml,False
+Microsoft 365 Copilot,microsoft-365-copilot,7,ppt/slides/slide7.xml,14,2,2,0,0,0,0,False,ppt/slideLayouts/slideLayout1.xml,ppt/slideMasters/slideMaster1.xml,False
+Microsoft 365 Copilot,microsoft-365-copilot,8,ppt/slides/slide8.xml,14,2,2,0,0,0,0,False,ppt/slideLayouts/slideLayout1.xml,ppt/slideMasters/slideMaster1.xml,False
+Control Baseline Fixture,corporate-baseline,1,ppt/slides/slide1.xml,25,3,4,1,0,0,0,False,ppt/slideLayouts/slideLayout1.xml,ppt/slideMasters/slideMaster1.xml,False
+Control Baseline Fixture,corporate-baseline,2,ppt/slides/slide2.xml,68,2,3,1,0,0,0,False,ppt/slideLayouts/slideLayout2.xml,ppt/slideMasters/slideMaster1.xml,False
+Control Baseline Fixture,corporate-baseline,3,ppt/slides/slide3.xml,47,1,2,1,1,0,0,False,ppt/slideLayouts/slideLayout2.xml,ppt/slideMasters/slideMaster1.xml,False
+Control Baseline Fixture,corporate-baseline,4,ppt/slides/slide4.xml,62,3,4,1,0,0,0,False,ppt/slideLayouts/slideLayout2.xml,ppt/slideMasters/slideMaster1.xml,False
+Control Baseline Fixture,corporate-baseline,5,ppt/slides/slide5.xml,38,2,3,1,0,0,0,False,ppt/slideLayouts/slideLayout1.xml,ppt/slideMasters/slideMaster1.xml,False

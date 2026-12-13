@@ -54,7 +54,8 @@ def main() -> int:
         repo_id=dataset_id,
         repo_type="dataset",
         folder_path=str(ROOT / "dataset"),
-        commit_message="Publish 2026 Best AI Presentation Makers editable PPTX benchmark dataset",
+        delete_patterns=["data/results.json"],
+        commit_message="Publish v0.2 Parquet splits (default + slides) and fix HF Dataset Viewer",
     )
     print(f"Dataset live: https://huggingface.co/datasets/{dataset_id}")
 
@@ -84,12 +85,18 @@ def main() -> int:
                     dst_file.parent.mkdir(parents=True, exist_ok=True)
                     dst_file.write_bytes(src_file.read_bytes())
 
+        raw_json = ROOT / "dataset" / "raw" / "results.json"
+        if raw_json.exists():
+            space_json = stage / "dataset" / "data" / "results.json"
+            space_json.parent.mkdir(parents=True, exist_ok=True)
+            space_json.write_bytes(raw_json.read_bytes())
+
         (stage / "LICENSE").write_bytes((ROOT / "LICENSE").read_bytes())
         api.upload_folder(
             repo_id=space_id,
             repo_type="space",
             folder_path=str(stage),
-            commit_message="Deploy client-side PPTX Editability Checker & Benchmark Static Space",
+            commit_message="Deploy OOXML-PEI v0.2 Checker & Sensitivity Benchmark Space",
         )
     print(f"Space live: https://huggingface.co/spaces/{space_id}")
 

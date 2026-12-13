@@ -19,6 +19,7 @@ from pptx_editability_audit import (  # noqa: E402
     PptxEditabilityError,
     analyze_pptx,
     compute_pei,
+    compute_sensitivity,
     format_markdown_report,
     report_to_dict,
 )
@@ -27,13 +28,13 @@ DATA_DIR = ROOT / "dataset" / "data"
 FIXTURES_DIR = ROOT / "dataset" / "fixtures"
 
 SAMPLE_OPTIONS: dict[str, Path] = {
-    "Slaide (PEI 90/100 · Mobility 2035 · 13 slides)": FIXTURES_DIR / "slaide-mobility-2035.pptx",
-    "ChatGPT (PEI 67/100 · Mobility 2035 · 12 slides)": FIXTURES_DIR / "chatgpt-mobility-2035.pptx",
-    "Manus (PEI 67/100 · Mobility 2035 · 10 slides)": FIXTURES_DIR / "manus-ai-mobility-2035.pptx",
-    "Claude (PEI 62/100 · Mobility 2035 · 11 slides)": FIXTURES_DIR / "claude-mobility-2035.pptx",
-    "Canva (PEI 60/100 · Mobility 2035 · 7 slides)": FIXTURES_DIR / "canva-mobility-2035.pptx",
-    "Microsoft 365 Copilot (PEI 43/100 · Mobility 2035 · 8 slides)": FIXTURES_DIR / "microsoft-365-copilot-mobility-2035.pptx",
-    "Control Baseline Template (PEI 52/100 · 5 slides)": FIXTURES_DIR / "corporate-baseline-template.pptx",
+    "Slaide (OOXML-PEI 80/100 · Mobility 2035 · 13 slides)": FIXTURES_DIR / "slaide-mobility-2035.pptx",
+    "Canva (OOXML-PEI 74/100 · Mobility 2035 · 7 slides)": FIXTURES_DIR / "canva-mobility-2035.pptx",
+    "Manus (OOXML-PEI 72/100 · Mobility 2035 · 10 slides)": FIXTURES_DIR / "manus-ai-mobility-2035.pptx",
+    "Claude (OOXML-PEI 69/100 · Mobility 2035 · 11 slides)": FIXTURES_DIR / "claude-mobility-2035.pptx",
+    "ChatGPT (OOXML-PEI 65/100 · Mobility 2035 · 12 slides)": FIXTURES_DIR / "chatgpt-mobility-2035.pptx",
+    "Microsoft 365 Copilot (OOXML-PEI 47/100 · Mobility 2035 · 8 slides)": FIXTURES_DIR / "microsoft-365-copilot-mobility-2035.pptx",
+    "Control Baseline Template (OOXML-PEI 61/100 · 5 slides)": FIXTURES_DIR / "corporate-baseline-template.pptx",
 }
 
 SLIDE_HEADERS = [
@@ -54,15 +55,18 @@ def load_benchmark_tables() -> tuple[list[list[Any]], list[str]]:
     scored_rows: list[list[Any]] = []
     headers = [
         "Tool",
-        "PEI-100 Score",
+        "OOXML-PEI v0.2",
+        "Chart Prio",
+        "Minimalist Sem.",
         "Base Score",
         "Slides",
+        "Title Placeholders",
         "Words (/slide)",
         "Text Boxes (/slide)",
         "Vector Shapes (/slide)",
         "Tables",
         "Charts (Workbook)",
-        "Packaging & Fonts",
+        "Theme & Reflow",
         "Wrap None %",
         "Median Font (pt)",
         "Embedded Fonts",
@@ -79,14 +83,17 @@ def load_benchmark_tables() -> tuple[list[list[Any]], list[str]]:
                 [
                     row["tool"],
                     int(row["pei_score"]),
+                    int(row["pei_chart_priority"]),
+                    int(row["pei_minimalist_semantic"]),
                     int(row["editability_score"]),
                     slides,
+                    f"{row['title_placeholder_slides']}/{slides}",
                     f"{words} ({words / slides:.1f})",
                     f"{boxes} ({boxes / slides:.1f})",
                     f"{shapes} ({shapes / slides:.1f})",
                     int(row["native_tables"]),
                     f"{row['native_charts']} ({row['charts_with_workbook']})",
-                    f"{row['pei_packaging_fonts']}/15",
+                    f"{row['pei_theme_and_reflow']}/15",
                     row["wrap_none_pct"] or "—",
                     row["median_font_pt_13in"] or "—",
                     row["embedded_fonts"] or "—",
@@ -130,18 +137,20 @@ def inspect_deck(
         return err, [], err, json.dumps({"error": str(exc)}, indent=2)
 
     pei = compute_pei(report, extras)
+    sens = compute_sensitivity(report, extras)
     check_lines = "\n".join(
         f"- {'PASS' if c.passed else 'WARN'} — **{c.label}:** {c.detail}" for c in report.checks
     )
     summary_md = (
-        f"### {display_name} — PEI-100 Score: **{pei.total}/100** (Base Anti-Flattening: **{report.score}/100**)\n\n"
+        f"### {display_name} — OOXML-PEI v0.2 Score: **{pei.total}/100** (Base Anti-Flattening: **{report.score}/100**)\n\n"
+        f"- Sensitivity Presets: Balanced **{sens.balanced_v2}/100** · Chart-Priority **{sens.chart_priority}/100** · Minimalist-Semantic **{sens.minimalist_semantic}/100**\n\n"
         f"| Dimension | Measured |\n|---|---|\n"
-        f"| 1. Non-Flattening Integrity (`max 30`) | **{pei.non_flattening}/30** ({report.slide_count} slides, {report.likely_flattened_slides} flattened) |\n"
-        f"| 2. Editable Containers & Words (`max 25`) | **{pei.containers}/25** ({report.total_text_boxes} boxes = {report.total_text_boxes / max(1, report.slide_count):.1f}/slide, {report.total_words} words) |\n"
-        f"| 3. Vector Geometry & Tables (`max 20`) | **{pei.geometry_tables}/20** ({report.non_text_shapes} vector shapes, {report.total_native_tables} native table) |\n"
-        f"| 4. Masters, Coverage & Font Embedding (`max 15`) | **{pei.packaging_fonts}/15** ({report.unique_masters}M/{report.unique_layouts}L, {len(extras.embedded_fonts)} embedded fonts) |\n"
-        f"| 5. Native Charts & `.xlsx` Workbooks (`max 10`) | **{pei.chart_workbooks}/10** ({report.total_native_charts} chart parts, {extras.charts_with_workbook} `.xlsx` workbooks) |\n"
-        f"| Reflow (`wrap=\"none\"`) / Median Font (`13.333\"`) | {extras.wrap_none_pct if extras.wrap_none_pct is not None else '—'}% / {extras.median_font_pt_13in or '—'} pt |\n\n"
+        f"| 1. Non-Flattening & Content Coverage (`max 30`) | **{pei.non_flattening}/30** ({report.slide_count} slides, {report.likely_flattened_slides} flattened) |\n"
+        f"| 2. Modular Text & Vector Structure (`max 25`, capped at 4/slide) | **{pei.modular_structure}/25** ({report.total_text_boxes} boxes = {report.total_text_boxes / max(1, report.slide_count):.1f}/slide, {report.non_text_shapes} vector shapes) |\n"
+        f"| 3. Native Tables & Charts (`max 20`) | **{pei.tables_and_charts}/20** ({report.total_native_tables} table, {report.total_native_charts} chart parts, {extras.charts_with_workbook} `.xlsx` workbooks) |\n"
+        f"| 4. Masters, Title Placeholders & Reflow (`max 15`) | **{pei.theme_and_reflow}/15** ({report.unique_masters}M/{report.unique_layouts}L, {extras.title_placeholder_slides} title placeholders, {extras.wrap_none_pct if extras.wrap_none_pct is not None else '—'}% wrap=\"none\") |\n"
+        f"| 5. Embedded Font Portability (`max 10`) | **{pei.font_portability}/10** ({len(extras.embedded_fonts)} embedded fonts) |\n"
+        f"| Median Font (`13.333\"`) | {extras.median_font_pt_13in or '—'} pt |\n\n"
         f"#### Checks\n{check_lines}"
     )
 
@@ -227,14 +236,14 @@ Verify whether an AI presentation maker exports production-ready editable PowerP
                         outputs=[summary_out, slides_out, md_out, json_out],
                     )
 
-            with gr.Tab("2. PEI-100 Empirical Ranking (Mobility 2035)"):
+            with gr.Tab("2. OOXML-PEI v0.2 Ranking (Mobility 2035)"):
                 gr.Markdown(
                     """
 ### Cohort Eligibility & Quantitative Ranking (`n = 6` Native Vendor `.pptx` Exports + Baseline)
 
-Only genuine, native OOXML `.pptx` vendor exports passing package validation (`<p:sld>` editable structures) were admitted to this cohort. Each deck is scored deterministically out of `100`:
-- **Slaide (`#1`, `90/100`)** maximizes editable container density (`25/25`), vector geometry & native tables (`20/20`), and master/font packaging (`15/15`), while scoring `0/10` on native Excel-backed charts (charts export as editable shapes/images).
-- **ChatGPT (`67/100`)** and **Manus (`67/100`)** tie for `#2`, followed by **Claude (`62/100`)**, **Canva (`60/100`)**, and **Microsoft 365 Copilot (`43/100`)**.
+`n = 14` presentation systems were tested in the December 2026 Mobility 2035 batch: `6` delivered native editable `.pptx` OOXML files directly, `7` required non-evaluable desktop screenshot fallbacks (`100%` flattened images), and `1` (Pitch) exported `.pdf` without `.pptx`. Under `OOXML-PEI v0.2` (zero word-count bloat bias):
+- **Slaide (`#1`, `80/100`)** leads across all 3 sensitivity presets (`Balanced 80`, `Chart-Priority 72`, `Minimalist-Semantic 78`), with full modular structure (`25/25`), native table (`10/20`), and embedded fonts (`10/10`), while taking `0/10` on native `.xlsx` charts, `0/5` on semantic `<p:ph>` title placeholders, and `0/5` on `wrap="none"` reflow lock.
+- **Canva (`74/100`)**, **Manus (`72/100` — wins Excel-backed chart bonus)**, **Claude (`69/100` — wins `11/11` title placeholders + reflow)**, **ChatGPT (`65/100`)**, and **Microsoft 365 Copilot (`47/100`)** follow transparently.
                     """
                 )
                 gr.Dataframe(

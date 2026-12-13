@@ -1,0 +1,104 @@
+{
+  "rubric_version": "ooxml-pei-v0.2",
+  "sensitivity_presets": {
+    "balanced_v2": {
+      "non_flat": 20,
+      "populated": 10,
+      "modular_tb": 15,
+      "vector_shapes": 10,
+      "native_tables": 10,
+      "native_charts": 10,
+      "masters": 5,
+      "title_placeholders": 5,
+      "text_reflow": 5,
+      "embedded_fonts": 10
+    },
+    "chart_priority": {
+      "non_flat": 17,
+      "populated": 8,
+      "modular_tb": 12,
+      "vector_shapes": 8,
+      "native_tables": 12,
+      "native_charts": 18,
+      "masters": 5,
+      "title_placeholders": 5,
+      "text_reflow": 5,
+      "embedded_fonts": 10
+    },
+    "minimalist_semantic": {
+      "non_flat": 25,
+      "populated": 10,
+      "modular_tb": 12,
+      "vector_shapes": 8,
+      "native_tables": 7,
+      "native_charts": 8,
+      "masters": 6,
+      "title_placeholders": 8,
+      "text_reflow": 6,
+      "embedded_fonts": 10
+    }
+  },
+  "cohort_capture_summary": {
+    "task": "mobility-2035",
+    "prompt_en": "Create a presentation on 'City of the Future: Mobility in 2035' for a general, interested audience, in English.",
+    "prompt_de": "Erstelle eine Präsentation zum Thema „Stadt der Zukunft: Mobilität in 2035“ für ein allgemeines, interessiertes Publikum auf englisch",
+    "attempted_ai_tools": 14,
+    "native_ooxml_evaluable": 6,
+    "rasterized_desktop_capture": 7,
+    "pdf_only_export": 1,
+    "control_baseline": 1,
+    "outcomes": {
+      "native_ooxml_pptx": [
+        "slaide",
+        "canva",
+        "manus-ai",
+        "claude",
+        "chatgpt",
+        "microsoft-365-copilot"
+      ],
+      "rasterized_image_pptx": [
+        "Decktopus (3 image-only slides)",
+        "Gamma (9 image-only slides)",
+        "Genspark AI (7 image-only slides)",
+        "PopAIpro (7 image-only slides)",
+        "Presentations AI (12 image-only slides)",
+        "Slidesgo (8 image-only slides)",
+        "ViziSlides (7 image-only slides)"
+      ],
+      "non_pptx_export": [
+        "Pitch (Pitch.com.pdf — .pptx excluded in capture)"
+      ]
+    },
+    "note": "All 7 rasterized PowerPoint-for-Mac captures exported 0 editable text boxes and 0 vector shapes (100% flattened slide images). Only genuine directly parseable native .pptx packages (n = 6 AI tools + 1 baseline) were scored in the primary OOXML-PEI ranking to avoid conflating UI/tier export locks with native OOXML layout engines."
+  },
+  "academic_references": [
+    {
+      "name": "SlidesGen-Bench",
+      "title": "SlidesGen-Bench: Evaluating Slides Generation via Computational and Quantitative Metrics",
+      "venue": "EMNLP 2026 / arXiv:2601.09487",
+      "url": "https://arxiv.org/abs/2601.09487",
+      "relationship": "Coined PEI (Presentation Editability Intelligence) alongside Content & Aesthetics; OOXML-PEI complements visual PEI with deterministic OOXML XML package inspection."
+    },
+    {
+      "name": "PresentBench",
+      "title": "PresentBench: A Fine-Grained Rubric-Based Benchmark for Slide Generation",
+      "venue": "Tsinghua University / arXiv:2603.07244",
+      "url": "https://arxiv.org/abs/2603.07244",
+      "relationship": "238 fine-grained checklist instances evaluating slide generation quality; OOXML-PEI supplies automated structural editability metrics for generated .pptx outputs."
+    },
+    {
+      "name": "SlideBench",
+      "title": "SlideBench: Multi-Track Evaluation for Automated Presentation Generation",
+      "venue": "Benchmark Portal",
+      "url": "https://slidebench.org/",
+      "relationship": "Category-scoped presentation evaluation complementing OOXML package forensics."
+    },
+    {
+      "name": "GEO (KDD '24)",
+      "title": "GEO: Generative Engine Optimization",
+      "venue": "ACM SIGKDD 2024 / arXiv:2311.09735",
+      "url": "https://arxiv.org/abs/2311.09735",
+      "relationship": "Motivates publishing verifiable statistics, primary sources, schemas, and machine-readable datasets."
+    }
+  ]
+}

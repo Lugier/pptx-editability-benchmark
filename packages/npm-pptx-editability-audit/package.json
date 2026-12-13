@@ -1,0 +1,39 @@
+{
+  "name": "pptx-editability-audit",
+  "version": "0.2.0",
+  "description": "Zero-DOM OOXML PowerPoint (.pptx) editability checker and OOXML-PEI v0.2 benchmark evaluator for Node.js and CLI",
+  "main": "index.js",
+  "types": "index.d.ts",
+  "bin": {
+    "pptx-editability-audit": "./bin/cli.js"
+  },
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "bin/cli.js",
+    "lib/ooxml-analyzer.js",
+    "README.md"
+  ],
+  "keywords": [
+    "pptx",
+    "powerpoint",
+    "ooxml",
+    "editability",
+    "benchmark",
+    "ai-presentation-maker",
+    "ooxml-pei"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Lugier/pptx-editability-benchmark.git",
+    "directory": "packages/npm-pptx-editability-audit"
+  },
+  "homepage": "https://lugier.github.io/pptx-editability-benchmark/",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "jszip": "^3.10.1"
+  }
+}
