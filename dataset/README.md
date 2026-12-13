@@ -73,5 +73,4 @@ Of **14 AI presentation systems** tested on the standardized *City of the Future
 | *Control Baseline* | *`61`* | *`56`* | *`63`* | *52* | *`0/5`* | *`0.0%`* | *`1` tbl / `0` `.xlsx`* | *`0`* |
 | **Microsoft 365 Copilot** | **47** | `41` | `53` | 43 | `0/8` | `0.0%` | `0` tbl / `0` `.xlsx` | `0` |
 
-> **Academic Alignment:** Builds on and explicitly differentiates from visual Presentation Editability Intelligence in **SlidesGen-Bench** (`arXiv:2601.09487`, EMNLP 2026) and multi-criteria rubrics in **PresentBench** (`arXiv:2603.07244`) and **SlideBench**.  
-> **Governance & Caveats:** See [`DISCLOSURE.md`](https://github.com/Lugier/pptx-editability-benchmark/blob/main/DISCLOSURE.md) and [`LIMITATIONS.md`](https://github.com/Lugier/pptx-editability-benchmark/blob/main/LIMITATIONS.md) for licensing, authorship, and tool-level caveats.
+> **Academic Alignment:** Builds on and explicitly differentiates from visual Presentation Editability Intelligence in **SlidesGen-Bench** (`arXiv:2601.09487`, EMNLP 2026) and multi-criteria rubrics in **PresentBench** (`arXiv:2603.07244`) and **SlideBench**.

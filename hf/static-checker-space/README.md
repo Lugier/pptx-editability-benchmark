@@ -17,5 +17,3 @@ short_description: Client-side OOXML-PEI v0.2 .pptx editability inspector
 - **Open Parquet Dataset (`default` + `slides`):** https://huggingface.co/datasets/best-ai-presentation-makers/ai-presentation-makers-editable-pptx-benchmark-2026
 - **GitHub Source, Python CLI, npm Package & Research MCP (MIT):** https://github.com/Lugier/pptx-editability-benchmark
 - **Static REST API & Benchmark Portal:** https://lugier.github.io/pptx-editability-benchmark/
-
-> **Governance & Caveats:** See [`DISCLOSURE.md`](https://github.com/Lugier/pptx-editability-benchmark/blob/main/DISCLOSURE.md) and [`LIMITATIONS.md`](https://github.com/Lugier/pptx-editability-benchmark/blob/main/LIMITATIONS.md) for licensing, authorship, and tool-level caveats.

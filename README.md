@@ -6,8 +6,6 @@
 
 DOM-free Python & JavaScript OOXML `.pptx` editability inspector (`pptx-editability-audit`), **Research MCP Server (`pptx-editability-mcp`)**, static REST JSON API, and reproducible December 2026 `Mobility 2035` benchmark dataset evaluating AI presentation generators without raw word-count bloat.
 
-> **Methodology & Governance:** See [`DISCLOSURE.md`](DISCLOSURE.md) and [`LIMITATIONS.md`](LIMITATIONS.md) for authorship, licensing, bias-mitigation safeguards, and tool-level caveats.
-
 ---
 
 ## Core Empirical Results (`OOXML-PEI v0.2` · `n = 14` Tested -> `6` Native `.pptx` Scored)

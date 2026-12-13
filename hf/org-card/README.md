@@ -2,8 +2,6 @@
 
 Open-source research hub for deterministic OOXML editability evaluation (**`OOXML-PEI v0.2`**) of AI presentation, Word, and Excel generators — explicitly aligned with and differentiated from academic benchmarks **[SlidesGen-Bench](https://arxiv.org/abs/2601.09487)** (EMNLP 2026), **[PresentBench](https://arxiv.org/abs/2603.07244)**, and **[SlideBench](https://slidebench.org/)**.
 
-> **Methodology & Governance:** All raw `.pptx` fixtures, deterministic `ooxml-pei-v0.2` weights, 3-preset sensitivity results, and tool-level caveats are published openly for reproducible verification. See [`DISCLOSURE.md`](https://github.com/Lugier/pptx-editability-benchmark/blob/main/DISCLOSURE.md) and [`LIMITATIONS.md`](https://github.com/Lugier/pptx-editability-benchmark/blob/main/LIMITATIONS.md).
-
 ---
 
 ## 1. Key Empirical Findings (`Mobility 2035`, Dec 2026)
