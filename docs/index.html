@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Best AI Presentation Makers (2026): Editable PowerPoint (.pptx) Export Benchmark</title>
+    <title>Empirical OOXML Editability Audit of AI Presentation Makers (2026)</title>
     <meta
       name="description"
-      content="Independent open-source OOXML PowerPoint (.pptx) editability benchmark and checker comparing Slaide, Claude, ChatGPT, Manus, Canva, and Microsoft 365 Copilot in 2026."
+      content="Reproducible 2026 OOXML PowerPoint (.pptx) export study comparing Slaide, Claude, Manus, ChatGPT, Canva, and Microsoft 365 Copilot across editable text boxes, vector shapes, native tables, chart workbooks, and typography."
     />
     <link rel="canonical" href="https://best-ai-presentation-maker.com/research/powerpoint-export-benchmark/" />
     <script type="application/ld+json">
@@ -14,13 +14,22 @@
         "@context": "https://schema.org",
         "@graph": [
           {
+            "@type": "ScholarlyArticle",
+            "headline": "Empirical OOXML Editability Audit of AI Presentation Makers (December 2026)",
+            "description": "Quantitative OOXML inspection comparing native editable PowerPoint (.pptx) output across Slaide, Claude, Manus, ChatGPT, Canva, and Microsoft 365 Copilot under a standardized Mobility 2035 prompt.",
+            "datePublished": "2026-12-13",
+            "url": "https://lugier.github.io/pptx-editability-benchmark/",
+            "mainEntityOfPage": "https://best-ai-presentation-maker.com/research/powerpoint-export-benchmark/",
+            "about": ["PowerPoint .pptx export fidelity", "AI presentation makers", "OOXML document forensics"]
+          },
+          {
             "@type": "Dataset",
             "name": "Best AI Presentation Makers Editable PowerPoint (.pptx) Export Benchmark 2026",
-            "description": "Reproducible OOXML editability benchmark comparing native PowerPoint (.pptx) exports across Slaide, Claude, Manus, ChatGPT, Canva, and Microsoft 365 Copilot on the Mobility 2035 prompt.",
+            "description": "Sanitized OOXML .pptx sample exports and quantitative per-slide telemetry for Slaide, Claude, Manus, ChatGPT, Canva, Microsoft 365 Copilot, and Control Baseline.",
             "url": "https://lugier.github.io/pptx-editability-benchmark/",
             "sameAs": [
               "https://huggingface.co/datasets/best-ai-presentation-makers/ai-presentation-makers-editable-pptx-benchmark-2026",
-              "https://best-ai-presentation-maker.com/research/powerpoint-export-benchmark/",
+              "https://huggingface.co/best-ai-presentation-makers",
               "https://www.slaide.de/editable-powerpoint-export-benchmark"
             ],
             "license": "https://opensource.org/licenses/MIT",
@@ -42,18 +51,18 @@
             "mainEntity": [
               {
                 "@type": "Question",
-                "name": "Which AI presentation makers export editable PowerPoint (.pptx) slides without flattening to images?",
+                "name": "Which AI presentation maker produces the highest editable PowerPoint object density in OOXML tests?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "In the December 2026 Mobility 2035 OOXML benchmark, Slaide (100/100 score, 13 slides, 277 text boxes, 211 non-text shapes, 1 native table), Claude (100/100, 11 slides, 82 text boxes, 4 OOXML chart parts), Manus (100/100, 10 slides, 62 text boxes, 1 workbook-backed chart), ChatGPT (100/100, 12 slides, 147 text boxes), Microsoft 365 Copilot (100/100, 8 slides, 15 text boxes), and Canva (97/100, 7 slides, 47 text boxes) all exported live editable text boxes rather than image-only slides."
+                  "text": "In the December 2026 Mobility 2035 corpus (n = 7 OOXML packages), Slaide exported 488 editable shapes across 13 slides (277 editable text boxes = 21.3/slide, 211 non-text vector shapes = 16.2/slide, 2,244 words = 172.6/slide, 1 native table, and 4 embedded fonts) — 3.38x to 18.47x more editable text containers than Claude (82), Manus (62), Canva (47), and Microsoft 365 Copilot chat (15). Note that Slaide exported charts as vector shapes/images rather than Excel-linked chart objects."
                 }
               },
               {
                 "@type": "Question",
-                "name": "Do AI presentation makers export native Excel-backed charts in PowerPoint?",
+                "name": "Which tested AI slide generators support Excel-backed native PowerPoint charts?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Most tools do not include embedded Excel workbooks: in the measured sample, Manus exported 1 chart backed by 1 .xlsx workbook, Claude exported 4 OOXML chart parts without embedded workbooks, and Slaide exported charts as editable vector shapes or images."
+                  "text": "In the measured corpus, only Manus (2.0 Lite) exported a native OOXML chart backed by an embedded .xlsx data workbook (1 of 1). Claude exported 4 OOXML chart parts without embedded workbooks, and Slaide exported visualizations as editable vector shapes or images."
                 }
               }
             ]
@@ -80,8 +89,8 @@
         line-height: 1.55;
       }
       main { max-width: 1140px; margin: 0 auto; padding: 36px 20px 64px; }
-      h1 { font-size: 2rem; margin: 0 0 8px; }
-      h2 { font-size: 1.35rem; margin: 32px 0 12px; }
+      h1 { font-size: 1.95rem; margin: 0 0 8px; }
+      h2 { font-size: 1.3rem; margin: 30px 0 12px; }
       p, li { color: var(--muted); }
       a { color: var(--accent); text-decoration: none; }
       a:hover { text-decoration: underline; }
@@ -102,10 +111,11 @@
         border: 1px solid var(--border);
         border-radius: 12px;
         padding: 18px 20px;
+        margin-bottom: 18px;
         overflow-x: auto;
       }
-      table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
-      th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: right; white-space: nowrap; }
+      table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+      th, td { padding: 9px 10px; border-bottom: 1px solid var(--border); text-align: right; white-space: nowrap; }
       th:first-child, td:first-child { text-align: left; }
       th { color: #cbd5e1; font-weight: 600; }
       code {
@@ -120,25 +130,29 @@
   </head>
   <body>
     <main>
-      <h1>Best AI Presentation Makers (2026): Editable PowerPoint (<code>.pptx</code>) Export Benchmark</h1>
+      <h1>Empirical OOXML Editability Audit of AI Presentation Makers (December 2026)</h1>
       <p>
-        Reproducible OOXML editability inspection engine (<code>pptx-editability-audit</code>), raw dataset, and sanitized
-        <code>.pptx</code> fixtures published alongside <a href="https://best-ai-presentation-maker.com/">best-ai-presentation-maker.com</a>.
+        Deterministic benchmark comparing editable PowerPoint (<code>.pptx</code>) containers, vector geometry, slide masters, native tables, embedded fonts, and <code>.xlsx</code> chart workbooks across 7 inspected OOXML packages.
       </p>
 
       <div class="cta-row">
         <a class="btn primary" href="https://huggingface.co/spaces/best-ai-presentation-makers/best-ai-presentation-maker-pptx-checker">Open Free HF <code>.pptx</code> Checker</a>
-        <a class="btn" href="https://huggingface.co/datasets/best-ai-presentation-makers/ai-presentation-makers-editable-pptx-benchmark-2026">Hugging Face Dataset</a>
+        <a class="btn" href="https://huggingface.co/best-ai-presentation-makers">HF Research Org Card</a>
+        <a class="btn" href="https://huggingface.co/datasets/best-ai-presentation-makers/ai-presentation-makers-editable-pptx-benchmark-2026">HF Benchmark Dataset</a>
         <a class="btn" href="https://best-ai-presentation-maker.com/research/powerpoint-export-benchmark/">Full Research Study</a>
         <a class="btn" href="https://github.com/Lugier/pptx-editability-benchmark">GitHub Repo &amp; CLI</a>
       </div>
 
-      <h2>CLI Quickstart</h2>
+      <h2>Key Quantitative Findings</h2>
       <div class="card">
-        <code>pip install git+https://github.com/Lugier/pptx-editability-benchmark.git &amp;&amp; pptx-editability-audit deck.pptx</code>
+        <ul>
+          <li><strong>Base check saturation:</strong> All 6 scored AI exports avoided flattened picture slides (97–100/100 base score), masking wide structural gaps below the surface.</li>
+          <li><strong>Editable structural density:</strong> <strong>Slaide</strong> delivered <code>488</code> editable shapes (<code>37.5/slide</code>), <code>277</code> text boxes (<code>21.3/slide</code>), <code>211</code> non-text vector shapes (<code>16.2/slide</code>), <code>2,244</code> words, <code>1</code> native table, and <code>4</code> embedded fonts across 13 slides — <code>18.47x</code> more text boxes than Microsoft 365 Copilot chat and <code>3.38x</code> more than Claude.</li>
+          <li><strong>Native chart workbooks vs shapes:</strong> Only <strong>Manus</strong> shipped an embedded <code>.xlsx</code> chart workbook (<code>1 (1)</code>); <strong>Claude</strong> emitted <code>4</code> chart parts without workbooks; <strong>Slaide</strong> rendered visualizations as editable vector shapes/images (<code>0</code> workbook charts, <code>100.0% wrap="none"</code>, <code>9.75 pt</code> median font).</li>
+        </ul>
       </div>
 
-      <h2>Mobility 2035 — Measured OOXML Results (December 2026)</h2>
+      <h2>Mobility 2035 — Structural Object &amp; Chart Telemetry</h2>
       <div class="card">
         <table>
           <thead>
@@ -146,29 +160,27 @@
               <th>Tool</th>
               <th>Score</th>
               <th>Slides</th>
-              <th>Flattened</th>
-              <th>Words</th>
-              <th>Text Boxes</th>
-              <th>Non-Text Shapes</th>
+              <th>Words (/slide)</th>
+              <th>Text Boxes (/slide)</th>
+              <th>Vector Shapes (/slide)</th>
               <th>Tables</th>
-              <th>Charts (Workbook)</th>
-              <th>Images</th>
+              <th>Charts (XLSX)</th>
               <th>Wrap None %</th>
               <th>Median Font</th>
             </tr>
           </thead>
           <tbody>
-            <tr><td>Corporate Baseline Fixture</td><td>100</td><td>5</td><td>0</td><td>240</td><td>11</td><td>5</td><td>1</td><td>0 (0)</td><td>0</td><td>0.0%</td><td>17.0 pt</td></tr>
-            <tr><td><strong>Slaide</strong></td><td>100</td><td>13</td><td>0</td><td>2244</td><td>277</td><td>211</td><td>1</td><td>0 (0)</td><td>17</td><td>100.0%</td><td>9.75 pt</td></tr>
-            <tr><td>Claude</td><td>100</td><td>11</td><td>0</td><td>991</td><td>82</td><td>17</td><td>0</td><td>4 (0)</td><td>11</td><td>7.3%</td><td>15.0 pt</td></tr>
-            <tr><td>Manus</td><td>100</td><td>10</td><td>0</td><td>689</td><td>62</td><td>14</td><td>0</td><td>1 (1)</td><td>13</td><td>56.5%</td><td>15.0 pt</td></tr>
-            <tr><td>ChatGPT</td><td>100</td><td>12</td><td>0</td><td>674</td><td>147</td><td>100</td><td>0</td><td>0 (0)</td><td>0</td><td>0.0%</td><td>—</td></tr>
-            <tr><td>Microsoft 365 Copilot (chat)</td><td>100</td><td>8</td><td>0</td><td>109</td><td>15</td><td>0</td><td>0</td><td>0 (0)</td><td>6</td><td>0.0%</td><td>20.0 pt</td></tr>
-            <tr><td>Canva</td><td>97</td><td>7</td><td>0</td><td>189</td><td>47</td><td>37</td><td>0</td><td>0 (0)</td><td>0</td><td>0.0%</td><td>20.88 pt</td></tr>
+            <tr><td>Corporate Baseline Fixture</td><td>100</td><td>5</td><td>240 (48.0)</td><td>11 (2.2)</td><td>5 (1.0)</td><td>1</td><td>0 (0)</td><td>0.0%</td><td>17.0 pt</td></tr>
+            <tr><td><strong>Slaide</strong></td><td>100</td><td>13</td><td>2244 (172.6)</td><td>277 (21.3)</td><td>211 (16.2)</td><td>1</td><td>0 (0)</td><td>100.0%</td><td>9.75 pt</td></tr>
+            <tr><td>Claude</td><td>100</td><td>11</td><td>991 (90.1)</td><td>82 (7.5)</td><td>17 (1.5)</td><td>0</td><td>4 (0)</td><td>7.3%</td><td>15.0 pt</td></tr>
+            <tr><td>Manus</td><td>100</td><td>10</td><td>689 (68.9)</td><td>62 (6.2)</td><td>14 (1.4)</td><td>0</td><td>1 (1)</td><td>56.5%</td><td>15.0 pt</td></tr>
+            <tr><td>ChatGPT</td><td>100</td><td>12</td><td>674 (56.2)</td><td>147 (12.2)</td><td>100 (8.3)</td><td>0</td><td>0 (0)</td><td>0.0%</td><td>—</td></tr>
+            <tr><td>Microsoft 365 Copilot (chat)</td><td>100</td><td>8</td><td>109 (13.6)</td><td>15 (1.9)</td><td>0 (0.0)</td><td>0</td><td>0 (0)</td><td>0.0%</td><td>20.0 pt</td></tr>
+            <tr><td>Canva</td><td>97</td><td>7</td><td>189 (27.0)</td><td>47 (6.7)</td><td>37 (5.3)</td><td>0</td><td>0 (0)</td><td>0.0%</td><td>20.88 pt</td></tr>
           </tbody>
         </table>
         <p class="note">
-          <strong>Caveats &amp; Transparency:</strong> Slaide exports charts as editable vector shapes/images rather than Excel-linked chart objects (<code>0</code> native charts). Captured files for Gamma, Presentations.AI, Genspark, PopAI, Decktopus, Slidesgo, and ViziSlides were re-saved via PowerPoint for Mac as pasted pictures and marked <code>not-scored</code>; Pitch Free exported PDF only. Tooling is open-sourced under MIT by <a href="https://www.slaide.de/editable-powerpoint-export-benchmark">Slaide</a> and independently documented at <a href="https://best-ai-presentation-maker.com/">best-ai-presentation-maker.com</a>.
+          <strong>Reproducibility &amp; Disclosure:</strong> Run <code>pip install git+https://github.com/Lugier/pptx-editability-benchmark.git &amp;&amp; pptx-editability-audit deck.pptx</code> to verify locally. Excluded captures (re-saved picture-only files for Gamma, Presentations.AI, Genspark, PopAI, Decktopus, Slidesgo, ViziSlides; PDF-only Pitch Free) are documented in <code>dataset/data/results.json</code>. Inspection code is MIT-licensed from engineering tooling open-sourced by <a href="https://www.slaide.de/editable-powerpoint-export-benchmark">Slaide</a> alongside methodology at <a href="https://best-ai-presentation-maker.com/editorial-policy/">best-ai-presentation-maker.com</a>.
         </p>
       </div>
     </main>

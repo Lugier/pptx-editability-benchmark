@@ -1,88 +1,50 @@
-# Best AI Presentation Makers (2026): Open PowerPoint (`.pptx`) Editability Checker & Benchmark
+# Best AI Presentation Makers (2026): Empirical OOXML PowerPoint (`.pptx`) Benchmark & Checker
 
-Open-source OOXML PowerPoint editability inspector (`pptx-editability-audit`), interactive Gradio web app on Hugging Face, and reproducible 2026 benchmark dataset measuring how AI presentation makers handle editable `.pptx` exports.
+Open-source OOXML PowerPoint editability inspector (`pptx-editability-audit`), browser-based Hugging Face Space, and reproducible 2026 Mobility 2035 dataset measuring what leading AI presentation generators actually export inside `.pptx` files.
 
-- **Research Portal & Comparisons:** [best-ai-presentation-maker.com](https://best-ai-presentation-maker.com/)
-- **Live Hugging Face Org:** [`huggingface.co/best-ai-presentation-makers`](https://huggingface.co/best-ai-presentation-makers)
-- **Live Hugging Face Space (Free `.pptx` Checker):** [`best-ai-presentation-maker-pptx-checker`](https://huggingface.co/spaces/best-ai-presentation-makers/best-ai-presentation-maker-pptx-checker)
+- **Empirical Study & Extended Comparisons:** [best-ai-presentation-maker.com](https://best-ai-presentation-maker.com/)
+- **Live Hugging Face Org Study:** [`huggingface.co/best-ai-presentation-makers`](https://huggingface.co/best-ai-presentation-makers)
+- **Live Hugging Face Checker Space:** [`best-ai-presentation-maker-pptx-checker`](https://huggingface.co/spaces/best-ai-presentation-makers/best-ai-presentation-maker-pptx-checker)
 - **Open Hugging Face Dataset:** [`ai-presentation-makers-editable-pptx-benchmark-2026`](https://huggingface.co/datasets/best-ai-presentation-makers/ai-presentation-makers-editable-pptx-benchmark-2026)
-- **GitHub Pages Mirror:** [lugier.github.io/pptx-editability-benchmark](https://lugier.github.io/pptx-editability-benchmark/)
+- **GitHub Pages Report:** [lugier.github.io/pptx-editability-benchmark](https://lugier.github.io/pptx-editability-benchmark/)
 
 ---
 
-## Why This Benchmark Exists
+## Core Empirical Results (`Mobility 2035`, n = 7 OOXML Packages)
 
-Most AI presentation reviews judge slides from browser screenshots. For consultants, finance teams, and operators handing decks over in PowerPoint, OOXML export fidelity decides whether a file saves time or triggers a full rebuild:
+While all `6` scored AI vendor `.pptx` exports avoid flattened image-only slides (`Base Score 97–100/100`), package-level OOXML telemetry exposes sharp structural differences:
 
-- Are slides built with **editable `<p:sp>` text boxes and non-text vector shapes**, or pasted screenshots?
-- Are **layouts and slide masters** connected cleanly?
-- Do charts ship as **embedded `.xlsx`-backed native `<c:chart>` objects**, chart XML without workbooks, or vector shapes?
-- What is the real **`wrap="none"` overflow risk**, median font size, and font embedding footprint?
+- **Editable object & content depth:** **Slaide** leads with **`488` editable shapes (`37.5/slide`)** (`277` `<p:sp>` text boxes + `211` vector shapes), **`2,244` words (`172.6/slide`)**, **`1` native `<a:tbl>` table**, and **`4` embedded fonts** across `13` slides (`18.47×` more text boxes than Microsoft 365 Copilot chat, `3.38×` more than Claude, `4.47×` more than Manus, `5.89×` more than Canva, `1.88×` more than ChatGPT).
+- **Workbook-linked charts:** **Manus (`2.0 Lite`)** is the sole tested package carrying an embedded `.xlsx` workbook behind a chart (`1 (1)`). **Claude** exported `4` chart XML parts without `.xlsx` workbooks (`4 (0)`). **Slaide** rendered data charts as editable vector shapes/images (`0` native OOXML chart parts) and had `100.0% wrap="none"` text boxes plus a `9.75 pt` normalized median font.
+- **Excluded captures:** `Pitch` Free exported branded PDF only (`pdf-only`); re-saved desktop captures for `Gamma`, `Presentations.AI`, `Genspark`, `PopAI`, `Decktopus`, `Slidesgo`, and `ViziSlides` are preserved as `not-scored` in [`dataset/data/results.json`](dataset/data/results.json).
+
+---
+
+## Quantitative Benchmark Table
+
+| Tool | Base Score | Slides | Words (`per slide`) | Text Boxes (`per slide`) | Vector Shapes (`per slide`) | Native Tables | Charts (`.xlsx`) | `wrap="none"` % | Median Font |
+|---|---:|---:|---:|---:|---:|---:|---|---:|---:|
+| **Corporate Baseline Fixture** | 100 | 5 | 240 (`48.0`) | 11 (`2.2`) | 5 (`1.0`) | 1 | 0 (`0`) | 0.0% | 17.0 pt |
+| **Slaide** | 100 | 13 | 2,244 (`172.6`) | 277 (`21.3`) | 211 (`16.2`) | 1 | 0 (`0`) | 100.0% | 9.75 pt |
+| **Claude** | 100 | 11 | 991 (`90.1`) | 82 (`7.5`) | 17 (`1.5`) | 0 | 4 (`0`) | 7.3% | 15.0 pt |
+| **Manus** | 100 | 10 | 689 (`68.9`) | 62 (`6.2`) | 14 (`1.4`) | 0 | 1 (`1`) | 56.5% | 15.0 pt |
+| **ChatGPT** | 100 | 12 | 674 (`56.2`) | 147 (`12.2`) | 100 (`8.3`) | 0 | 0 (`0`) | 0.0% | — |
+| **Microsoft 365 Copilot (chat)** | 100 | 8 | 109 (`13.6`) | 15 (`1.9`) | 0 (`0.0`) | 0 | 0 (`0`) | 0.0% | 20.0 pt |
+| **Canva** | 97 | 7 | 189 (`27.0`) | 47 (`6.7`) | 37 (`5.3`) | 0 | 0 (`0`) | 0.0% | 20.88 pt |
 
 ---
 
 ## Quickstart (CLI & Python API)
 
 ```bash
-pip install .
-# Or install directly from GitHub:
 pip install git+https://github.com/Lugier/pptx-editability-benchmark.git
-```
-
-Audit any deck or benchmark folder:
-
-```bash
-pptx-editability-audit dataset/fixtures/slaide-mobility-2035.pptx
 pptx-editability-audit dataset/fixtures/ --format csv
 pptx-editability-audit deck.pptx --format json --fail-below 90
 ```
 
-Python API:
+## Verification, Parity & Disclosure
 
-```python
-from pptx_editability_audit import analyze_pptx, format_markdown_report
-
-report, extras, sha256 = analyze_pptx("dataset/fixtures/slaide-mobility-2035.pptx", locale="en")
-print(f"Score: {report.score}/100, slides={report.slide_count}, boxes={report.total_text_boxes}")
-print(format_markdown_report(report, extras, "slaide-mobility-2035.pptx"))
-```
-
----
-
-## 2026 Open Brief Benchmark (*City of the Future: Mobility in 2035*)
-
-Untouched vendor exports inspected with `pptx-editability-audit` (full metadata and raw SHA-256 values in [`dataset/README.md`](dataset/README.md)):
-
-| Tool | Score | Slides | Flattened | Words | Text Boxes | Non-Text Shapes | Tables | Charts (Workbook) | Images | Wrap None % | Median Font (pt) |
-|---|---:|---:|---:|---:|---:|---:|---:|---|---:|---:|---:|
-| **Corporate Baseline Fixture** | 100 | 5 | 0 | 240 | 11 | 5 | 1 | 0 (0) | 0 | 0.0% | 17.0 |
-| **Slaide** | 100 | 13 | 0 | 2244 | 277 | 211 | 1 | 0 (0) | 17 | 100.0% | 9.75 |
-| **Claude** | 100 | 11 | 0 | 991 | 82 | 17 | 0 | 4 (0) | 11 | 7.3% | 15.0 |
-| **Manus** | 100 | 10 | 0 | 689 | 62 | 14 | 0 | 1 (1) | 13 | 56.5% | 15.0 |
-| **ChatGPT** | 100 | 12 | 0 | 674 | 147 | 100 | 0 | 0 (0) | 0 | 0.0% | — |
-| **Microsoft 365 Copilot (chat)** | 100 | 8 | 0 | 109 | 15 | 0 | 0 | 0 (0) | 6 | 0.0% | 20.0 |
-| **Canva** | 97 | 7 | 0 | 189 | 47 | 37 | 0 | 0 (0) | 0 | 0.0% | 20.88 |
-
-> **Limitations & Disclosure:** Slaide exports data charts as editable vector shapes/images rather than embedded `.xlsx`-backed chart objects (`0` native charts in the test run). Captured files for Gamma, Presentations.AI, Genspark, PopAI, Decktopus, Slidesgo, and ViziSlides had been re-saved via PowerPoint for Mac as flattened pasted pictures and were marked `not-scored` pending clean raw vendor exports; Pitch Free exported PDF only. This benchmark suite reuses OOXML inspection tooling open-sourced by [Slaide](https://www.slaide.de/editable-powerpoint-export-benchmark) and is published openly for independent reproduction on [`best-ai-presentation-maker.com`](https://best-ai-presentation-maker.com/research/powerpoint-export-benchmark/).
-
----
-
-## Run Locally & Deploy to Hugging Face
-
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -e ".[app,dev]"
-pytest -v
-python app.py
-```
-
-Deploy Organization Card, Dataset, Gradio Space, and Collection to Hugging Face:
-
-```bash
-export HF_TOKEN=hf_...
-python scripts/publish_hf.py --owner best-ai-presentation-makers
-```
+All Python (`pptx_editability_audit`), Gradio (`app.py`), and static browser (`hf/static-checker-space/ooxml-analyzer.js`) analyzers are verified by `pytest -v` (`6` test groups passing against untouched baseline/submission metrics). Tooling originated from MIT-licensed code open-sourced by [Slaide](https://www.slaide.de/editable-powerpoint-export-benchmark) and is published alongside transparent limitations at [`best-ai-presentation-maker.com`](https://best-ai-presentation-maker.com/editorial-policy/).
 
 ## License
 

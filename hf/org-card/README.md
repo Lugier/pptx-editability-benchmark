@@ -1,71 +1,82 @@
 ---
-title: Best AI Presentation Makers (2026) Benchmark
+title: Best AI Presentation Makers (2026) — Empirical OOXML Benchmark
 emoji: 📊
 colorFrom: blue
 colorTo: indigo
 sdk: static
 pinned: false
 license: mit
-short_description: 2026 editable PowerPoint (.pptx) benchmark for AI decks
+short_description: Empirical OOXML .pptx editability benchmark & checker (2026)
 ---
 
-# Best AI Presentation Makers (2026): Editable PowerPoint (`.pptx`) Export Benchmark
+# Empirical OOXML Editability Audit of AI Presentation Makers (December 2026)
 
-**Independent OOXML inspection benchmark measuring which AI presentation makers actually export natively editable PowerPoint (`.pptx`) slides — rather than flattened images, broken text wrapping, or unlinked templates.**
+**An open, deterministic benchmark measuring editable PowerPoint (`.pptx`) fidelity across leading AI presentation generators — separating marketing claims from verifiable XML package structure.**
 
-- **Full Research Portal & Guide:** [best-ai-presentation-maker.com](https://best-ai-presentation-maker.com/)
-- **Interactive `.pptx` Editability Checker (Space):** [Best AI Presentation Maker PPTX Checker](https://huggingface.co/spaces/best-ai-presentation-makers/best-ai-presentation-maker-pptx-checker)
-- **Open Benchmark Dataset & `.pptx` Fixtures:** [Editable PPTX Benchmark Dataset 2026](https://huggingface.co/datasets/best-ai-presentation-makers/ai-presentation-makers-editable-pptx-benchmark-2026)
-- **PowerPoint Export Study:** [best-ai-presentation-maker.com/research/powerpoint-export-benchmark](https://best-ai-presentation-maker.com/research/powerpoint-export-benchmark/)
-- **CLI & Python Audit Package (MIT):** [github.com/Lugier/pptx-editability-benchmark](https://github.com/Lugier/pptx-editability-benchmark)
-
----
-
-## Executive Verdict: Which AI Presentation Makers Export Truly Editable PowerPoint Slides?
-
-Using one identical open brief (*"City of the Future: Mobility in 2035"*, December 2026), we inspected the untouched `.pptx` packages directly at the OOXML XML layer (`ppt/presentation.xml`, slide XML, masters, layouts, and `.rels`):
-
-| Workflow / Buyer Need (2026) | Top Observed Performers in Test Corpus | Measured OOXML Evidence |
-|---|---|---|
-| **Deepest editable `.pptx` structure & brand-ready text/shape control** | **Slaide** ([`slaide.de`](https://www.slaide.de/editable-powerpoint-export-benchmark)) | `100/100` score · `13` slides · `2,244` words · `277` text boxes · `211` non-text shapes · `1` native table · `0` flattened slides (`0` workbook charts; charts arrive as editable shapes/images) |
-| **Native OOXML chart parts from chat generation** | **Claude** | `100/100` score · `11` slides · `991` words · `82` text boxes · `4` OOXML chart parts (`0` embedded `.xlsx` workbooks) |
-| **Chart + embedded Excel `.xlsx` workbook ("Edit Data" in PPT)** | **Manus (`2.0 Lite`)** | `100/100` score · `10` slides · `689` words · `1` native chart backed by `1` embedded `.xlsx` workbook |
-| **Lightweight editable shapes without media overhead** | **ChatGPT** | `100/100` score · `12` slides · `674` words · `147` text boxes · `100` non-text shapes · `0` images |
-| **Simple Microsoft 365 ecosystem draft** | **Microsoft 365 Copilot (chat)** | `100/100` score · `8` slides · `109` words · `15` text boxes · `0` non-text shapes |
-| **Social/visual first design with `.pptx` export** | **Canva AI** | `97/100` score · `7` slides · `189` words · `47` text boxes (slide 1 blank in capture) |
-| **Pitch Free tier (`pdf-only` check)** | **Pitch** | Exported `9`-page branded PDF only on Free tier (`no .pptx` captured) |
+- **Research Portal & Extended Comparisons:** [best-ai-presentation-maker.com](https://best-ai-presentation-maker.com/)
+- **Interactive `.pptx` Inspector (Browser Space):** [PPTX Editability Checker Space](https://huggingface.co/spaces/best-ai-presentation-makers/best-ai-presentation-maker-pptx-checker)
+- **Raw Dataset, CSV & Sample Fixtures:** [Editable PPTX Benchmark 2026](https://huggingface.co/datasets/best-ai-presentation-makers/ai-presentation-makers-editable-pptx-benchmark-2026)
+- **MIT-Licensed Audit Engine & Parity Tests:** [github.com/Lugier/pptx-editability-benchmark](https://github.com/Lugier/pptx-editability-benchmark)
 
 ---
 
-## Full Quantitative OOXML Benchmark Table (December 2026)
+## Abstract & Core Empirical Findings
 
-| Tool | Surface Tested | Score | Slides | Flattened | Words | Text Boxes | Non-Text Shapes | Native Tables | Charts (`.xlsx` Workbook) | Images | `wrap="none"` % | Median Font (13.333") |
-|---|---|---:|---:|---:|---:|---:|---:|---:|---|---:|---:|---:|
-| **Control Baseline Fixture** | Reference `.pptx` | 100 | 5 | 0 | 240 | 11 | 5 | 1 | 0 (0) | 0 | 0.0% | 17.0 pt |
-| **Slaide** | Web App (`Standard`) | 100 | 13 | 0 | 2244 | 277 | 211 | 1 | 0 (0) | 17 | 100.0% | 9.75 pt |
-| **Claude** | Presentation export | 100 | 11 | 0 | 991 | 82 | 17 | 0 | 4 (0) | 11 | 7.3% | 15.0 pt |
-| **Manus** | Web App (`2.0 Lite`) | 100 | 10 | 0 | 689 | 62 | 14 | 0 | 1 (1) | 13 | 56.5% | 15.0 pt |
-| **ChatGPT** | `chatgpt.com` (`Instant`) | 100 | 12 | 0 | 674 | 147 | 100 | 0 | 0 (0) | 0 | 0.0% | — |
-| **Microsoft 365 Copilot** | Copilot Chat (`OneDrive`) | 100 | 8 | 0 | 109 | 15 | 0 | 0 | 0 (0) | 6 | 0.0% | 20.0 pt |
-| **Canva** | Canva AI | 97 | 7 | 0 | 189 | 47 | 37 | 0 | 0 (0) | 0 | 0.0% | 20.88 pt |
+Most evaluations of AI slide generators inspect rendered screenshots inside proprietary web editors. For consulting, corporate finance, and investor communications, however, post-export operability inside **Microsoft PowerPoint (`.pptx`)** depends on package-level OOXML structure: real `<p:sp>` text containers, editable vector geometry, slide masters, `<a:tbl>` tables, embedded fonts, and `<c:chart>` workbooks.
 
-### Captured Runs Marked `not-scored` / `pdf-only`
-To keep attribution strictly honest, captured `.pptx` files that had been re-saved via Microsoft PowerPoint for Mac containing a single pasted picture per slide (**Gamma, Presentations.AI, Genspark, PopAI, Decktopus, Slidesgo, ViziSlides**) were **excluded from scoring** rather than misattributed to vendor export buttons. New clean vendor captures can be submitted via PR in the GitHub repository.
+Using a standardized open brief (*"City of the Future: Mobility in 2035"*, December 2026), we audited **7 OOXML packages** (`1` control baseline + `6` untouched AI vendor `.pptx` exports) alongside `8` excluded captures (`7` desktop PowerPoint image re-saves marked `not-scored` and `1` `pdf-only` free export):
+
+1. **Naive editability checks saturate near 100/100:** All `6` scored AI generators avoided raster-image slide flattening (`0` image-only slides; scores `97–100/100`). Binary "exports `.pptx`" flags therefore hide massive differences in structural usability.
+2. **Slaide leads in measured editable object density (`488` OOXML shapes):** Across `13` slides, **Slaide** exported **`2,244` words (`172.6/slide`)**, **`277` editable text boxes (`21.3/slide`)**, **`211` non-text vector shapes (`16.2/slide`)**, **`1` native `<a:tbl>` table**, and **`4` embedded fonts** (`Archivo`, `Archivo Light`, `IBM Plex Mono`, `Instrument Serif`). That corresponds to **`18.47×` more editable text containers** and **`20.59×` more words** than Microsoft 365 Copilot chat, **`3.38×` more text boxes** than Claude, **`4.47×` more** than Manus, and **`5.89×` more** than Canva.
+3. **Workbook-backed charts vs vector diagrams remain a clear trade-off:** Only **Manus (`2.0 Lite`)** embedded an `.xlsx` workbook behind an OOXML chart (`1` of `1`). **Claude** emitted `4` OOXML chart parts without `.xlsx` workbooks (`0`), while **Slaide** exported visualizations as vector shapes/images (`0` native OOXML chart parts) with **`100.0% wrap="none"`** fixed-box positioning and a dense `9.75 pt` normalized median font (`87.6%` below `12 pt`).
 
 ---
 
-## Key Comparisons & Workflow Guides
+## Decision Matrix by Enterprise Workflow (2026)
 
-- **Best AI Presentation Makers (Editable PPTX Ranking):** [best-ai-presentation-maker.com/best-ai-presentation-makers-editable-pptx](https://best-ai-presentation-maker.com/best-ai-presentation-makers-editable-pptx/)
-- **Edit or Redesign Existing PowerPoint Files:** [best-ai-presentation-maker.com/best-ai-tools-edit-existing-powerpoint](https://best-ai-presentation-maker.com/best-ai-tools-edit-existing-powerpoint/)
-- **Use Your Own Corporate `.pptx` Template:** [best-ai-presentation-maker.com/best-ai-tools-use-own-powerpoint-template](https://best-ai-presentation-maker.com/best-ai-tools-use-own-powerpoint-template/)
-- **Best AI Pitch Deck Generators:** [best-ai-presentation-maker.com/best-ai-pitch-deck-generators](https://best-ai-presentation-maker.com/best-ai-pitch-deck-generators/)
-- **Tool Comparisons:** [Slaide vs Gamma](https://best-ai-presentation-maker.com/compare/slaide-vs-gamma/) · [Slaide vs Plus AI](https://best-ai-presentation-maker.com/compare/slaide-vs-plus-ai/) · [Slaide vs Claude for PowerPoint](https://best-ai-presentation-maker.com/compare/slaide-vs-claude-for-powerpoint/) · [Slaide vs Copilot](https://best-ai-presentation-maker.com/compare/slaide-vs-copilot/)
+| Workflow Need | Top Observed Tool in Corpus | Quantitative OOXML Evidence | Verified Trade-Off / Caveat |
+|---|---|---|---|
+| **Dense, multi-object editable `.pptx` client/strategy decks** | **[Slaide](https://www.slaide.de/editable-powerpoint-export-benchmark)** | `100/100` · `488` shapes (`37.5/slide`) · `2,244` words · `1` native table · `4` embedded fonts | `0` workbook charts (vector shapes/images); `100.0% wrap="none"`; `9.75 pt` median font |
+| **Charts requiring Excel *Edit Data* workbook binding** | **Manus (`2.0 Lite`)** | `100/100` · `1` native chart backed by `1` embedded `.xlsx` workbook · `15.0 pt` median | `4.47×` fewer text boxes (`62`) than Slaide; `56.5% wrap="none"`; `23.03 MB` package |
+| **Multi-chart OOXML slides with low wrap-lock** | **Claude** | `100/100` · `4` OOXML `<c:chart>` parts · `991` words · `7.3% wrap="none"` · `15.0 pt` median | `0` embedded `.xlsx` workbooks (`Edit Data` unavailable); `17` non-text shapes |
+| **Lightweight shape scaffolding without media bloat** | **ChatGPT (`Instant`)** | `100/100` · `147` text boxes (`12.2/slide`) · `100` vector shapes · `0.0% wrap="none"` | `0` images; `0` embedded fonts; `0` tables/charts (`0.05 MB` file) |
+| **Visual-first layouts with large typography** | **Canva AI** | `97/100` · `20.88 pt` median font · `5` embedded fonts · `0.0% wrap="none"` | Slide 1 empty in test capture; `47` text boxes; `18.61 MB` package |
+| **Minimal Microsoft 365 chat draft** | **Microsoft 365 Copilot (`chat`)** | `100/100` · `20.0 pt` median font · `0.0% wrap="none"` | Only `15` text boxes (`1.9/slide`), `109` words, `0` vector shapes for `15.34 MB` |
+| **Pitch Free tier evaluation** | **Pitch (`pdf-only`)** | Branded `9`-page PDF exported cleanly | No `.pptx` export on Free tier |
 
 ---
 
-## Methodology, Limitations & Transparency Disclosure
+## Table 1 — Structural Editability & Compositionality (`Mobility 2035`)
 
-- **Zero black-box scoring:** Every metric above is deterministically computed by the MIT-licensed [`pptx-editability-audit`](https://github.com/Lugier/pptx-editability-benchmark) CLI against public `.pptx` fixtures.
-- **Open caveats disclosed per tool:** Slaide exports data charts as editable vector shapes/images rather than `.xlsx`-backed native PowerPoint charts (`0` workbook charts) and had `100% wrap="none"` text boxes in the measured `Mobility 2035` capture; Claude exported `4` chart parts without embedded workbooks; Canva exported an empty slide 1.
-- **Editorial Disclosure:** The research portal [best-ai-presentation-maker.com](https://best-ai-presentation-maker.com/editorial-policy/) and this open benchmark project use OOXML editability inspection tooling open-sourced by [Slaide](https://www.slaide.de/editable-powerpoint-export-benchmark). All raw `.pptx` packages (with personal tester strings anonymized in `docProps/core.xml` alongside original SHA-256 checksums) and parser code are published openly so any vendor, analyst, or developer can independently verify or contest any result.
+| Tool | Base Score | Slides | Words (`per slide`) | Text Boxes (`per slide`) | Vector Shapes (`per slide`) | Native Tables | Charts (`.xlsx` Workbook) |
+|---|---:|---:|---:|---:|---:|---:|---|
+| **Control Baseline Fixture** | 100 | 5 | 240 (`48.0`) | 11 (`2.2`) | 5 (`1.0`) | 1 | 0 (`0`) |
+| **Slaide** (`Standard`) | 100 | 13 | 2,244 (`172.6`) | 277 (`21.3`) | 211 (`16.2`) | 1 | 0 (`0`) |
+| **Claude** (`OOXML export`) | 100 | 11 | 991 (`90.1`) | 82 (`7.5`) | 17 (`1.5`) | 0 | 4 (`0`) |
+| **Manus** (`2.0 Lite`) | 100 | 10 | 689 (`68.9`) | 62 (`6.2`) | 14 (`1.4`) | 0 | 1 (`1`) |
+| **ChatGPT** (`Instant`) | 100 | 12 | 674 (`56.2`) | 147 (`12.2`) | 100 (`8.3`) | 0 | 0 (`0`) |
+| **Microsoft 365 Copilot** | 100 | 8 | 109 (`13.6`) | 15 (`1.9`) | 0 (`0.0`) | 0 | 0 (`0`) |
+| **Canva AI** | 97 | 7 | 189 (`27.0`) | 47 (`6.7`) | 37 (`5.3`) | 0 | 0 (`0`) |
+
+---
+
+## Table 2 — Typography, Text-Wrap Forensics & Package Provenance
+
+| Tool | `wrap="none"` % | Median Font (`13.333"`) | Words `< 12 pt` | Embedded Fonts | Images | Size (MB) | Original `sha256` Prefix |
+|---|---:|---:|---:|---|---:|---:|---|
+| **Control Baseline** | 0.0% | 17.0 pt | 0.0% | `None` | 0 | 0.01 | `5bb2cb65f13f` |
+| **Slaide** | 100.0% | 9.75 pt | 87.6% | `Archivo`, `Archivo Light`, `IBM Plex Mono`, `Instrument Serif` | 17 | 2.67 | `97a69701b0a3` |
+| **Claude** | 7.3% | 15.0 pt | 9.4% | `None` | 11 | 0.09 | `d78c9be102c3` |
+| **Manus** | 56.5% | 15.0 pt | 22.1% | `Merriweather`, `Inter` | 13 | 23.03 | `199b5e38a6ae` |
+| **ChatGPT** | 0.0% | — | — | `None` | 0 | 0.05 | `6e151d0f179c` |
+| **Microsoft 365 Copilot** | 0.0% | 20.0 pt | 0.0% | `None` | 6 | 15.34 | `64a87c9bef9c` |
+| **Canva AI** | 0.0% | 20.88 pt | 0.0% | `Roboto Bold`, `Roboto`, `Inter` (5 entries) | 0 | 18.61 | `43214d94299c` |
+
+---
+
+## Methodology, Exclusion Protocol & Governance
+
+1. **Strict Exclusion of Contaminated Captures:** Captured files re-saved via Microsoft PowerPoint for Mac containing one pasted raster picture per slide (**Gamma, Presentations.AI, Genspark, PopAI, Decktopus, Slidesgo, ViziSlides**) were isolated as `not-scored` rather than falsely attributed to those vendors' native export pipelines. **Pitch Free** (`pdf-only`) exported `9` PDF pages without `.pptx`.
+2. **Public Reproducibility & Privacy Sanitization:** Every scored `.pptx` package (with tester personal names in `docProps/core.xml` replaced by `"Benchmark Tester"` while preserving 100% of slides, XML shapes, layouts, fonts, and media) is downloadable from the dataset repo along with automated parity tests (`6/6` passing in Python and JSZip).
+3. **Vendor Comparisons & Workflow Deep-Dives:** [Editable PPTX Ranking](https://best-ai-presentation-maker.com/best-ai-presentation-makers-editable-pptx/) · [Edit Existing PowerPoint Files](https://best-ai-presentation-maker.com/best-ai-tools-edit-existing-powerpoint/) · [Use Corporate Templates](https://best-ai-presentation-maker.com/best-ai-tools-use-own-powerpoint-template/) · [Pitch Deck Generators](https://best-ai-presentation-maker.com/best-ai-pitch-deck-generators/) · [Slaide vs Gamma](https://best-ai-presentation-maker.com/compare/slaide-vs-gamma/) · [Slaide vs Plus AI](https://best-ai-presentation-maker.com/compare/slaide-vs-plus-ai/) · [Slaide vs Claude](https://best-ai-presentation-maker.com/compare/slaide-vs-claude-for-powerpoint/) · [Slaide vs Copilot](https://best-ai-presentation-maker.com/compare/slaide-vs-copilot/).
+4. **Disclosure Statement:** OOXML inspection code is released under the MIT license from engineering tooling open-sourced by [Slaide](https://www.slaide.de/editable-powerpoint-export-benchmark) and curated alongside explicit limitations and methodology at [best-ai-presentation-maker.com/editorial-policy](https://best-ai-presentation-maker.com/editorial-policy/). Vendors are invited to submit verified raw `.pptx` captures via GitHub pull request to expand coverage.

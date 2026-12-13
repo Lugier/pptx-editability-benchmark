@@ -184,14 +184,18 @@
 
       <section id="tab-benchmark" class="tab-panel">
         <div class="card">
-          <h2>Open Brief: "City of the Future: Mobility in 2035" (December 2026)</h2>
-          <p>Quantitative OOXML metrics measured across untouched vendor <code>.pptx</code> exports (<code>dataset/data/results.json</code>).</p>
+          <h2>Empirical Audit: "City of the Future: Mobility in 2035" (December 2026)</h2>
+          <p>Quantitative OOXML forensics across untouched vendor <code>.pptx</code> exports (<code>dataset/data/results.json</code>):</p>
+          <ul>
+            <li><strong>Structural object density:</strong> <strong>Slaide</strong> exported <code>488</code> editable shapes (<code>37.5/slide</code>: <code>277</code> text boxes + <code>211</code> vector shapes), <code>2,244</code> words (<code>172.6/slide</code>), <code>1</code> native table, and <code>4</code> embedded fonts across 13 slides — <code>18.47x</code> more text containers than Microsoft 365 Copilot chat and <code>3.38x</code> more than Claude.</li>
+            <li><strong>Chart workbook vs vector trade-off:</strong> Only <strong>Manus</strong> shipped an embedded <code>.xlsx</code> workbook inside a native chart (<code>1 (1)</code>). <strong>Claude</strong> generated <code>4</code> OOXML chart parts without embedded workbooks (<code>4 (0)</code>). <strong>Slaide</strong> rendered data visualizations as editable vector shapes/images (<code>0</code> native chart parts, <code>100.0% wrap="none"</code>, <code>9.75 pt</code> median font).</li>
+          </ul>
           <div class="table-wrap">
             <table>
               <thead>
                 <tr>
-                  <th>Tool</th><th>Score</th><th>Slides</th><th>Flattened</th><th>Words</th>
-                  <th>Text Boxes</th><th>Non-Text Shapes</th><th>Tables</th><th>Charts (Workbook)</th>
+                  <th>Tool</th><th>Score</th><th>Slides</th><th>Words (/slide)</th>
+                  <th>Boxes (/slide)</th><th>Shapes (/slide)</th><th>Tables</th><th>Charts (XLSX)</th>
                   <th>Images</th><th>Wrap None %</th><th>Median Font</th>
                 </tr>
               </thead>
@@ -264,13 +268,14 @@
 
       function renderReport(name, res) {
         document.getElementById("deckHeading").textContent = `${name} — Editability Score: ${res.score}/100`;
+        const perSlide = (val) => (res.slideCount > 0 ? (val / res.slideCount).toFixed(1) : "0.0");
         const kpis = [
-          ["Score", `${res.score}/100`],
+          ["Base Score", `${res.score}/100`],
           ["Slides (Flattened)", `${res.slideCount} (${res.likelyFlattenedSlides})`],
-          ["Words / Text Boxes", `${res.totalWords} / ${res.totalTextBoxes}`],
-          ["Non-Text Shapes", `${res.nonTextShapes}`],
+          ["Words (/slide)", `${res.totalWords} (${perSlide(res.totalWords)})`],
+          ["Text Boxes (/slide)", `${res.totalTextBoxes} (${perSlide(res.totalTextBoxes)})`],
+          ["Vector Shapes (/slide)", `${res.nonTextShapes} (${perSlide(res.nonTextShapes)})`],
           ["Tables / Charts (XLSX)", `${res.totalNativeTables} / ${res.totalNativeCharts} (${res.chartsWithWorkbook})`],
-          ["Masters / Layouts", `${res.uniqueMasters} / ${res.uniqueLayouts}`],
           ["Wrap None %", res.wrapNonePct !== null ? `${res.wrapNonePct}%` : "—"],
           ["Median Font", res.medianFontPt13in ? `${res.medianFontPt13in} pt` : "—"]
         ];
@@ -324,10 +329,10 @@
         .then((r) => r.json())
         .then((data) => {
           document.getElementById("benchRows").innerHTML = (data.scored_runs || [])
-            .map(
-              (r) =>
-                `<tr><td><strong>${r.tool}</strong></td><td>${r.editability_score}</td><td>${r.slides}</td><td>${r.flattened_slides}</td><td>${r.words}</td><td>${r.text_boxes}</td><td>${r.non_text_shapes}</td><td>${r.native_tables}</td><td>${r.native_charts} (${r.charts_with_workbook})</td><td>${r.images}</td><td>${r.wrap_none_pct === "" ? "—" : r.wrap_none_pct + "%"}</td><td>${r.median_font_pt_13in === "" ? "—" : r.median_font_pt_13in + " pt"}</td></tr>`
-            )
+            .map((r) => {
+              const s = r.slides || 1;
+              return `<tr><td><strong>${r.tool}</strong></td><td>${r.editability_score}</td><td>${r.slides}</td><td>${r.words} (${(r.words / s).toFixed(1)})</td><td>${r.text_boxes} (${(r.text_boxes / s).toFixed(1)})</td><td>${r.non_text_shapes} (${(r.non_text_shapes / s).toFixed(1)})</td><td>${r.native_tables}</td><td>${r.native_charts} (${r.charts_with_workbook})</td><td>${r.images}</td><td>${r.wrap_none_pct === "" ? "—" : r.wrap_none_pct + "%"}</td><td>${r.median_font_pt_13in === "" ? "—" : r.median_font_pt_13in + " pt"}</td></tr>`;
+            })
             .join("");
           document.getElementById("excludedRows").innerHTML = (data.excluded_runs || [])
             .map((e) => `<tr><td>${e.tool}</td><td>${e.status}</td><td style="white-space:normal;">${e.reason}</td></tr>`)
