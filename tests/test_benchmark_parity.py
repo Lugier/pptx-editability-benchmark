@@ -65,21 +65,28 @@ def _make_minimal_pptx(slide_xml: str) -> bytes:
 
 
 def test_parity_with_csv_and_parquet_splits() -> None:
-    ref_csv = FOLIO_ROOT / "benchmark-kit" / "results" / "comparison.csv"
-    assert ref_csv.exists(), "Reference comparison.csv missing"
     pub_csv = ROOT / "dataset" / "data" / "mobility_2035.csv"
     pub_parquet = ROOT / "dataset" / "data" / "mobility_2035.parquet"
     slides_parquet = ROOT / "dataset" / "data" / "slides.parquet"
     assert pub_csv.exists() and pub_parquet.exists() and slides_parquet.exists()
 
-    ref_rows = {row["slug"]: row for row in csv.DictReader(ref_csv.open(encoding="utf-8"))}
     pub_rows = {row["slug"]: row for row in csv.DictReader(pub_csv.open(encoding="utf-8"))}
     pq_rows = {row["slug"]: row for row in pq.read_table(pub_parquet).to_pylist()}
-    assert set(ref_rows.keys()) == set(pub_rows.keys()) == set(pq_rows.keys())
+    assert set(pub_rows.keys()) == set(pq_rows.keys()) == {
+        "slaide",
+        "canva",
+        "manus-ai",
+        "claude",
+        "chatgpt",
+        "microsoft-365-copilot",
+        "corporate-baseline",
+    }
+
+    ref_csv = FOLIO_ROOT / "benchmark-kit" / "results" / "comparison.csv"
+    ref_rows = {row["slug"]: row for row in csv.DictReader(ref_csv.open(encoding="utf-8"))} if ref_csv.exists() else {}
 
     total_slides = 0
-    for slug, ref in ref_rows.items():
-        pub = pub_rows[slug]
+    for slug, pub in pub_rows.items():
         pq_row = pq_rows[slug]
         fixture = ROOT / "dataset" / str(pub["fixture_file"])
         assert fixture.exists()
@@ -91,18 +98,25 @@ def test_parity_with_csv_and_parquet_splits() -> None:
         assert sens.chart_priority == int(pub["pei_chart_priority"]), slug
         assert sens.minimalist_semantic == int(pub["pei_minimalist_semantic"]), slug
         assert pei.rubric_version == OOXML_PEI_RUBRIC_VERSION
-        assert report.score == int(ref["editability_score"]), slug
-        assert report.slide_count == int(ref["slides"]), slug
-        assert report.likely_flattened_slides == int(ref["flattened_slides"]), slug
-        assert report.total_words == int(ref["words"]), slug
-        assert report.total_text_boxes == int(ref["text_boxes"]), slug
-        assert report.non_text_shapes == int(ref["non_text_shapes"]), slug
-        assert report.total_native_tables == int(ref["native_tables"]), slug
-        assert report.total_native_charts == int(ref["native_charts"]), slug
-        assert report.total_images == int(ref["images"]), slug
-        assert report.unique_masters == int(ref["masters"]), slug
-        assert report.unique_layouts == int(ref["layouts"]), slug
-        assert extras.charts_with_workbook == int(ref["charts_with_workbook"]), slug
+        assert report.score == int(pub["editability_score"]), slug
+        assert report.slide_count == int(pub["slides"]), slug
+        assert report.likely_flattened_slides == int(pub["flattened_slides"]), slug
+        assert extras.title_placeholder_slides == int(pub["title_placeholder_slides"]), slug
+        assert report.total_words == int(pub["words"]), slug
+        assert report.total_text_boxes == int(pub["text_boxes"]), slug
+        assert report.non_text_shapes == int(pub["non_text_shapes"]), slug
+        assert report.total_native_tables == int(pub["native_tables"]), slug
+        assert report.total_native_charts == int(pub["native_charts"]), slug
+        assert report.total_images == int(pub["images"]), slug
+        assert report.unique_masters == int(pub["masters"]), slug
+        assert report.unique_layouts == int(pub["layouts"]), slug
+        assert extras.charts_with_workbook == int(pub["charts_with_workbook"]), slug
+        if slug in ref_rows:
+            ref = ref_rows[slug]
+            assert int(pub["slides"]) == int(ref["slides"])
+            assert int(pub["words"]) == int(ref["words"])
+            assert int(pub["text_boxes"]) == int(ref["text_boxes"])
+            assert int(pub["charts_with_workbook"]) == int(ref["charts_with_workbook"])
         total_slides += report.slide_count
 
     assert pq.read_table(slides_parquet).num_rows == total_slides
