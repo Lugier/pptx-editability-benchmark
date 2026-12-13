@@ -18,4 +18,4 @@ short_description: Client-side OOXML-PEI v0.2 .pptx editability inspector
 - **GitHub Source, Python CLI, npm Package & Research MCP (MIT):** https://github.com/Lugier/pptx-editability-benchmark
 - **Static REST API & Benchmark Portal:** https://lugier.github.io/pptx-editability-benchmark/
 
-> **Disclosure:** Open-source MIT inspection engine initiated by [Slaide](https://www.slaide.de/editable-powerpoint-export-benchmark). Slaide receives `0/10` on native `.xlsx` chart workbooks, `0/5` on semantic title placeholders, and `0/5` on `wrap="none"` reflow lock inside `v0.2`.
+> **Governance & Caveats:** See [`DISCLOSURE.md`](https://github.com/Lugier/pptx-editability-benchmark/blob/main/DISCLOSURE.md) and [`LIMITATIONS.md`](https://github.com/Lugier/pptx-editability-benchmark/blob/main/LIMITATIONS.md) for licensing, authorship, and tool-level caveats.

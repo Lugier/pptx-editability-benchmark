@@ -2,7 +2,7 @@
 
 Open-source research hub for deterministic OOXML editability evaluation (**`OOXML-PEI v0.2`**) of AI presentation, Word, and Excel generators — explicitly aligned with and differentiated from academic benchmarks **[SlidesGen-Bench](https://arxiv.org/abs/2601.09487)** (EMNLP 2026), **[PresentBench](https://arxiv.org/abs/2603.07244)**, and **[SlideBench](https://slidebench.org/)**.
 
-> **Disclosure & Reproducibility:** Built on MIT-licensed open-source OOXML inspection tooling from **[Slaide](https://www.slaide.de/editable-powerpoint-export-benchmark)** alongside benchmark documentation on [`best-ai-presentation-maker.com`](https://best-ai-presentation-maker.com/editorial-policy/). All raw `.pptx` fixtures, deterministic `ooxml-pei-v0.2` weights, 3-preset sensitivity results, and specific axes where Slaide receives `0` points are published openly for independent verification. See [`DISCLOSURE.md`](https://github.com/Lugier/pptx-editability-benchmark/blob/main/DISCLOSURE.md).
+> **Methodology & Governance:** All raw `.pptx` fixtures, deterministic `ooxml-pei-v0.2` weights, 3-preset sensitivity results, and tool-level caveats are published openly for reproducible verification. See [`DISCLOSURE.md`](https://github.com/Lugier/pptx-editability-benchmark/blob/main/DISCLOSURE.md) and [`LIMITATIONS.md`](https://github.com/Lugier/pptx-editability-benchmark/blob/main/LIMITATIONS.md).
 
 ---
 

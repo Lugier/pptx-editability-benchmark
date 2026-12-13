@@ -6,7 +6,7 @@
 
 DOM-free Python & JavaScript OOXML `.pptx` editability inspector (`pptx-editability-audit`), **Research MCP Server (`pptx-editability-mcp`)**, static REST JSON API, and reproducible December 2026 `Mobility 2035` benchmark dataset evaluating AI presentation generators without raw word-count bloat.
 
-> **Relationship Disclosure:** Maintained and open-sourced under the MIT license by **[Slaide](https://www.slaide.de/editable-powerpoint-export-benchmark)**. See [`DISCLOSURE.md`](DISCLOSURE.md) and [`LIMITATIONS.md`](LIMITATIONS.md) for explicit bias-mitigation safeguards and areas where Slaide receives zero points (`0/10` on `.xlsx` chart workbooks, `0/5` on semantic title placeholders, `0/5` on `wrap="none"` reflow).
+> **Methodology & Governance:** See [`DISCLOSURE.md`](DISCLOSURE.md) and [`LIMITATIONS.md`](LIMITATIONS.md) for authorship, licensing, bias-mitigation safeguards, and tool-level caveats.
 
 ---
 
