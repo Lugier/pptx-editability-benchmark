@@ -6,7 +6,7 @@ colorTo: indigo
 sdk: static
 pinned: false
 license: mit
-short_description: Empirical PEI-100 OOXML .pptx editability checker & benchmark
+short_description: Empirical PEI-100 OOXML .pptx checker & 2026 benchmark
 ---
 
 # Empirical OOXML PowerPoint (`.pptx`) Checker & `PEI-100` Benchmark
