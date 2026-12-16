@@ -1,5 +1,10 @@
 # Changelog
 
+## `v0.2.1` — 2026-12-16 (Gamma, Gamma.design & PopAI Native `.pptx` Ingestion)
+
+- **Expanded Scored Cohort (`6` -> `9` Vendor Exports + Baseline, `92` Slides):** Replaced the Dec 7 desktop captures for **Gamma** (`gamma-mobility-2035.pptx`, `PEI-v0.2 = 61`, `8` slides, `3` embedded fonts, `3` speaker-note slides, `76.7% wrap="none"`) and **PopAI Plus** (`popai-mobility-2035.pptx`, `PEI-v0.2 = 11`, `Aspose.Slides for Java` server export containing `10/10` full-slide flattened JPEG images and `0` editable text boxes), and added **Gamma.design** (`gamma-design-mobility-2035.pptx`, `PEI-v0.2 = 65`, `PptxGenJS`, `8` slides, `0% wrap="none"`, `0` embedded fonts).
+- **Updated Cohort Accounting (`n = 15` Systems):** `9` genuine vendor `.pptx` exports scored (`Slaide 80` remains `#1` across all 3 presets), `5` remaining desktop image-only captures (`Decktopus`, `Genspark AI`, `Presentations AI`, `Slidesgo`, `ViziSlides`), and `1` PDF-only (`Pitch`).
+
 ## `v0.2.0` — 2026-12-13 (Methodological Overhaul & Ecosystem Release)
 
 ### Fixed Methodological Weaknesses (`v0.1.0` -> `v0.2.0`)

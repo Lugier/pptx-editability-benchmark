@@ -44,17 +44,17 @@ Structured, machine-readable OOXML forensics dataset evaluating native AI PowerP
 
 | Config | File | Rows | Description |
 |---|---|---:|---|
-| `default` | `data/mobility_2035.parquet` / `.csv` | `7` | Deck-level OOXML telemetry, `OOXML-PEI v0.2` (`balanced_v2`), `chart_priority`, `minimalist_semantic`, `v0.1` legacy score, typography metrics, and SHA-256 provenance (`6` AI tools + `1` control baseline). |
-| `slides` | `data/slides.parquet` / `.csv` | `66` | Slide-by-slide OOXML breakdown (`words`, `text_boxes`, `non_text_shapes`, `native_tables`, `native_charts`, `images`, `layout`, `master`, `likely_flattened`). |
-| *raw* | `raw/results.json` | — | Nested slide & package JSON plus full cohort capture breakdown (`n = 14` attempted AI tools). |
+| `default` | `data/mobility_2035.parquet` / `.csv` | `10` | Deck-level OOXML telemetry, `OOXML-PEI v0.2` (`balanced_v2`), `chart_priority`, `minimalist_semantic`, `v0.1` legacy score, typography metrics, and SHA-256 provenance (`9` AI tools + `1` control baseline). |
+| `slides` | `data/slides.parquet` / `.csv` | `92` | Slide-by-slide OOXML breakdown (`words`, `text_boxes`, `non_text_shapes`, `native_tables`, `native_charts`, `images`, `layout`, `master`, `likely_flattened`). |
+| *raw* | `raw/results.json` | — | Nested slide & package JSON plus full cohort capture breakdown (`n = 15` attempted AI tools). |
 
 ---
 
-## Cohort Capture Outcomes (`n = 14` AI Tools + Baseline)
+## Cohort Capture Outcomes (`n = 15` AI Tools + Baseline)
 
-Of **14 AI presentation systems** tested on the standardized *City of the Future: Mobility in 2035* prompt:
-- **`6` native OOXML `.pptx` exports scored:** **Slaide (`80/100`)**, **Canva (`74/100`)**, **Manus (`72/100`)**, **Claude (`69/100`)**, **ChatGPT (`65/100`)**, and **Microsoft 365 Copilot (`47/100`)** (+ Calibration Baseline **`61/100`**).
-- **`7` desktop rasterized image exports excluded from rank scoring:** Decktopus (`3` image slides), Gamma (`9` image slides), Genspark AI (`7` image slides), PopAIpro (`7` image slides), Presentations AI (`12` image slides), Slidesgo (`8` image slides), and ViziSlides (`7` image slides) all had `0` editable text boxes (`100%` flattened images via PowerPoint-for-Mac captures).
+Of **15 AI presentation systems** tested on the standardized *City of the Future: Mobility in 2035* prompt:
+- **`9` genuine native vendor `.pptx` exports scored:** **Slaide (`80/100`)**, **Canva (`74/100`)**, **Manus (`72/100`)**, **Claude (`69/100`)**, **ChatGPT (`65/100`)**, **Gamma.design (`65/100`)**, **Gamma (`61/100`)**, **Microsoft 365 Copilot (`47/100`)**, and **PopAI (`11/100` — Plus-plan server export with `10/10` flattened JPEG slides)** (+ Calibration Baseline **`61/100`**).
+- **`5` desktop rasterized image captures excluded from rank scoring:** Decktopus (`3` image slides), Genspark AI (`7` image slides), Presentations AI (`12` image slides), Slidesgo (`8` image slides), and ViziSlides (`7` image slides) all had `0` editable text boxes (`100%` flattened images via PowerPoint-for-Mac captures).
 - **`1` non-`.pptx` export:** Pitch (`Pitch.com.pdf`).
 
 ---
@@ -70,7 +70,10 @@ Of **14 AI presentation systems** tested on the standardized *City of the Future
 | **Manus** | **72** | **71** | `73` | 67 | `0/10` | `56.5%` | `0` tbl / `1 (1) .xlsx` | `2` |
 | **Claude** | **69** | `64` | **74** | 62 | **`11/11`** | `7.3%` | `0` tbl / `4 (0)` XML | `0` |
 | **ChatGPT** | **65** | `55` | `67` | 67 | `0/12` | `0.0%` | `0` tbl / `0` `.xlsx` | `0` |
+| **Gamma.design** | **65** | `55` | `67` | 62 | `0/8` | `0.0%` | `0` tbl / `0` `.xlsx` | `0` |
+| **Gamma** | **61** | `53` | `64` | 51 | `0/8` | `76.7%` | `0` tbl / `0` `.xlsx` | `3` |
 | *Control Baseline* | *`61`* | *`56`* | *`63`* | *52* | *`0/5`* | *`0.0%`* | *`1` tbl / `0` `.xlsx`* | *`0`* |
 | **Microsoft 365 Copilot** | **47** | `41` | `53` | 43 | `0/8` | `0.0%` | `0` tbl / `0` `.xlsx` | `0` |
+| **PopAI (Plus)** | **11** | `11` | `12` | `8` | `0/10` | `—` | `0` tbl / `0` `.xlsx` | `2` |
 
 > **Academic Alignment:** Builds on and explicitly differentiates from visual Presentation Editability Intelligence in **SlidesGen-Bench** (`arXiv:2601.09487`, EMNLP 2026) and multi-criteria rubrics in **PresentBench** (`arXiv:2603.07244`) and **SlideBench**.

@@ -78,7 +78,10 @@ def test_parity_with_csv_and_parquet_splits() -> None:
         "manus-ai",
         "claude",
         "chatgpt",
+        "gamma-design",
+        "gamma",
         "microsoft-365-copilot",
+        "popai-pro",
         "corporate-baseline",
     }
 
@@ -145,7 +148,7 @@ def test_anti_bloat_word_count_neutrality() -> None:
 
 def test_public_fixtures_strip_tester_names() -> None:
     fixtures = sorted((ROOT / "dataset" / "fixtures").glob("*.pptx"))
-    assert len(fixtures) == 7
+    assert len(fixtures) == 10
     for fixture in fixtures:
         with zipfile.ZipFile(fixture) as zf:
             if "docProps/core.xml" in zf.namelist():
@@ -221,7 +224,7 @@ def test_gradio_app_handlers_and_samples(tmp_path: Path) -> None:
     import app as hf_app  # noqa: E402
 
     scored_rows, scored_headers = hf_app.load_benchmark_tables()
-    assert len(scored_rows) == 7
+    assert len(scored_rows) == 10
     assert len(scored_headers) == 18
 
     for label in hf_app.SAMPLE_OPTIONS:
@@ -318,4 +321,4 @@ def test_static_space_and_npm_js_analyzer_parity() -> None:
     })();
     """
     out = subprocess.run(["node", "-e", node_script], cwd=ROOT, capture_output=True, text=True, check=True)
-    assert "JS_PARITY_OK 7" in out.stdout
+    assert "JS_PARITY_OK 10" in out.stdout

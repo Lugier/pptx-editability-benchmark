@@ -42,9 +42,9 @@
     "task": "mobility-2035",
     "prompt_en": "Create a presentation on 'City of the Future: Mobility in 2035' for a general, interested audience, in English.",
     "prompt_de": "Erstelle eine Präsentation zum Thema „Stadt der Zukunft: Mobilität in 2035“ für ein allgemeines, interessiertes Publikum auf englisch",
-    "attempted_ai_tools": 14,
-    "native_ooxml_evaluable": 6,
-    "rasterized_desktop_capture": 7,
+    "attempted_ai_tools": 15,
+    "native_ooxml_evaluable": 9,
+    "rasterized_desktop_capture": 5,
     "pdf_only_export": 1,
     "control_baseline": 1,
     "outcomes": {
@@ -54,13 +54,14 @@
         "manus-ai",
         "claude",
         "chatgpt",
-        "microsoft-365-copilot"
+        "gamma-design",
+        "gamma",
+        "microsoft-365-copilot",
+        "popai-pro"
       ],
       "rasterized_image_pptx": [
         "Decktopus (3 image-only slides)",
-        "Gamma (9 image-only slides)",
         "Genspark AI (7 image-only slides)",
-        "PopAIpro (7 image-only slides)",
         "Presentations AI (12 image-only slides)",
         "Slidesgo (8 image-only slides)",
         "ViziSlides (7 image-only slides)"
@@ -69,7 +70,7 @@
         "Pitch (Pitch.com.pdf — .pptx excluded in capture)"
       ]
     },
-    "note": "All 7 rasterized PowerPoint-for-Mac captures exported 0 editable text boxes and 0 vector shapes (100% flattened slide images). Only genuine directly parseable native .pptx packages (n = 6 AI tools + 1 baseline) were scored in the primary OOXML-PEI ranking to avoid conflating UI/tier export locks with native OOXML layout engines."
+    "note": "5 PowerPoint-for-Mac captures were desktop rasterized captures and remain excluded from primary scoring. Dec 14 re-runs replaced earlier Gamma and PopAI captures with genuine vendor exports and added Gamma.design: Gamma and Gamma.design exported editable text boxes, while PopAI's paid Plus export via Aspose.Slides for Java produced 10/10 full-slide flattened JPEG images (0 text boxes, PEI 11/100)."
   },
   "academic_references": [
     {

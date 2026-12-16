@@ -6,7 +6,7 @@
     <title>OOXML-PEI v0.2 PowerPoint (.pptx) Editability Checker &amp; Benchmark</title>
     <meta
       name="description"
-      content="Zero-upload browser OOXML inspector computing OOXML-PEI v0.2 (balanced, chart-priority, minimalist-semantic) across Slaide (80), Canva (74), Manus (72), Claude (69), ChatGPT (65), and Copilot (47)."
+      content="Zero-upload browser OOXML inspector computing OOXML-PEI v0.2 (balanced, chart-priority, minimalist-semantic) across Slaide (80), Canva (74), Manus (72), Claude (69), ChatGPT (65), Gamma.design (65), Gamma (61), Copilot (47), and PopAI (11)."
     />
     <script src="./vendor/jszip.min.js"></script>
     <script src="./ooxml-analyzer.js"></script>
@@ -144,7 +144,7 @@
       <div class="tabs">
         <button class="tab-btn active" data-tab="checker">1. Free .pptx Editability Checker</button>
         <button class="tab-btn" data-tab="benchmark">2. OOXML-PEI v0.2 &amp; Sensitivity Matrix</button>
-        <button class="tab-btn" data-tab="ecosystem">3. Formats, TCO &amp; Cohort Breakdown (n = 14)</button>
+        <button class="tab-btn" data-tab="ecosystem">3. Formats, TCO &amp; Cohort Breakdown (n = 15)</button>
       </div>
 
       <section id="tab-checker" class="tab-panel active">
@@ -191,13 +191,14 @@
         <div class="card">
           <h2>Empirical Ranking &amp; Sensitivity Stability (Mobility 2035, Dec 2026)</h2>
           <p>
-            Of <code>14</code> attempted AI presentation tools, <code>6</code> exported directly parseable native <code>.pptx</code> decks,
-            <code>7</code> exported image-only desktop captures (<code>0</code> editable text boxes), and <code>1</code> exported <code>.pdf</code> only.
+            Of <code>15</code> attempted AI presentation tools, <code>9</code> delivered genuine vendor <code>.pptx</code> exports
+            (<code>8</code> with live text plus PopAI's paid Plus export containing <code>10/10</code> flattened JPEG slides),
+            <code>5</code> remain non-evaluable image-only desktop captures, and <code>1</code> exported <code>.pdf</code> only.
             <code>OOXML-PEI v0.2</code> removes word-count rewards and saturates modular box/vector density at <code>4/slide</code>:
           </p>
           <ul>
             <li><strong>Rank #1 Invariant Across All 3 Presets — Slaide (<code>80</code> / <code>72</code> / <code>78</code>):</strong> Leads on modular structure (<code>25/25</code>), native table (<code>10/20</code>), and embedded fonts (<code>10/10</code>), while receiving <code>0/10</code> on Excel-backed charts, <code>0/5</code> on semantic title placeholders, and <code>0/5</code> on <code>wrap="none"</code> text reflow.</li>
-            <li><strong>Genuine Competitor Strengths:</strong> <strong>Canva</strong> (<code>74</code>) leads <code>wrap="none"</code> freedom with <code>5</code> embedded fonts; <strong>Manus</strong> (<code>72</code>, <code>71</code> Chart-Priority) is the sole tested export with an embedded <code>.xlsx</code> chart workbook; <strong>Claude</strong> (<code>69</code>, <code>74</code> Minimalist-Semantic) is the only export using semantic <code>&lt;p:ph&gt;</code> title placeholders across all <code>11/11</code> slides.</li>
+            <li><strong>Genuine Competitor Strengths &amp; New Dec 14 Re-Runs:</strong> <strong>Canva</strong> (<code>74</code>) leads <code>wrap="none"</code> freedom with <code>5</code> embedded fonts; <strong>Manus</strong> (<code>72</code>, <code>71</code> Chart-Priority) has an embedded <code>.xlsx</code> chart workbook; <strong>Claude</strong> (<code>69</code>, <code>74</code> Minimalist-Semantic) uses semantic <code>&lt;p:ph&gt;</code> title placeholders across <code>11/11</code> slides; <strong>Gamma.design</strong> (<code>65</code>) exports modular <code>PptxGenJS</code> shapes with <code>0</code> fonts; <strong>Gamma</strong> (<code>61</code>) embeds <code>3</code> fonts and speaker notes on <code>3/8</code> slides; <strong>PopAI</strong> (<code>11</code>, Plus plan) exports <code>10/10</code> rasterized JPEG slides via <code>Aspose.Slides for Java</code>.</li>
           </ul>
           <div class="table-wrap">
             <table>
@@ -214,10 +215,10 @@
 
       <section id="tab-ecosystem" class="tab-panel">
         <div class="card">
-          <h2>Cohort Capture Outcomes (<code>n = 14</code> Attempted Systems)</h2>
+          <h2>Cohort Capture Outcomes (<code>n = 15</code> Attempted Systems)</h2>
           <ul>
-            <li><strong>Native OOXML Evaluated Cohort (<code>6</code> AI + <code>1</code> Baseline):</strong> Slaide, Canva, Manus, Claude, ChatGPT, Microsoft 365 Copilot, plus Control Baseline Template.</li>
-            <li><strong>Desktop Rasterized Image Captures Excluded From Scoring (<code>7</code>):</strong> Decktopus (3 image slides), Gamma (9), Genspark AI (7), PopAIpro (7), Presentations AI (12), Slidesgo (8), ViziSlides (7) — all contained <code>0</code> editable text boxes.</li>
+            <li><strong>Native Vendor PPTX Cohort (<code>9</code> AI + <code>1</code> Baseline):</strong> Slaide, Canva, Manus, Claude, ChatGPT, Gamma.design, Gamma, Microsoft 365 Copilot, PopAI (<code>10/10</code> flattened JPEG slides on Plus plan), plus Control Baseline Template.</li>
+            <li><strong>Desktop Rasterized Image Captures Excluded From Scoring (<code>5</code>):</strong> Decktopus (3 image slides), Genspark AI (7), Presentations AI (12), Slidesgo (8), ViziSlides (7) — desktop PowerPoint-for-Mac captures with <code>0</code> editable text boxes.</li>
             <li><strong>Non-PPTX Capture (<code>1</code>):</strong> Pitch (<code>Pitch.com.pdf</code>).</li>
           </ul>
         </div>
@@ -260,7 +261,10 @@
         { label: "Manus (OOXML-PEI 72/100 · Mobility 2035 · 10 slides)", path: "./dataset/fixtures/manus-ai-mobility-2035.pptx" },
         { label: "Claude (OOXML-PEI 69/100 · Mobility 2035 · 11 slides)", path: "./dataset/fixtures/claude-mobility-2035.pptx" },
         { label: "ChatGPT (OOXML-PEI 65/100 · Mobility 2035 · 12 slides)", path: "./dataset/fixtures/chatgpt-mobility-2035.pptx" },
+        { label: "Gamma.design (OOXML-PEI 65/100 · Mobility 2035 · 8 slides)", path: "./dataset/fixtures/gamma-design-mobility-2035.pptx" },
+        { label: "Gamma (OOXML-PEI 61/100 · Mobility 2035 · 8 slides)", path: "./dataset/fixtures/gamma-mobility-2035.pptx" },
         { label: "Microsoft 365 Copilot (OOXML-PEI 47/100 · Mobility 2035 · 8 slides)", path: "./dataset/fixtures/microsoft-365-copilot-mobility-2035.pptx" },
+        { label: "PopAI (OOXML-PEI 11/100 · Plus 10/10 image slides)", path: "./dataset/fixtures/popai-mobility-2035.pptx" },
         { label: "Control Baseline Template (OOXML-PEI 61/100 · 5 slides)", path: "./dataset/fixtures/corporate-baseline-template.pptx" }
       ];
 

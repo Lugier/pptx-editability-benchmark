@@ -33,7 +33,10 @@ SAMPLE_OPTIONS: dict[str, Path] = {
     "Manus (OOXML-PEI 72/100 · Mobility 2035 · 10 slides)": FIXTURES_DIR / "manus-ai-mobility-2035.pptx",
     "Claude (OOXML-PEI 69/100 · Mobility 2035 · 11 slides)": FIXTURES_DIR / "claude-mobility-2035.pptx",
     "ChatGPT (OOXML-PEI 65/100 · Mobility 2035 · 12 slides)": FIXTURES_DIR / "chatgpt-mobility-2035.pptx",
+    "Gamma.design (OOXML-PEI 65/100 · Mobility 2035 · 8 slides)": FIXTURES_DIR / "gamma-design-mobility-2035.pptx",
+    "Gamma (OOXML-PEI 61/100 · Mobility 2035 · 8 slides)": FIXTURES_DIR / "gamma-mobility-2035.pptx",
     "Microsoft 365 Copilot (OOXML-PEI 47/100 · Mobility 2035 · 8 slides)": FIXTURES_DIR / "microsoft-365-copilot-mobility-2035.pptx",
+    "PopAI (OOXML-PEI 11/100 · Plus 10/10 image slides)": FIXTURES_DIR / "popai-mobility-2035.pptx",
     "Control Baseline Template (OOXML-PEI 61/100 · 5 slides)": FIXTURES_DIR / "corporate-baseline-template.pptx",
 }
 
@@ -239,11 +242,11 @@ Verify whether an AI presentation maker exports production-ready editable PowerP
             with gr.Tab("2. OOXML-PEI v0.2 Ranking (Mobility 2035)"):
                 gr.Markdown(
                     """
-### Cohort Eligibility & Quantitative Ranking (`n = 6` Native Vendor `.pptx` Exports + Baseline)
+### Cohort Eligibility & Quantitative Ranking (`n = 9` Native Vendor `.pptx` Exports + Baseline)
 
-`n = 14` presentation systems were tested in the December 2026 Mobility 2035 batch: `6` delivered native editable `.pptx` OOXML files directly, `7` required non-evaluable desktop screenshot fallbacks (`100%` flattened images), and `1` (Pitch) exported `.pdf` without `.pptx`. Under `OOXML-PEI v0.2` (zero word-count bloat bias):
+`n = 15` presentation systems were tested in the December 2026 Mobility 2035 cohort: `9` delivered genuine native `.pptx` files directly (updated Dec 14–16 with Gamma, Gamma.design, and PopAI Plus), `5` remain non-evaluable desktop screenshot captures (`100%` flattened images), and `1` (Pitch) exported `.pdf` without `.pptx`. Under `OOXML-PEI v0.2` (zero word-count bloat bias):
 - **Slaide (`#1`, `80/100`)** leads across all 3 sensitivity presets (`Balanced 80`, `Chart-Priority 72`, `Minimalist-Semantic 78`), with full modular structure (`25/25`), native table (`10/20`), and embedded fonts (`10/10`), while taking `0/10` on native `.xlsx` charts, `0/5` on semantic `<p:ph>` title placeholders, and `0/5` on `wrap="none"` reflow lock.
-- **Canva (`74/100`)**, **Manus (`72/100` — wins Excel-backed chart bonus)**, **Claude (`69/100` — wins `11/11` title placeholders + reflow)**, **ChatGPT (`65/100`)**, and **Microsoft 365 Copilot (`47/100`)** follow transparently.
+- **Canva (`74`)**, **Manus (`72` — `.xlsx` chart workbook)**, **Claude (`69` — `11/11` title placeholders + reflow)**, **ChatGPT (`65`)**, **Gamma.design (`65` — `PptxGenJS`, `0` embedded fonts)**, **Gamma (`61` — `3` speaker-note slides, `3` fonts, `76.7%` wrap lock)**, **Microsoft 365 Copilot (`47`)**, and **PopAI (`11` — paid Plus export via `Aspose.Slides for Java` with `10/10` flattened JPEG slides)** follow transparently.
                     """
                 )
                 gr.Dataframe(

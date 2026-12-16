@@ -11,18 +11,26 @@ COHORT_CAPTURE_SUMMARY: dict[str, Any] = {
     "task": "mobility-2035",
     "prompt_en": "Create a presentation on 'City of the Future: Mobility in 2035' for a general, interested audience, in English.",
     "prompt_de": "Erstelle eine Präsentation zum Thema „Stadt der Zukunft: Mobilität in 2035“ für ein allgemeines, interessiertes Publikum auf englisch",
-    "attempted_ai_tools": 14,
-    "native_ooxml_evaluable": 6,
-    "rasterized_desktop_capture": 7,
+    "attempted_ai_tools": 15,
+    "native_ooxml_evaluable": 9,
+    "rasterized_desktop_capture": 5,
     "pdf_only_export": 1,
     "control_baseline": 1,
     "outcomes": {
-        "native_ooxml_pptx": ["slaide", "canva", "manus-ai", "claude", "chatgpt", "microsoft-365-copilot"],
+        "native_ooxml_pptx": [
+            "slaide",
+            "canva",
+            "manus-ai",
+            "claude",
+            "chatgpt",
+            "gamma-design",
+            "gamma",
+            "microsoft-365-copilot",
+            "popai-pro",
+        ],
         "rasterized_image_pptx": [
             "Decktopus (3 image-only slides)",
-            "Gamma (9 image-only slides)",
             "Genspark AI (7 image-only slides)",
-            "PopAIpro (7 image-only slides)",
             "Presentations AI (12 image-only slides)",
             "Slidesgo (8 image-only slides)",
             "ViziSlides (7 image-only slides)",
@@ -30,9 +38,10 @@ COHORT_CAPTURE_SUMMARY: dict[str, Any] = {
         "non_pptx_export": ["Pitch (Pitch.com.pdf — .pptx excluded in capture)"],
     },
     "note": (
-        "All 7 rasterized PowerPoint-for-Mac captures exported 0 editable text boxes and 0 vector shapes "
-        "(100% flattened slide images). Only genuine directly parseable native .pptx packages (n = 6 AI tools + 1 baseline) "
-        "were scored in the primary OOXML-PEI ranking to avoid conflating UI/tier export locks with native OOXML layout engines."
+        "5 PowerPoint-for-Mac captures were desktop rasterized captures and remain excluded from primary scoring. "
+        "Dec 14 re-runs replaced earlier Gamma and PopAI captures with genuine vendor exports and added Gamma.design: "
+        "Gamma and Gamma.design exported editable text boxes, while PopAI's paid Plus export via Aspose.Slides for Java "
+        "produced 10/10 full-slide flattened JPEG images (0 text boxes, PEI 11/100)."
     ),
 }
 
@@ -160,13 +169,40 @@ TOOL_CATALOG: dict[str, dict[str, Any]] = {
     "gamma": {
         "tool": "Gamma",
         "slug": "gamma",
-        "tested_native_pptx": False,
-        "cohort_outcome": "rasterized_desktop_capture (9 image-only slides via PowerPoint for Mac capture; excluded from primary OOXML-PEI ranking)",
+        "tested_native_pptx": True,
+        "cohort_outcome": "scored_native_pptx (Dec 14 AI Agent re-run: 8 slides, PEI-v0.2 61/100)",
         "outputs": ["Web cards", "docs", "sites", ".pptx export"],
         "own_pptx_master": "Applies house theme styling; vendor docs note font/gradient shifts on .pptx export",
         "mcp_server": {"available": True, "details": "Pro API/automation gated to paid Pro tier (€18/mo)"},
         "pricing_verified": {"free_tier": "400 one-time credits with Gamma watermark", "plus_annual_per_month_eur": 8.0, "plus_annual_total_eur": 96.0, "pro_monthly_eur": 18.0},
+        "strengths": ["3 embedded fonts (Commissioner, Mona Sans Light/Medium) and speaker notes on 3/8 slides"],
+        "caveats": ["Low vector decomposition (3 non-text shapes / 0.38/slide)", "76.7% wrap='none' text-reflow lock", "0 native tables or native charts"],
         "official_url": "https://gamma.app/",
+    },
+    "gamma-design": {
+        "tool": "Gamma.design",
+        "slug": "gamma-design",
+        "tested_native_pptx": True,
+        "cohort_outcome": "scored_native_pptx (Dec 14 PptxGenJS export: 8 slides, PEI-v0.2 65/100)",
+        "outputs": [".pptx export", "web slides"],
+        "own_pptx_master": "Template-driven web export via PptxGenJS",
+        "mcp_server": {"available": False, "details": "No public OOXML presentation MCP verified"},
+        "pricing_verified": {"note": "Credit-based web app (987 balance shown in test UI)"},
+        "strengths": ["Modular vector shapes (40/8 slides) and 0% wrap='none' reflow lock"],
+        "caveats": ["0 embedded fonts", "9.0 pt normalized median font size (78.0% < 12 pt)", "0 native tables or native charts"],
+        "official_url": "https://gamma.design/",
+    },
+    "popai-pro": {
+        "tool": "PopAI",
+        "slug": "popai-pro",
+        "tested_native_pptx": True,
+        "cohort_outcome": "scored_native_pptx (Dec 14 Plus-plan re-run via Aspose.Slides for Java: 10/10 flattened image slides, PEI-v0.2 11/100)",
+        "outputs": ["Web slides", ".pptx export (Plus/paid)"],
+        "own_pptx_master": "No native master/text preservation in tested export",
+        "mcp_server": {"available": False, "details": "No public OOXML presentation MCP verified"},
+        "pricing_verified": {"note": "Plus plan tested (250 credits consumed for 10-slide export)"},
+        "caveats": ["10/10 flattened JPEG image-only slides via Aspose.Slides for Java", "0 editable text boxes, 0 vector shapes, 0 tables, 0 charts"],
+        "official_url": "https://www.popai.pro/",
     },
     "plus-ai": {
         "tool": "Plus AI",

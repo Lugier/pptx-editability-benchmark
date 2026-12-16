@@ -161,8 +161,8 @@
     "gamma": {
       "tool": "Gamma",
       "slug": "gamma",
-      "tested_native_pptx": false,
-      "cohort_outcome": "rasterized_desktop_capture (9 image-only slides via PowerPoint for Mac capture; excluded from primary OOXML-PEI ranking)",
+      "tested_native_pptx": true,
+      "cohort_outcome": "scored_native_pptx (Dec 14 AI Agent re-run: 8 slides, PEI-v0.2 61/100)",
       "outputs": [
         "Web cards",
         "docs",
@@ -180,7 +180,65 @@
         "plus_annual_total_eur": 96.0,
         "pro_monthly_eur": 18.0
       },
+      "strengths": [
+        "3 embedded fonts (Commissioner, Mona Sans Light/Medium) and speaker notes on 3/8 slides"
+      ],
+      "caveats": [
+        "Low vector decomposition (3 non-text shapes / 0.38/slide)",
+        "76.7% wrap='none' text-reflow lock",
+        "0 native tables or native charts"
+      ],
       "official_url": "https://gamma.app/"
+    },
+    "gamma-design": {
+      "tool": "Gamma.design",
+      "slug": "gamma-design",
+      "tested_native_pptx": true,
+      "cohort_outcome": "scored_native_pptx (Dec 14 PptxGenJS export: 8 slides, PEI-v0.2 65/100)",
+      "outputs": [
+        ".pptx export",
+        "web slides"
+      ],
+      "own_pptx_master": "Template-driven web export via PptxGenJS",
+      "mcp_server": {
+        "available": false,
+        "details": "No public OOXML presentation MCP verified"
+      },
+      "pricing_verified": {
+        "note": "Credit-based web app (987 balance shown in test UI)"
+      },
+      "strengths": [
+        "Modular vector shapes (40/8 slides) and 0% wrap='none' reflow lock"
+      ],
+      "caveats": [
+        "0 embedded fonts",
+        "9.0 pt normalized median font size (78.0% < 12 pt)",
+        "0 native tables or native charts"
+      ],
+      "official_url": "https://gamma.design/"
+    },
+    "popai-pro": {
+      "tool": "PopAI",
+      "slug": "popai-pro",
+      "tested_native_pptx": true,
+      "cohort_outcome": "scored_native_pptx (Dec 14 Plus-plan re-run via Aspose.Slides for Java: 10/10 flattened image slides, PEI-v0.2 11/100)",
+      "outputs": [
+        "Web slides",
+        ".pptx export (Plus/paid)"
+      ],
+      "own_pptx_master": "No native master/text preservation in tested export",
+      "mcp_server": {
+        "available": false,
+        "details": "No public OOXML presentation MCP verified"
+      },
+      "pricing_verified": {
+        "note": "Plus plan tested (250 credits consumed for 10-slide export)"
+      },
+      "caveats": [
+        "10/10 flattened JPEG image-only slides via Aspose.Slides for Java",
+        "0 editable text boxes, 0 vector shapes, 0 tables, 0 charts"
+      ],
+      "official_url": "https://www.popai.pro/"
     },
     "plus-ai": {
       "tool": "Plus AI",

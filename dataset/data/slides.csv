@@ -60,6 +60,32 @@ Microsoft 365 Copilot,microsoft-365-copilot,5,ppt/slides/slide5.xml,10,2,2,0,0,0
 Microsoft 365 Copilot,microsoft-365-copilot,6,ppt/slides/slide6.xml,19,2,2,0,0,0,1,False,ppt/slideLayouts/slideLayout1.xml,ppt/slideMasters/slideMaster1.xml,False
 Microsoft 365 Copilot,microsoft-365-copilot,7,ppt/slides/slide7.xml,14,2,2,0,0,0,0,False,ppt/slideLayouts/slideLayout1.xml,ppt/slideMasters/slideMaster1.xml,False
 Microsoft 365 Copilot,microsoft-365-copilot,8,ppt/slides/slide8.xml,14,2,2,0,0,0,0,False,ppt/slideLayouts/slideLayout1.xml,ppt/slideMasters/slideMaster1.xml,False
+Gamma,gamma,1,ppt/slides/slide1.xml,12,2,2,0,0,0,2,False,ppt/slideLayouts/slideLayout1.xml,ppt/slideMasters/slideMaster1.xml,False
+Gamma,gamma,2,ppt/slides/slide2.xml,31,3,3,0,0,0,1,False,ppt/slideLayouts/slideLayout1.xml,ppt/slideMasters/slideMaster1.xml,False
+Gamma,gamma,3,ppt/slides/slide3.xml,35,4,4,0,0,0,1,False,ppt/slideLayouts/slideLayout1.xml,ppt/slideMasters/slideMaster1.xml,False
+Gamma,gamma,4,ppt/slides/slide4.xml,30,6,7,1,0,0,1,False,ppt/slideLayouts/slideLayout1.xml,ppt/slideMasters/slideMaster1.xml,False
+Gamma,gamma,5,ppt/slides/slide5.xml,30,3,3,0,0,0,2,False,ppt/slideLayouts/slideLayout1.xml,ppt/slideMasters/slideMaster1.xml,False
+Gamma,gamma,6,ppt/slides/slide6.xml,37,6,7,1,0,0,2,False,ppt/slideLayouts/slideLayout1.xml,ppt/slideMasters/slideMaster1.xml,False
+Gamma,gamma,7,ppt/slides/slide7.xml,27,3,3,0,0,0,1,False,ppt/slideLayouts/slideLayout1.xml,ppt/slideMasters/slideMaster1.xml,False
+Gamma,gamma,8,ppt/slides/slide8.xml,29,3,4,1,0,0,2,False,ppt/slideLayouts/slideLayout1.xml,ppt/slideMasters/slideMaster1.xml,False
+Gamma.design,gamma-design,1,ppt/slides/slide1.xml,21,2,2,0,0,0,2,False,ppt/slideLayouts/slideLayout1.xml,ppt/slideMasters/slideMaster1.xml,False
+Gamma.design,gamma-design,2,ppt/slides/slide2.xml,68,12,23,11,0,0,2,False,ppt/slideLayouts/slideLayout1.xml,ppt/slideMasters/slideMaster1.xml,False
+Gamma.design,gamma-design,3,ppt/slides/slide3.xml,60,8,13,5,0,0,2,False,ppt/slideLayouts/slideLayout1.xml,ppt/slideMasters/slideMaster1.xml,False
+Gamma.design,gamma-design,4,ppt/slides/slide4.xml,58,10,11,1,0,0,4,False,ppt/slideLayouts/slideLayout1.xml,ppt/slideMasters/slideMaster1.xml,False
+Gamma.design,gamma-design,5,ppt/slides/slide5.xml,76,16,19,3,0,0,0,False,ppt/slideLayouts/slideLayout1.xml,ppt/slideMasters/slideMaster1.xml,False
+Gamma.design,gamma-design,6,ppt/slides/slide6.xml,56,8,9,1,0,0,4,False,ppt/slideLayouts/slideLayout1.xml,ppt/slideMasters/slideMaster1.xml,False
+Gamma.design,gamma-design,7,ppt/slides/slide7.xml,60,12,18,6,0,0,0,False,ppt/slideLayouts/slideLayout1.xml,ppt/slideMasters/slideMaster1.xml,False
+Gamma.design,gamma-design,8,ppt/slides/slide8.xml,96,18,31,13,0,0,1,False,ppt/slideLayouts/slideLayout1.xml,ppt/slideMasters/slideMaster1.xml,False
+PopAI,popai-pro,1,ppt/slides/slide1.xml,0,0,0,0,0,0,1,True,ppt/slideLayouts/slideLayout7.xml,ppt/slideMasters/slideMaster1.xml,True
+PopAI,popai-pro,2,ppt/slides/slide2.xml,0,0,0,0,0,0,1,True,ppt/slideLayouts/slideLayout7.xml,ppt/slideMasters/slideMaster1.xml,True
+PopAI,popai-pro,3,ppt/slides/slide3.xml,0,0,0,0,0,0,1,True,ppt/slideLayouts/slideLayout7.xml,ppt/slideMasters/slideMaster1.xml,True
+PopAI,popai-pro,4,ppt/slides/slide4.xml,0,0,0,0,0,0,1,True,ppt/slideLayouts/slideLayout7.xml,ppt/slideMasters/slideMaster1.xml,True
+PopAI,popai-pro,5,ppt/slides/slide5.xml,0,0,0,0,0,0,1,True,ppt/slideLayouts/slideLayout7.xml,ppt/slideMasters/slideMaster1.xml,True
+PopAI,popai-pro,6,ppt/slides/slide6.xml,0,0,0,0,0,0,1,True,ppt/slideLayouts/slideLayout7.xml,ppt/slideMasters/slideMaster1.xml,True
+PopAI,popai-pro,7,ppt/slides/slide7.xml,0,0,0,0,0,0,1,True,ppt/slideLayouts/slideLayout7.xml,ppt/slideMasters/slideMaster1.xml,True
+PopAI,popai-pro,8,ppt/slides/slide8.xml,0,0,0,0,0,0,1,True,ppt/slideLayouts/slideLayout7.xml,ppt/slideMasters/slideMaster1.xml,True
+PopAI,popai-pro,9,ppt/slides/slide9.xml,0,0,0,0,0,0,1,True,ppt/slideLayouts/slideLayout7.xml,ppt/slideMasters/slideMaster1.xml,True
+PopAI,popai-pro,10,ppt/slides/slide10.xml,0,0,0,0,0,0,1,True,ppt/slideLayouts/slideLayout7.xml,ppt/slideMasters/slideMaster1.xml,True
 Control Baseline Fixture,corporate-baseline,1,ppt/slides/slide1.xml,25,3,4,1,0,0,0,False,ppt/slideLayouts/slideLayout1.xml,ppt/slideMasters/slideMaster1.xml,False
 Control Baseline Fixture,corporate-baseline,2,ppt/slides/slide2.xml,68,2,3,1,0,0,0,False,ppt/slideLayouts/slideLayout2.xml,ppt/slideMasters/slideMaster1.xml,False
 Control Baseline Fixture,corporate-baseline,3,ppt/slides/slide3.xml,47,1,2,1,1,0,0,False,ppt/slideLayouts/slideLayout2.xml,ppt/slideMasters/slideMaster1.xml,False

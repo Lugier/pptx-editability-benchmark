@@ -8,7 +8,7 @@ DOM-free Python & JavaScript OOXML `.pptx` editability inspector (`pptx-editabil
 
 ---
 
-## Core Empirical Results (`OOXML-PEI v0.2` · `n = 14` Tested -> `6` Native `.pptx` Scored)
+## Core Empirical Results (`OOXML-PEI v0.2` · `n = 15` Tested -> `9` Native `.pptx` Scored)
 
 | Rank | Tool | **Balanced (`v0.2`)** | Chart-Priority | Minimalist-Semantic | Legacy `v0.1` | Title Placeholders | `wrap="none"` | Tables / `.xlsx` Charts | Fonts |
 |---:|---|---:|---:|---:|---:|---:|---:|---|---:|
@@ -17,10 +17,13 @@ DOM-free Python & JavaScript OOXML `.pptx` editability inspector (`pptx-editabil
 | **3** | **Manus** | **`72`** | **`71`** | `73` | `67` | `0/10` | `56.5%` | `0` tbl / `1 (1)` `.xlsx` | `2` |
 | **4** | **Claude** | **`69`** | `64` | **`74`** | `62` | **`11/11`** | `7.3%` | `0` tbl / `4 (0)` XML | `0` |
 | **5** | **ChatGPT** | **`65`** | `55` | `67` | `67` | `0/12` | `0.0%` | `0` tbl / `0` `.xlsx` | `0` |
+| **6** | **Gamma.design** | **`65`** | `55` | `67` | `62` | `0/8` | `0.0%` | `0` tbl / `0` `.xlsx` | `0` |
+| **7** | **Gamma** | **`61`** | `53` | `64` | `51` | `0/8` | `76.7%` | `0` tbl / `0` `.xlsx` | `3` |
 | — | *Control Baseline* | *`61`* | *`56`* | *`63`* | *`52`* | *`0/5`* | *`0.0%`* | *`1` tbl / `0` `.xlsx`* | *`0`* |
-| **6** | **Microsoft 365 Copilot** | **`47`** | `41` | `53` | `43` | `0/8` | `0.0%` | `0` tbl / `0` `.xlsx` | `0` |
+| **8** | **Microsoft 365 Copilot** | **`47`** | `41` | `53` | `43` | `0/8` | `0.0%` | `0` tbl / `0` `.xlsx` | `0` |
+| **9** | **PopAI (Plus)** | **`11`** | `11` | `12` | `8` | `0/10` | `—` | `0` tbl / `0` `.xlsx` (`10` flat) | `2` |
 
-*Of `14` AI presentation tools tested on the same Mobility 2035 prompt, `7` required image-only desktop PowerPoint-for-Mac captures (`0` editable text boxes) and `1` exported `.pdf`; see [`BENCHMARK.md`](BENCHMARK.md) for the complete cohort table.*
+*Of `15` AI presentation tools tested on the same Mobility 2035 prompt, `9` delivered genuine vendor `.pptx` exports (`8` with live text plus PopAI's paid Plus export via `Aspose.Slides for Java` with `10/10` flattened JPEG slides), `5` remain image-only desktop PowerPoint-for-Mac captures (`0` editable text boxes), and `1` exported `.pdf`; see [`BENCHMARK.md`](BENCHMARK.md) for the complete cohort table.*
 
 ---
 

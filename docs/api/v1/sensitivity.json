@@ -80,12 +80,36 @@
       "legacy_v0_1": 67
     },
     {
+      "tool": "Gamma.design",
+      "slug": "gamma-design",
+      "balanced_v2": 65,
+      "chart_priority": 55,
+      "minimalist_semantic": 67,
+      "legacy_v0_1": 62
+    },
+    {
+      "tool": "Gamma",
+      "slug": "gamma",
+      "balanced_v2": 61,
+      "chart_priority": 53,
+      "minimalist_semantic": 64,
+      "legacy_v0_1": 51
+    },
+    {
       "tool": "Microsoft 365 Copilot",
       "slug": "microsoft-365-copilot",
       "balanced_v2": 47,
       "chart_priority": 41,
       "minimalist_semantic": 53,
       "legacy_v0_1": 43
+    },
+    {
+      "tool": "PopAI",
+      "slug": "popai-pro",
+      "balanced_v2": 11,
+      "chart_priority": 11,
+      "minimalist_semantic": 12,
+      "legacy_v0_1": 8
     },
     {
       "tool": "Control Baseline Fixture",

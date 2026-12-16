@@ -6,7 +6,7 @@
     <title>OOXML-PEI v0.2: Open PowerPoint (.pptx) Editability Benchmark &amp; Research Hub</title>
     <meta
       name="description"
-      content="Empirical OOXML-PEI v0.2 benchmark evaluating AI PowerPoint generators (n=14 tested; 6 native .pptx exports: Slaide 80, Canva 74, Manus 72, Claude 69, ChatGPT 65, Copilot 47) without raw word-count bloat, with 3-preset weight sensitivity and REST API."
+      content="Empirical OOXML-PEI v0.2 benchmark evaluating AI PowerPoint generators (n=15 tested; 9 genuine .pptx exports: Slaide 80, Canva 74, Manus 72, Claude 69, ChatGPT 65, Gamma.design 65, Gamma 61, Copilot 47, PopAI 11) without raw word-count bloat, with 3-preset weight sensitivity and REST API."
     />
     <link rel="canonical" href="https://lugier.github.io/pptx-editability-benchmark/" />
     <script async src="https://news.google.com/swg/js/v1/publisher.js"></script>
@@ -19,7 +19,7 @@
             "headline": "OOXML-PEI v0.2: Practical PowerPoint (.pptx) Editability Benchmark & Sensitivity Analysis",
             "description": "Anti-bloat OOXML package forensics evaluating native AI PowerPoint exports across modular editability, tables/charts, Slide Masters, semantic placeholders, text reflow, and weight sensitivity.",
             "datePublished": "2026-12-13",
-            "dateModified": "2026-12-13",
+            "dateModified": "2026-12-16",
             "url": "https://lugier.github.io/pptx-editability-benchmark/",
             "citation": [
               "https://arxiv.org/abs/2601.09487",
@@ -31,7 +31,7 @@
           {
             "@type": "Dataset",
             "name": "Empirical OOXML PowerPoint (.pptx) Editability Benchmark 2026 (OOXML-PEI v0.2)",
-            "description": "Typed Apache Parquet splits (mobility_2035 & per-slide tables), sanitized native .pptx fixtures, sensitivity preset telemetry, and cohort capture outcomes (n=14 attempted AI tools; n=6 native .pptx scored plus baseline).",
+            "description": "Typed Apache Parquet splits (mobility_2035 & per-slide tables), sanitized native .pptx fixtures, sensitivity preset telemetry, and cohort capture outcomes (n=15 attempted AI tools; n=9 native .pptx scored plus baseline).",
             "url": "https://lugier.github.io/pptx-editability-benchmark/",
             "sameAs": [
               "https://huggingface.co/datasets/best-ai-presentation-makers/ai-presentation-makers-editable-pptx-benchmark-2026",
@@ -105,7 +105,7 @@
       <h1>OOXML-PEI v0.2: Open PowerPoint (<code>.pptx</code>) Editability Benchmark &amp; Research Hub</h1>
       <p>
         Reproducible, zero-bloat OOXML structural benchmark (<code>ooxml-pei-v0.2</code>) evaluating native AI PowerPoint exports,
-        weight sensitivity stability across <code>3</code> orthogonal presets, cohort capture error rates (<code>n = 14</code> tested systems),
+        weight sensitivity stability across <code>3</code> orthogonal presets, cohort capture error rates (<code>n = 15</code> tested systems; <code>9</code> scored native exports),
         typed Parquet datasets, and an open Research MCP server.
       </p>
 
@@ -137,16 +137,19 @@
             <tr><td><strong>3</strong></td><td><strong>Manus (2.0 Lite)</strong></td><td><strong>72</strong></td><td><strong>71</strong></td><td>73</td><td>67</td><td>0/10</td><td>56.5%</td><td>0 tbl / 1 (1) .xlsx</td><td>2</td></tr>
             <tr><td><strong>4</strong></td><td><strong>Claude</strong></td><td><strong>69</strong></td><td>64</td><td><strong>74</strong></td><td>62</td><td><strong>11/11</strong></td><td>7.3%</td><td>0 tbl / 4 (0) XML</td><td>0</td></tr>
             <tr><td><strong>5</strong></td><td><strong>ChatGPT</strong></td><td><strong>65</strong></td><td>55</td><td>67</td><td>67</td><td>0/12</td><td>0.0%</td><td>0 tbl / 0 .xlsx</td><td>0</td></tr>
+            <tr><td><strong>6</strong></td><td><strong>Gamma.design</strong></td><td><strong>65</strong></td><td>55</td><td>67</td><td>62</td><td>0/8</td><td>0.0%</td><td>0 tbl / 0 .xlsx</td><td>0</td></tr>
+            <tr><td><strong>7</strong></td><td><strong>Gamma</strong></td><td><strong>61</strong></td><td>53</td><td>64</td><td>51</td><td>0/8</td><td>76.7%</td><td>0 tbl / 0 .xlsx</td><td>3</td></tr>
             <tr><td>—</td><td><em>Control Baseline</em></td><td><em>61</em></td><td><em>56</em></td><td><em>63</em></td><td><em>52</em></td><td><em>0/5</em></td><td><em>0.0%</em></td><td><em>1 tbl / 0 .xlsx</em></td><td><em>0</em></td></tr>
-            <tr><td><strong>6</strong></td><td><strong>Microsoft 365 Copilot</strong></td><td><strong>47</strong></td><td>41</td><td>53</td><td>43</td><td>0/8</td><td>0.0%</td><td>0 tbl / 0 .xlsx</td><td>0</td></tr>
+            <tr><td><strong>8</strong></td><td><strong>Microsoft 365 Copilot</strong></td><td><strong>47</strong></td><td>41</td><td>53</td><td>43</td><td>0/8</td><td>0.0%</td><td>0 tbl / 0 .xlsx</td><td>0</td></tr>
+            <tr><td><strong>9</strong></td><td><strong>PopAI (Plus)</strong></td><td><strong>11</strong></td><td>11</td><td>12</td><td>8</td><td>0/10</td><td>—</td><td>0 tbl / 0 .xlsx (10 flat)</td><td>2</td></tr>
           </tbody>
         </table>
       </div>
 
-      <h2>2. Cohort Capture Outcomes (<code>n = 14</code> Attempted Systems)</h2>
+      <h2>2. Cohort Capture Outcomes (<code>n = 15</code> Attempted Systems)</h2>
       <ul>
-        <li><strong>Native OOXML Evaluable Cohort (<code>6</code> AI tools + <code>1</code> baseline):</strong> Slaide, Canva, Manus, Claude, ChatGPT, Microsoft 365 Copilot.</li>
-        <li><strong>Desktop Rasterized Image Captures (<code>7</code> tools excluded from primary rank):</strong> Decktopus (3 image slides), Gamma (9), Genspark AI (7), PopAIpro (7), Presentations AI (12), Slidesgo (8), ViziSlides (7) — all contained <code>0</code> editable text boxes.</li>
+        <li><strong>Native Vendor PPTX Cohort (<code>9</code> AI tools + <code>1</code> baseline):</strong> Slaide, Canva, Manus, Claude, ChatGPT, Gamma.design, Gamma, Microsoft 365 Copilot, PopAI (Plus plan, <code>10/10</code> flattened JPEG slides).</li>
+        <li><strong>Desktop Rasterized Image Captures (<code>5</code> tools excluded from primary rank):</strong> Decktopus (3 image slides), Genspark AI (7), Presentations AI (12), Slidesgo (8), ViziSlides (7) — all contained <code>0</code> editable text boxes.</li>
         <li><strong>Non-PPTX Export (<code>1</code> tool):</strong> Pitch (<code>Pitch.com.pdf</code>).</li>
       </ul>
 

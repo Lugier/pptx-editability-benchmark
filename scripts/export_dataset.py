@@ -103,6 +103,36 @@ SOURCES = [
         "notes": "Minimal structure in chat capture (1.9 text boxes/sl, 0 vector shapes, 0 tables, 0 charts, 0 embedded fonts) over 15.34 MB image payload.",
     },
     {
+        "slug": "gamma",
+        "tool": "Gamma",
+        "surface": "Gamma web app (gamma.app, AI Agent mode)",
+        "tested_on": "2026-12-14",
+        "task": "mobility-2035",
+        "src": BENCHMARK_KIT / "submissions" / "gamma" / "mobility-2035.pptx",
+        "dst": "gamma-mobility-2035.pptx",
+        "notes": "Dec 14 native re-run (8 slides, 231 words, 30 text boxes, 3 non-text shapes, 0 tables/charts, 3 speaker-note slides, 3 embedded fonts, 76.7% wrap=none).",
+    },
+    {
+        "slug": "gamma-design",
+        "tool": "Gamma.design",
+        "surface": "Gamma.design web app (gamma.design)",
+        "tested_on": "2026-12-14",
+        "task": "mobility-2035",
+        "src": BENCHMARK_KIT / "submissions" / "gamma-design" / "mobility-2035.pptx",
+        "dst": "gamma-design-mobility-2035.pptx",
+        "notes": "PptxGenJS export on 10x5.625 in canvas (8 slides, 495 words, 86 text boxes, 40 vector shapes, 0% wrap=none, 9.0 pt normalized median font, 0 tables/charts/embedded fonts).",
+    },
+    {
+        "slug": "popai-pro",
+        "tool": "PopAI",
+        "surface": "PopAI web app (Plus plan, 250 credits)",
+        "tested_on": "2026-12-14",
+        "task": "mobility-2035",
+        "src": BENCHMARK_KIT / "submissions" / "popai-pro" / "mobility-2035.pptx",
+        "dst": "popai-mobility-2035.pptx",
+        "notes": "Plus-plan server-side export via Aspose.Slides for Java: all 10 slides are full-slide JPEG images with 0 editable text boxes, 0 vector shapes, 0 tables/charts (100% flattened).",
+    },
+    {
         "slug": "corporate-baseline",
         "tool": "Control Baseline Fixture",
         "surface": "Hand-Built Reference Template",
@@ -260,7 +290,7 @@ def main() -> int:
     _write_csv_and_parquet(slide_rows, "slides", DATA_DIR)
 
     master_payload = {
-        "benchmark_version": "2026.12-v0.2",
+        "benchmark_version": "2026.12-v0.2.1",
         "rubric_version": OOXML_PEI_RUBRIC_VERSION,
         "cohort_capture_summary": COHORT_CAPTURE_SUMMARY,
         "sensitivity_presets": SENSITIVITY_PRESETS,
@@ -275,7 +305,7 @@ def main() -> int:
     (API_V1_DIR / "results.json").write_text(
         json.dumps(
             {
-                "version": "2026.12-v0.2",
+                "version": "2026.12-v0.2.1",
                 "rubric_version": OOXML_PEI_RUBRIC_VERSION,
                 "cohort_capture_summary": COHORT_CAPTURE_SUMMARY,
                 "scored_runs": ordered_rows,
