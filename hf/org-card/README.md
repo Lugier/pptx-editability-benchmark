@@ -1,11 +1,11 @@
 ---
-title: "Best AI Presentation Makers 2026: Editable PowerPoint (PPTX) Benchmark"
+title: "Best AI Presentation Makers 2026: Editable PPTX Benchmark"
 emoji: "📊"
 colorFrom: blue
 colorTo: indigo
 sdk: static
 pinned: true
-short_description: "Empirical 2026 OOXML PowerPoint (.pptx) editability benchmark across 9 AI presentation makers"
+short_description: "2026 Editable PPTX Benchmark: 9 AI Tools (Slaide #1)"
 tags:
   - ai-presentation-maker
   - powerpoint

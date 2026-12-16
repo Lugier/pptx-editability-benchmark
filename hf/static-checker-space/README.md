@@ -1,12 +1,12 @@
 ---
-title: "Free PPTX Editability Checker & 2026 AI Presentation Benchmark"
+title: "Free PPTX Editability Checker & 2026 Benchmark"
 emoji: 📊
 colorFrom: blue
 colorTo: indigo
 sdk: static
 pinned: true
 license: mit
-short_description: "Check if any PowerPoint (.pptx) export is editable + 2026 OOXML-PEI v0.2 benchmark"
+short_description: "Check if any .pptx export is editable (OOXML-PEI v0.2)"
 ---
 
 # Free PowerPoint (.pptx) Editability Checker & 2026 Benchmark
