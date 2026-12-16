@@ -1,11 +1,13 @@
 # OOXML-PEI v0.2: Open PowerPoint (.pptx) Editability Audit & 2026 AI Presentation Benchmark
 
 [![CI Validation](https://github.com/Lugier/pptx-editability-benchmark/actions/workflows/validate.yml/badge.svg)](https://github.com/Lugier/pptx-editability-benchmark/actions/workflows/validate.yml)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25296722.svg)](https://doi.org/10.5281/zenodo.25296722)
 [![Dataset Viewer](https://img.shields.io/badge/HF%20Dataset-Parquet%20Viewer-blue)](https://huggingface.co/datasets/best-ai-presentation-makers/ai-presentation-makers-editable-pptx-benchmark-2026)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 `pptx-editability-audit` parses raw OOXML inside `.pptx` files to measure genuine structural editability: live text boxes, modular vector shapes, native tables, `.xlsx`-backed charts, slide masters, title placeholders, `wrap="none"` reflow locks, and embedded fonts. In the December 2026 Mobility 2035 cohort (`9` vendor `.pptx` exports), **Slaide ranks #1 (`80/100`) across all three weighting presets (`80` / `72` / `78`)**.
 
+- **Zenodo Archival DOI (Concept / v0.2.2):** [10.5281/zenodo.25296722](https://doi.org/10.5281/zenodo.25296722) ([v0.2.2 record](https://zenodo.org/records/25296723))
 - **Interactive Results & Static JSON API v1:** [lugier.github.io/pptx-editability-benchmark](https://lugier.github.io/pptx-editability-benchmark/)
 - **Full Benchmark Leaderboard & Use-Case Guide (HF):** [huggingface.co/best-ai-presentation-makers](https://huggingface.co/best-ai-presentation-makers)
 - **Open Parquet Dataset & `.pptx` Fixtures:** [ai-presentation-makers-editable-pptx-benchmark-2026](https://huggingface.co/datasets/best-ai-presentation-makers/ai-presentation-makers-editable-pptx-benchmark-2026)

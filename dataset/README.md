@@ -135,7 +135,7 @@ The files received for those tools (plus Slidesgo and ViziSlides) were PowerPoin
 
 ### Can I re-score the fixtures with my own weights or add a tool?
 
-Yes. All five sub-score columns, raw XML telemetry, sanitized `.pptx` files, and the Python/Node CLI are public under [github.com/Lugier/pptx-editability-benchmark](https://github.com/Lugier/pptx-editability-benchmark). External vendor PRs are welcome via `CONTRIBUTING.md`.
+Yes. All five sub-score columns, raw XML telemetry, sanitized `.pptx` files, and the Python/Node CLI are public under [github.com/Lugier/pptx-editability-benchmark](https://github.com/Lugier/pptx-editability-benchmark) and permanently archived on Zenodo (Concept DOI: [10.5281/zenodo.25296722](https://doi.org/10.5281/zenodo.25296722) · `v0.2.2`: [10.5281/zenodo.25296723](https://doi.org/10.5281/zenodo.25296723)). External vendor PRs are welcome via `CONTRIBUTING.md`.
 
 ### What license applies?
 

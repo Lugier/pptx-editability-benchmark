@@ -10,6 +10,13 @@ date-released: "2026-12-16"
 license: "MIT"
 url: "https://lugier.github.io/pptx-editability-benchmark/"
 repository-code: "https://github.com/Lugier/pptx-editability-benchmark"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25296722"
+    description: "Concept DOI (resolves to latest version)"
+  - type: doi
+    value: "10.5281/zenodo.25296723"
+    description: "Archival snapshot v0.2.2 on Zenodo"
 keywords:
   - powerpoint
   - pptx
