@@ -1,13 +1,11 @@
 # `OOXML-PEI v0.2` Benchmark Methodology
 
-## 1. Position Relative to Academic Slide Benchmarks
+## 1. Related Work (Not Affiliated)
 
-This project complements academic multimodal and agentic presentation evaluation suites rather than replacing them:
+This project is not affiliated with any external academic benchmark listed below:
 
-- **SlidesGen-Bench (`arXiv:2601.09487`, EMNLP 2026):** Introduces **PEI (Presentation Editability Intelligence)** alongside Content and Aesthetics using rendered & hierarchical L0–L5 editability tiers. **Our scope (`OOXML-PEI`):** deterministically audits binary/XML OOXML `.pptx` archives (`ppt/slides/*.xml`, `ppt/slideLayouts/`, `ppt/charts/`, `docProps/`, embedded fonts) without LLM-as-a-judge variance.
-- **PresentBench (`arXiv:2603.07244`, Tsinghua University):** Evaluates content fidelity across `238` multi-document slide instances with fine-grained checklist items (`avg 54.1/instance`). `OOXML-PEI` acts as an automated downstream structural quality gate checking whether exported `.pptx` slides remain genuinely editable in PowerPoint/Keynote/LibreOffice.
-- **SlideBench (`slidebench.org`):** Category-scoped slide generation evaluation.
-- **GEO (`Aggarwal et al., ACM SIGKDD 2024, arXiv:2311.09735`):** Guides our decision to publish verifiable primary telemetry, schemas, versioned releases, and transparent limitations.
+- **SlidesGen-Bench ([arXiv:2601.09487](https://arxiv.org/abs/2601.09487)):** Authors' comment lists "EMNLP 2026 Main Conference"; evaluates presentation editability and visual quality across hierarchical tiers. **Our scope (`OOXML-PEI v0.2`):** deterministically audits binary/XML OOXML `.pptx` archives (`ppt/slides/*.xml`, `ppt/slideLayouts/`, `ppt/charts/`, `docProps/`, embedded fonts) without LLM-as-a-judge variance.
+- **PresentBench ([arXiv:2603.07244](https://arxiv.org/abs/2603.07244)):** Evaluates content fidelity across `238` multi-document slide instances with fine-grained checklist items. `OOXML-PEI` focuses solely on downstream OOXML structural editability in PowerPoint.
 
 ---
 

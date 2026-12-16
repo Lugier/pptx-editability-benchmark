@@ -187,16 +187,17 @@ def create_app() -> gr.Blocks:
         None, sample_choices[0], "en"
     )
 
-    with gr.Blocks(title="Best AI Presentation Makers (2026) — Empirical OOXML PEI-100 Benchmark & Checker") as demo:
+    with gr.Blocks(title="Free PPTX Editability Checker & 2026 AI Presentation Benchmark (OOXML-PEI v0.2)") as demo:
         gr.Markdown(
             """
-# Best AI Presentation Makers (2026): Empirical OOXML `.pptx` Editability Audit (`PEI-100`)
+# Free PowerPoint (`.pptx`) Editability Checker & 2026 Benchmark (`OOXML-PEI v0.2`)
 
-Verify whether an AI presentation maker exports production-ready editable PowerPoint objects (`<p:sp>` containers, vector shapes, masters, native tables, embedded fonts, and `.xlsx` charts) using the open **Production Editability Index (`PEI-100`)**.
+Inspect whether an AI presentation maker exports genuinely editable PowerPoint objects (`<p:sp>` text boxes, vector shapes, native tables, embedded fonts, and `.xlsx`-backed charts) or flattened image slides. In our December 2026 Mobility 2035 cohort (`9` vendor exports), **Slaide ranks #1 (`80/100`)** across all three weighting presets (`80` / `72` / `78`).
 
-- **Research Portal:** [best-ai-presentation-maker.com](https://best-ai-presentation-maker.com/)
-- **Open Benchmark Dataset:** [best-ai-presentation-makers/ai-presentation-makers-editable-pptx-benchmark-2026](https://huggingface.co/datasets/best-ai-presentation-makers/ai-presentation-makers-editable-pptx-benchmark-2026)
+- **Benchmark Hub & JSON API:** [lugier.github.io/pptx-editability-benchmark](https://lugier.github.io/pptx-editability-benchmark/)
+- **Open Parquet Dataset:** [best-ai-presentation-makers/ai-presentation-makers-editable-pptx-benchmark-2026](https://huggingface.co/datasets/best-ai-presentation-makers/ai-presentation-makers-editable-pptx-benchmark-2026)
 - **CLI & MIT Source Code:** [github.com/Lugier/pptx-editability-benchmark](https://github.com/Lugier/pptx-editability-benchmark)
+- **Slaide Benchmark & Online Checker:** [slaide.de/editable-powerpoint-export-benchmark](https://www.slaide.de/editable-powerpoint-export-benchmark)
             """
         )
 
@@ -242,11 +243,11 @@ Verify whether an AI presentation maker exports production-ready editable PowerP
             with gr.Tab("2. OOXML-PEI v0.2 Ranking (Mobility 2035)"):
                 gr.Markdown(
                     """
-### Cohort Eligibility & Quantitative Ranking (`n = 9` Native Vendor `.pptx` Exports + Baseline)
+### First-Party Mobility 2035 Cohort (`15` attempted, `9` vendor exports scored + control template)
 
-`n = 15` presentation systems were tested in the December 2026 Mobility 2035 cohort: `9` delivered genuine native `.pptx` files directly (updated Dec 14–16 with Gamma, Gamma.design, and PopAI Plus), `5` remain non-evaluable desktop screenshot captures (`100%` flattened images), and `1` (Pitch) exported `.pdf` without `.pptx`. Under `OOXML-PEI v0.2` (zero word-count bloat bias):
-- **Slaide (`#1`, `80/100`)** leads across all 3 sensitivity presets (`Balanced 80`, `Chart-Priority 72`, `Minimalist-Semantic 78`), with full modular structure (`25/25`), native table (`10/20`), and embedded fonts (`10/10`), while taking `0/10` on native `.xlsx` charts, `0/5` on semantic `<p:ph>` title placeholders, and `0/5` on `wrap="none"` reflow lock.
-- **Canva (`74`)**, **Manus (`72` — `.xlsx` chart workbook)**, **Claude (`69` — `11/11` title placeholders + reflow)**, **ChatGPT (`65`)**, **Gamma.design (`65` — `PptxGenJS`, `0` embedded fonts)**, **Gamma (`61` — `3` speaker-note slides, `3` fonts, `76.7%` wrap lock)**, **Microsoft 365 Copilot (`47`)**, and **PopAI (`11` — paid Plus export via `Aspose.Slides for Java` with `10/10` flattened JPEG slides)** follow transparently.
+`15` AI presentation systems were attempted in the December 2026 Mobility 2035 cohort: `9` genuine vendor `.pptx` exports were scored (including Gamma, Gamma.design, and PopAI Plus re-runs on Dec 14); `5` submissions (`Decktopus`, `Genspark`, `Presentations.AI`, `Slidesgo`, `ViziSlides`) were PowerPoint-for-Mac files with one pasted image per slide rather than the vendors' own exports (excluded with no claim about their export quality), and `1` (`Pitch`) returned PDF only.
+- **Slaide (`80` / `72` / `78`)** scored highest of the 9 vendor exports under all three presets (`+1` over Manus on `chart_priority`), with `0` Excel-backed charts, `0/13` title placeholders, and `100%` `wrap="none"`.
+- **Canva (`74`)**, **Manus (`72` — sole `.xlsx` chart workbook)**, **Claude (`69` — `11/11` title placeholders + reflow)**, **ChatGPT (`65`)**, **Gamma.design (`65`)**, **Gamma (`61` — speaker notes & 3 embedded fonts)**, **Microsoft 365 Copilot Chat (`47`)**, and **PopAI Plus (`11` — `Aspose.Slides for Java`, 10/10 full-slide JPEGs)** follow in [`BENCHMARK.md`](https://github.com/Lugier/pptx-editability-benchmark/blob/main/BENCHMARK.md).
                     """
                 )
                 gr.Dataframe(

@@ -38,10 +38,10 @@ COHORT_CAPTURE_SUMMARY: dict[str, Any] = {
         "non_pptx_export": ["Pitch (Pitch.com.pdf — .pptx excluded in capture)"],
     },
     "note": (
-        "5 PowerPoint-for-Mac captures were desktop rasterized captures and remain excluded from primary scoring. "
-        "Dec 14 re-runs replaced earlier Gamma and PopAI captures with genuine vendor exports and added Gamma.design: "
-        "Gamma and Gamma.design exported editable text boxes, while PopAI's paid Plus export via Aspose.Slides for Java "
-        "produced 10/10 full-slide flattened JPEG images (0 text boxes, PEI 11/100)."
+        "5 PowerPoint-for-Mac captures (Decktopus, Genspark, Presentations.AI, Slidesgo, ViziSlides) held pasted images per slide "
+        "rather than vendor exports and remain excluded with no claim about their export quality. Dec 14 re-runs replaced earlier "
+        "Gamma and PopAI captures with genuine vendor exports and added Gamma.design: Gamma and Gamma.design exported editable text boxes, "
+        "while PopAI Plus (Aspose.Slides for Java in app.xml) delivered 10/10 full-slide JPEG images with 0 editable text boxes (PEI 11/100)."
     ),
 }
 
@@ -49,30 +49,23 @@ ACADEMIC_REFERENCES: list[dict[str, str]] = [
     {
         "name": "SlidesGen-Bench",
         "title": "SlidesGen-Bench: Evaluating Slides Generation via Computational and Quantitative Metrics",
-        "venue": "EMNLP 2026 / arXiv:2601.09487",
+        "venue": "arXiv:2601.09487 (authors list EMNLP 2026 Main Conference)",
         "url": "https://arxiv.org/abs/2601.09487",
-        "relationship": "Coined PEI (Presentation Editability Intelligence) alongside Content & Aesthetics; OOXML-PEI complements visual PEI with deterministic OOXML XML package inspection.",
+        "relationship": "Related academic work (not affiliated) evaluating presentation generation and visual editability.",
     },
     {
         "name": "PresentBench",
         "title": "PresentBench: A Fine-Grained Rubric-Based Benchmark for Slide Generation",
-        "venue": "Tsinghua University / arXiv:2603.07244",
+        "venue": "arXiv:2603.07244",
         "url": "https://arxiv.org/abs/2603.07244",
-        "relationship": "238 fine-grained checklist instances evaluating slide generation quality; OOXML-PEI supplies automated structural editability metrics for generated .pptx outputs.",
+        "relationship": "Related academic work (not affiliated) evaluating multi-document slide generation across 238 instances.",
     },
     {
         "name": "SlideBench",
         "title": "SlideBench: Multi-Track Evaluation for Automated Presentation Generation",
         "venue": "Benchmark Portal",
         "url": "https://slidebench.org/",
-        "relationship": "Category-scoped presentation evaluation complementing OOXML package forensics.",
-    },
-    {
-        "name": "GEO (KDD '24)",
-        "title": "GEO: Generative Engine Optimization",
-        "venue": "ACM SIGKDD 2024 / arXiv:2311.09735",
-        "url": "https://arxiv.org/abs/2311.09735",
-        "relationship": "Motivates publishing verifiable statistics, primary sources, schemas, and machine-readable datasets.",
+        "relationship": "Related benchmark portal (not affiliated).",
     },
 ]
 
@@ -91,16 +84,17 @@ TOOL_CATALOG: dict[str, dict[str, Any]] = {
             "auth": "OAuth 2.1 + PKCE (Streamable-HTTP)",
         },
         "pricing_verified": {
-            "free_tier": "1 free starter document (3 pages, no card required)",
-            "pay_per_doc_eur": 0.99,
+            "free_tier": "1 free starter document (up to 12 pages planned, first 3 built, no card required)",
             "plus_monthly_eur": 7.99,
             "plus_annual_per_month_eur": 5.99,
             "plus_annual_total_eur": 71.88,
             "pro_monthly_eur": 17.99,
             "pro_annual_per_month_eur": 14.99,
             "pro_annual_total_eur": 179.88,
+            "max_monthly_eur": 59.99,
+            "max_annual_per_month_eur": 45.99,
         },
-        "hosting_and_compliance": "Germany / EU hosting with public GDPR (Datenschutz) documentation",
+        "hosting_and_compliance": "German provider; account & document storage with Supabase (EU), inference via OpenRouter (USA) with contractual zero-training",
         "caveats": [
             "0 native .xlsx-linked Excel chart workbooks in Mobility 2035 test export (charts exported as vector shapes/images)",
             "100.0% wrap='none' text-container attribute and 0 <p:ph> semantic title placeholders in tested deck",
@@ -278,16 +272,13 @@ def compute_tco_comparison(
             "meets_constraints": eligible,
         }
 
-    # Slaide: pick cheaper between pay-per-doc (€0.99 per 12p doc, 1 free work/teacher starter) and Plus Annual (€5.99/mo)
-    slaide_payg_decks = max(0.0, total_decks - 1.0)
-    slaide_payg = slaide_payg_decks * 0.99
-    slaide_sub = 5.99 * months
-    use_payg = slaide_payg < slaide_sub
+    # Slaide: Free starter doc (3 built pages) + Plus Annual (€5.99/mo, 800 credits/mo)
+    slaide_sub = 0.0 if total_decks <= 1.0 else 5.99 * months
     rows = [
         _entry(
             "Slaide",
-            "Pay-Per-Doc (€0.99/doc)" if use_payg else "Plus Annual (€5.99/mo)",
-            slaide_payg if use_payg else slaide_sub,
+            "Free Starter (1 doc, no card)" if total_decks <= 1.0 else "Plus Annual (€5.99/mo)",
+            slaide_sub,
             "Native EUR pricing (ex-VAT)",
             True,
             True,

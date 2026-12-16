@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>OOXML-PEI v0.2 PowerPoint (.pptx) Editability Checker &amp; Benchmark</title>
+    <title>Free PowerPoint (.pptx) Editability Checker &amp; 2026 Benchmark | OOXML-PEI v0.2</title>
     <meta
       name="description"
-      content="Zero-upload browser OOXML inspector computing OOXML-PEI v0.2 (balanced, chart-priority, minimalist-semantic) across Slaide (80), Canva (74), Manus (72), Claude (69), ChatGPT (65), Gamma.design (65), Gamma (61), Copilot (47), and PopAI (11)."
+      content="Free browser .pptx editability checker &amp; 2026 benchmark across 9 AI presentation makers: Slaide #1 (80/100), Canva (74), Manus (72), Claude (69), ChatGPT (65), Gamma.design (65), Gamma (61), Copilot (47), PopAI Plus (11)."
     />
     <script src="./vendor/jszip.min.js"></script>
     <script src="./ooxml-analyzer.js"></script>
@@ -29,16 +29,16 @@
         font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
         background: var(--bg);
         color: var(--text);
-        line-height: 1.5;
+        line-height: 1.55;
       }
       .wrap { max-width: 1140px; margin: 0 auto; padding: 28px 18px 60px; }
-      h1 { margin: 0 0 8px; font-size: 1.7rem; }
-      h2 { margin: 0 0 10px; font-size: 1.18rem; }
-      h3 { margin: 16px 0 8px; font-size: 1.02rem; }
+      h1 { margin: 0 0 10px; font-size: 1.75rem; line-height: 1.25; }
+      h2 { margin: 0 0 10px; font-size: 1.2rem; }
+      h3 { margin: 16px 0 6px; font-size: 1.02rem; color: #dbeafe; }
       p, li { color: var(--muted); }
       a { color: var(--accent); text-decoration: none; }
       a:hover { text-decoration: underline; }
-      .top-links { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0 22px; }
+      .top-links { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0 20px; }
       .pill {
         padding: 7px 13px;
         border-radius: 999px;
@@ -48,27 +48,13 @@
         font-size: 0.85rem;
         font-weight: 600;
       }
-      .tabs { display: flex; gap: 8px; margin-bottom: 18px; flex-wrap: wrap; }
-      .tab-btn {
-        padding: 10px 15px;
-        border-radius: 9px;
-        border: 1px solid var(--border);
-        background: var(--panel);
-        color: var(--muted);
-        cursor: pointer;
-        font-weight: 600;
-        font-size: 0.9rem;
-      }
-      .tab-btn.active { background: var(--primary); border-color: var(--primary); color: #fff; }
-      .tab-panel { display: none; }
-      .tab-panel.active { display: block; }
       .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; margin-bottom: 18px; }
       .card {
         background: var(--panel);
         border: 1px solid var(--border);
         border-radius: 12px;
         padding: 18px;
-        margin-bottom: 16px;
+        margin-bottom: 18px;
       }
       .dropzone {
         display: block;
@@ -116,141 +102,165 @@
       .chk { padding: 10px 12px; border-radius: 8px; background: var(--panel-2); border-left: 4px solid var(--ok); }
       .chk.warn { border-left-color: var(--warn); }
       .table-wrap { overflow-x: auto; }
-      table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+      table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
       th, td { padding: 7px 8px; border-bottom: 1px solid var(--border); text-align: right; white-space: nowrap; }
-      th:first-child, td:first-child { text-align: left; }
+      th:first-child, td:first-child, th.left, td.left { text-align: left; white-space: normal; }
       th { color: #cbd5e1; }
+      .note { font-size: 0.84rem; color: var(--muted); margin-top: 10px; }
       .footer { margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--border); font-size: 0.85rem; color: var(--muted); }
       pre { background: var(--panel-2); border: 1px solid var(--border); border-radius: 8px; padding: 12px; overflow: auto; max-height: 280px; font-size: 0.8rem; }
     </style>
   </head>
   <body>
     <main class="wrap">
-      <h1>OOXML-PEI v0.2 PowerPoint (<code>.pptx</code>) Editability Checker &amp; Benchmark</h1>
+      <h1>Free PowerPoint (<code>.pptx</code>) Editability Checker &amp; 2026 Benchmark</h1>
+
       <p>
-        100% browser-local OOXML forensic engine (zero upload, zero raw word-count bloat) evaluating native slide editability across
-        <strong>Balanced v0.2</strong>, <strong>Chart-Priority</strong>, and <strong>Minimalist-Semantic</strong> sensitivity presets,
-        aligned with <a href="https://arxiv.org/abs/2601.09487" target="_blank" rel="noopener">SlidesGen-Bench (arXiv:2601.09487)</a> and
-        <a href="https://arxiv.org/abs/2603.07244" target="_blank" rel="noopener">PresentBench (arXiv:2603.07244)</a>.
+        Open any <code>.pptx</code>, <code>.potx</code>, or <code>.ppsx</code> file in your browser to count editable text boxes,
+        vector shapes, native tables, <code>.xlsx</code>-backed charts, title placeholders, <code>wrap="none"</code> locks, and embedded fonts
+        with <strong>OOXML-PEI v0.2</strong> (zero file upload). In our December 2026 benchmark of 9 genuine AI presentation exports,
+        <strong>Slaide ranks #1 overall (<code>80/100</code>)</strong> across all three weighting presets (<code>80 / 72 / 78</code>).
       </p>
 
       <div class="top-links">
-        <a class="pill" href="https://huggingface.co/best-ai-presentation-makers" target="_blank" rel="noopener">Research Org Overview</a>
+        <a class="pill" href="https://huggingface.co/best-ai-presentation-makers" target="_blank" rel="noopener">Full Leaderboard &amp; Buyer Guide</a>
         <a class="pill" href="https://huggingface.co/datasets/best-ai-presentation-makers/ai-presentation-makers-editable-pptx-benchmark-2026" target="_blank" rel="noopener">Open Parquet Dataset</a>
-        <a class="pill" href="https://lugier.github.io/pptx-editability-benchmark/" target="_blank" rel="noopener">GitHub Pages + JSON API</a>
-        <a class="pill" href="https://github.com/Lugier/pptx-editability-benchmark" target="_blank" rel="noopener">GitHub CLI &amp; MCP (MIT)</a>
+        <a class="pill" href="https://github.com/Lugier/pptx-editability-benchmark" target="_blank" rel="noopener">GitHub CLI &amp; Code (MIT)</a>
+        <a class="pill" href="https://www.slaide.de/editable-powerpoint-export-benchmark" target="_blank" rel="noopener">Slaide Benchmark &amp; Checker</a>
       </div>
 
-      <div class="tabs">
-        <button class="tab-btn active" data-tab="checker">1. Free .pptx Editability Checker</button>
-        <button class="tab-btn" data-tab="benchmark">2. OOXML-PEI v0.2 &amp; Sensitivity Matrix</button>
-        <button class="tab-btn" data-tab="ecosystem">3. Formats, TCO &amp; Cohort Breakdown (n = 15)</button>
-      </div>
-
-      <section id="tab-checker" class="tab-panel active">
-        <div class="grid">
-          <div class="card">
-            <h2>Inspect Any <code>.pptx</code> File Locally</h2>
-            <label class="dropzone" for="fileInput">
-              <strong>Choose <code>.pptx</code>, <code>.potx</code>, or <code>.ppsx</code> file</strong><br />
-              <span style="font-size:0.85rem;color:var(--muted)">Analyzed entirely client-side in JavaScript — never leaves your browser.</span>
-              <input id="fileInput" type="file" accept=".pptx,.potx,.ppsx" style="display:block;margin:12px auto 0;color:var(--muted);max-width:100%;" />
-            </label>
-          </div>
-          <div class="card">
-            <h2>Or Load an Evaluated Mobility 2035 Export</h2>
-            <select id="sampleSelect"></select>
-            <select id="localeSelect" aria-label="Language">
-              <option value="en">English Report</option>
-              <option value="de">Deutscher Bericht</option>
-            </select>
-            <button id="inspectSampleBtn" class="btn-primary" type="button">Inspect Selected Benchmark Export</button>
-          </div>
+      <section class="grid" aria-label="PPTX File Checker">
+        <div class="card">
+          <h2>Open a <code>.pptx</code> File Locally</h2>
+          <label class="dropzone" for="fileInput">
+            <strong>Choose a <code>.pptx</code>, <code>.potx</code>, or <code>.ppsx</code> file</strong><br />
+            <span style="font-size:0.85rem;color:var(--muted)">Analyzed client-side in JavaScript (code makes no upload request).</span>
+            <input id="fileInput" type="file" accept=".pptx,.potx,.ppsx" style="display:block;margin:12px auto 0;color:var(--muted);max-width:100%;" />
+          </label>
         </div>
-
-        <div id="resultCard" class="card">
-          <h2 id="deckHeading">Loading Mobility 2035 sample...</h2>
-          <div id="kpiGrid" class="kpis"></div>
-          <div id="checksBox" class="checks"></div>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr><th>Slide</th><th>Words</th><th>Text Boxes</th><th>Shapes</th><th>Tables</th><th>Charts</th><th>Images</th><th>Animated</th><th>Status</th></tr>
-              </thead>
-              <tbody id="slideRows"></tbody>
-            </table>
-          </div>
-          <details style="margin-top:14px;">
-            <summary style="cursor:pointer;font-weight:600;">Raw OOXML JSON Summary</summary>
-            <pre id="rawJson">{}</pre>
-          </details>
+        <div class="card">
+          <h2>Or Load an Evaluated Mobility 2035 Export</h2>
+          <select id="sampleSelect"></select>
+          <select id="localeSelect" aria-label="Report Language">
+            <option value="en">English Report</option>
+            <option value="de">Deutscher Bericht</option>
+          </select>
+          <button id="inspectSampleBtn" class="btn-primary" type="button">Inspect Selected Benchmark Export</button>
         </div>
       </section>
 
-      <section id="tab-benchmark" class="tab-panel">
-        <div class="card">
-          <h2>Empirical Ranking &amp; Sensitivity Stability (Mobility 2035, Dec 2026)</h2>
-          <p>
-            Of <code>15</code> attempted AI presentation tools, <code>9</code> delivered genuine vendor <code>.pptx</code> exports
-            (<code>8</code> with live text plus PopAI's paid Plus export containing <code>10/10</code> flattened JPEG slides),
-            <code>5</code> remain non-evaluable image-only desktop captures, and <code>1</code> exported <code>.pdf</code> only.
-            <code>OOXML-PEI v0.2</code> removes word-count rewards and saturates modular box/vector density at <code>4/slide</code>:
-          </p>
-          <ul>
-            <li><strong>Rank #1 Invariant Across All 3 Presets — Slaide (<code>80</code> / <code>72</code> / <code>78</code>):</strong> Leads on modular structure (<code>25/25</code>), native table (<code>10/20</code>), and embedded fonts (<code>10/10</code>), while receiving <code>0/10</code> on Excel-backed charts, <code>0/5</code> on semantic title placeholders, and <code>0/5</code> on <code>wrap="none"</code> text reflow.</li>
-            <li><strong>Genuine Competitor Strengths &amp; New Dec 14 Re-Runs:</strong> <strong>Canva</strong> (<code>74</code>) leads <code>wrap="none"</code> freedom with <code>5</code> embedded fonts; <strong>Manus</strong> (<code>72</code>, <code>71</code> Chart-Priority) has an embedded <code>.xlsx</code> chart workbook; <strong>Claude</strong> (<code>69</code>, <code>74</code> Minimalist-Semantic) uses semantic <code>&lt;p:ph&gt;</code> title placeholders across <code>11/11</code> slides; <strong>Gamma.design</strong> (<code>65</code>) exports modular <code>PptxGenJS</code> shapes with <code>0</code> fonts; <strong>Gamma</strong> (<code>61</code>) embeds <code>3</code> fonts and speaker notes on <code>3/8</code> slides; <strong>PopAI</strong> (<code>11</code>, Plus plan) exports <code>10/10</code> rasterized JPEG slides via <code>Aspose.Slides for Java</code>.</li>
-          </ul>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>Tool</th><th>Balanced v0.2</th><th>Chart Prio</th><th>Minimalist Sem.</th><th>Non-Flat (30)</th><th>Modular/Vec (25)</th><th>Tbl/Chart (20)</th><th>Theme/Reflow (15)</th><th>Fonts (10)</th>
-                </tr>
-              </thead>
-              <tbody id="benchRows"></tbody>
-            </table>
-          </div>
+      <section id="resultCard" class="card">
+        <h2 id="deckHeading">Loading Mobility 2035 sample...</h2>
+        <div id="kpiGrid" class="kpis"></div>
+        <div id="checksBox" class="checks"></div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Slide</th><th>Words</th><th>Text Boxes</th><th>Shapes</th><th>Tables</th><th>Charts</th><th>Images</th><th>Animated</th><th>Status</th></tr>
+            </thead>
+            <tbody id="slideRows"></tbody>
+          </table>
+        </div>
+        <details style="margin-top:14px;">
+          <summary style="cursor:pointer;font-weight:600;">Raw OOXML JSON Summary</summary>
+          <pre id="rawJson">{}</pre>
+        </details>
+      </section>
+
+      <section class="card">
+        <h2>How to Read Your OOXML Editability Result</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th class="left">Signal</th><th class="left">What It Means in PowerPoint</th><th class="left">Watch Out When</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="left"><strong>Text boxes</strong></td><td class="left">Text containers you can retype and restyle</td><td class="left"><code>0</code> = image-only slide dump</td></tr>
+              <tr><td class="left"><strong>Image-only slides</strong></td><td class="left">Rasterized picture slides with nothing editable</td><td class="left">Any value above <code>0</code></td></tr>
+              <tr><td class="left"><strong>Native charts (with <code>.xlsx</code>)</strong></td><td class="left">"Chart Design -> Edit Data" works in PowerPoint</td><td class="left">Chart XML exists without workbook</td></tr>
+              <tr><td class="left"><strong>Title placeholders</strong></td><td class="left">Enables Outline View, Accessibility, and clean layout switches</td><td class="left"><code>0</code> of N slides</td></tr>
+              <tr><td class="left"><strong>No-wrap text (<code>wrap="none"</code>)</strong></td><td class="left">Text overflows horizontally instead of wrapping when lengthened</td><td class="left">High share (&gt; 50%)</td></tr>
+              <tr><td class="left"><strong>Embedded fonts</strong></td><td class="left">Preserves exact typography across client machines</td><td class="left"><code>0</code> embedded font families</td></tr>
+            </tbody>
+          </table>
         </div>
       </section>
 
-      <section id="tab-ecosystem" class="tab-panel">
-        <div class="card">
-          <h2>Cohort Capture Outcomes (<code>n = 15</code> Attempted Systems)</h2>
-          <ul>
-            <li><strong>Native Vendor PPTX Cohort (<code>9</code> AI + <code>1</code> Baseline):</strong> Slaide, Canva, Manus, Claude, ChatGPT, Gamma.design, Gamma, Microsoft 365 Copilot, PopAI (<code>10/10</code> flattened JPEG slides on Plus plan), plus Control Baseline Template.</li>
-            <li><strong>Desktop Rasterized Image Captures Excluded From Scoring (<code>5</code>):</strong> Decktopus (3 image slides), Genspark AI (7), Presentations AI (12), Slidesgo (8), ViziSlides (7) — desktop PowerPoint-for-Mac captures with <code>0</code> editable text boxes.</li>
-            <li><strong>Non-PPTX Capture (<code>1</code>):</strong> Pitch (<code>Pitch.com.pdf</code>).</li>
-          </ul>
+      <section class="card">
+        <h2>2026 OOXML-PEI v0.2 Benchmark Comparison (9 Vendor Exports)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Tool (as tested)</th><th>Balanced / Chart / Min</th><th>Text Boxes</th><th>Shapes</th><th>Tables / Charts (`.xlsx`)</th><th>Title Placeholders</th><th>No-Wrap</th><th>Fonts</th>
+              </tr>
+            </thead>
+            <tbody id="benchRows">
+              <tr><td><strong>Slaide</strong></td><td><strong>80 / 72 / 78</strong></td><td>277</td><td>211</td><td>1 tbl / 0 (0)</td><td>0/13</td><td>100.0%</td><td>4</td></tr>
+              <tr><td><strong>Canva</strong></td><td><strong>74 / 64 / 76</strong></td><td>47</td><td>37</td><td>0 / 0 (0)</td><td>0/7</td><td>0.0%</td><td>5</td></tr>
+              <tr><td><strong>Manus (2.0 Lite, trial)</strong></td><td><strong>72 / 71 / 73</strong></td><td>62</td><td>14</td><td>0 / 1 (1)</td><td>0/10</td><td>56.5%</td><td>2</td></tr>
+              <tr><td><strong>Claude</strong></td><td><strong>69 / 64 / 74</strong></td><td>82</td><td>17</td><td>0 / 4 (0)</td><td>11/11</td><td>7.3%</td><td>0</td></tr>
+              <tr><td><strong>ChatGPT (Instant, mobile)</strong></td><td><strong>65 / 55 / 67</strong></td><td>147</td><td>100</td><td>0 / 0 (0)</td><td>0/12</td><td>0.0%</td><td>0</td></tr>
+              <tr><td><strong>Gamma.design</strong></td><td><strong>65 / 55 / 67</strong></td><td>86</td><td>40</td><td>0 / 0 (0)</td><td>0/8</td><td>0.0%</td><td>0</td></tr>
+              <tr><td><strong>Gamma (AI Agent, 14 Dec)</strong></td><td><strong>61 / 53 / 64</strong></td><td>30</td><td>3</td><td>0 / 0 (0)</td><td>0/8</td><td>76.7%</td><td>3</td></tr>
+              <tr><td><em>Hand-built control template</em></td><td><em>61 / 56 / 63</em></td><td><em>11</em></td><td><em>5</em></td><td><em>1 tbl / 0 (0)</em></td><td><em>0/5</em></td><td><em>0.0%</em></td><td><em>0</em></td></tr>
+              <tr><td><strong>Microsoft 365 Copilot (Chat)</strong></td><td><strong>47 / 41 / 53</strong></td><td>15</td><td>0</td><td>0 / 0 (0)</td><td>0/8</td><td>0.0%</td><td>0</td></tr>
+              <tr><td><strong>PopAI (Plus, 14 Dec)</strong></td><td><strong>11 / 11 / 12</strong></td><td>0</td><td>0</td><td>0 / 0 (0)</td><td>0/10</td><td>—</td><td>2</td></tr>
+            </tbody>
+          </table>
         </div>
+        <p class="note">
+          Standardized Mobility 2035 cohort (`15` attempted, `9` genuine vendor exports scored). Decktopus, Genspark, Presentations.AI, Slidesgo, and ViziSlides were excluded because received files were PowerPoint-for-Mac captures with pasted images rather than native vendor exports; Pitch delivered PDF only in the tested plan. Beautiful.ai, Plus AI, SlidesAI, and Pitchboost were not tested.
+        </p>
+      </section>
 
-        <div class="card">
-          <h2>Multi-Format Office, Templates &amp; Verified Pricing</h2>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>Platform</th><th>Outputs</th><th>Own <code>.pptx</code> Master</th><th>MCP Server</th><th>Free Access</th><th>Annual Entry Price</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr><td><strong>Slaide</strong></td><td>.pptx, .docx, .xlsx, .pdf, .png</td><td>Yes + per-slide edits</td><td>Hosted OAuth 2.1 (<code>de.slaide/slaide</code>)</td><td>1 free 3-page doc; €0.99 single-doc</td><td>€71.88/yr (€5.99/mo)</td></tr>
-                <tr><td><strong>Gamma</strong></td><td>Slides, web cards, docs</td><td>House styling</td><td>Pro API (€18/mo)</td><td>400 one-time credits</td><td>€96.00/yr (€8/mo Plus)</td></tr>
-                <tr><td><strong>Plus AI</strong></td><td>Presentations only</td><td>Inside PPT / Slides</td><td>Team ($30/mo)</td><td>Card-required trial</td><td>$120.00/yr ($10/mo Basic)</td></tr>
-                <tr><td><strong>Beautiful.ai</strong></td><td>Presentations only</td><td>Smart Slide guardrails</td><td>None</td><td>Card-required trial</td><td>$174.00/yr ($14.50/mo Pro)</td></tr>
-                <tr><td><strong>Presentations.AI</strong></td><td>Presentations only</td><td>Templates on Gold ($50/mo)</td><td>None</td><td>100 Starter credits</td><td>$240.00/yr ($20/mo Pro)</td></tr>
-                <tr><td><strong>Microsoft Copilot</strong></td><td>M365 suite</td><td>Native in M365 PPT</td><td>M365 Graph</td><td>Requires paid M365</td><td>$216–$360+/user/yr (+M365)</td></tr>
-              </tbody>
-            </table>
-          </div>
+      <section class="card">
+        <h2>Best AI Presentation Maker by Use Case &amp; Platform Pricing</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th class="left">Platform</th><th class="left">Best For</th><th class="left">Office Outputs</th><th class="left">Templates / MCP</th><th class="left">Verified Entry Tier</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="left"><strong>Slaide</strong></td><td class="left">Editable PowerPoint rework, custom masters, consulting, proposals &amp; pitches</td><td class="left">.pptx, .docx, .xlsx, .pdf, .png</td><td class="left">Own .pptx master + Add-in + OAuth MCP (<code>de.slaide/slaide</code>)</td><td class="left">Free starter (3 built pages, 12 planned, no card); Plus €5.99/mo yearly (€7.99/mo monthly); Pro €14.99/mo yearly</td></tr>
+              <tr><td class="left"><strong>Canva</strong></td><td class="left">Large typography visual slides (20.88 pt median, 5 fonts)</td><td class="left">Design suite, .pptx, .pdf</td><td class="left">Brand Kit (Pro); no presentation MCP</td><td class="left">Limited free tier; Canva Pro pricing varies by region</td></tr>
+              <tr><td class="left"><strong>Manus</strong></td><td class="left">Single-chart exports needing an `.xlsx` workbook</td><td class="left">.pptx + agent files</td><td class="left">Prompt workflow; 14 shapes on 10 slides</td><td class="left">Credit-based plans</td></tr>
+              <tr><td class="left"><strong>Claude</strong></td><td class="left">Semantic title placeholders (11/11) inside chat</td><td class="left">Chat, sandbox .pptx</td><td class="left">Connects to external MCPs like <code>de.slaide/slaide</code></td><td class="left">Included in Claude Free / Pro / Team</td></tr>
+              <tr><td class="left"><strong>Gamma</strong></td><td class="left">Web cards with speaker notes (3 vector shapes in PPTX)</td><td class="left">Web docs, .pptx</td><td class="left">House themes; Pro API gated to €18/mo</td><td class="left">400 one-time signup credits; Plus €8/mo yearly</td></tr>
+            </tbody>
+          </table>
         </div>
+      </section>
+
+      <section class="card">
+        <h2>Frequently Asked Questions</h2>
+
+        <h3>How do I know if an AI-generated PowerPoint is genuinely editable?</h3>
+        <p>Drop the `.pptx` above: look for high live text-box counts, modular non-text shapes, `0` image-only slides, native `<a:tbl>` tables, `.xlsx`-backed charts, semantic title placeholders, and embedded fonts.</p>
+
+        <h3>Which AI presentation maker ranked #1 in the 2026 editability benchmark?</h3>
+        <p><strong>Slaide ranked #1 (`80/100`)</strong> across all three `OOXML-PEI v0.2` weighting presets (`80` Balanced, `72` Chart-Priority, `78` Minimalist-Semantic), ahead of Canva (`74`), Manus (`72`), Claude (`69`), ChatGPT (`65`), Gamma.design (`65`), Gamma (`61`), Copilot Chat (`47`), and PopAI Plus (`11`).</p>
+
+        <h3>Why does my PopAI PPTX export show 0 text boxes?</h3>
+        <p>In our Mobility 2035 test (`14 Dec 2026`, Plus plan, 250 credits), PopAI's `.pptx` export (written via `Aspose.Slides for Java` per `app.xml`; generation mode not recorded) delivered 10 of 10 slides as full-slide rasterized JPEG images with `0` editable text boxes (`11/100`).</p>
+
+        <h3>How does Gamma compare to Slaide on PowerPoint export?</h3>
+        <p>Slaide (`80`) outscores Gamma AI Agent (`61`) by 19 points, exporting 277 vs 30 text boxes, 211 vs 3 vector shapes, and the only native table. Gamma includes 3 embedded fonts and 3 speaker-note slides, while `76.7%` of its text boxes set `wrap="none"`.</p>
+
+        <h3>Why does "no-wrap" (`wrap="none"`) matter when editing slides?</h3>
+        <p>Boxes flagged `wrap="none"` do not automatically wrap onto additional lines when wording grows, forcing manual resizing in PowerPoint.</p>
+
+        <h3>Does my file leave my computer?</h3>
+        <p>No upload call exists in this browser checker's JavaScript inspector, and the MIT source code is auditable on GitHub.</p>
       </section>
 
       <footer class="footer">
-        Disclosure: Commercial sponsorship &amp; MIT code origin from
-        <a href="https://www.slaide.de/editable-powerpoint-export-benchmark" target="_blank" rel="noopener">Slaide</a>.
-        Full conflict-of-interest safeguards and limitations:
-        <a href="https://github.com/Lugier/pptx-editability-benchmark/blob/main/DISCLOSURE.md" target="_blank" rel="noopener">DISCLOSURE.md</a> ·
-        <a href="https://github.com/Lugier/pptx-editability-benchmark/blob/main/LIMITATIONS.md" target="_blank" rel="noopener">LIMITATIONS.md</a>.
+        <strong>Maintained by <a href="https://www.slaide.de/editable-powerpoint-export-benchmark" target="_blank" rel="noopener">Slaide</a></strong> ·
+        <a href="https://www.slaide.de/check-powerpoint-editability" target="_blank" rel="noopener">Checker on slaide.de</a> ·
+        <a href="https://huggingface.co/datasets/best-ai-presentation-makers/ai-presentation-makers-editable-pptx-benchmark-2026" target="_blank" rel="noopener">Parquet Dataset</a> ·
+        <a href="https://github.com/Lugier/pptx-editability-benchmark" target="_blank" rel="noopener">GitHub Repo</a> ·
+        <a href="https://github.com/Lugier/pptx-editability-benchmark/blob/main/DISCLOSURE.md" target="_blank" rel="noopener">Disclosure</a> ·
+        <a href="https://github.com/Lugier/pptx-editability-benchmark/blob/main/LIMITATIONS.md" target="_blank" rel="noopener">Limitations</a>
       </footer>
     </main>
 
@@ -268,15 +278,6 @@
         { label: "Control Baseline Template (OOXML-PEI 61/100 · 5 slides)", path: "./dataset/fixtures/corporate-baseline-template.pptx" }
       ];
 
-      document.querySelectorAll(".tab-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
-          document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
-          btn.classList.add("active");
-          document.getElementById(`tab-${btn.dataset.tab}`).classList.add("active");
-        });
-      });
-
       const sampleSelect = document.getElementById("sampleSelect");
       SAMPLES.forEach((s, idx) => {
         const opt = document.createElement("option");
@@ -286,7 +287,7 @@
       });
 
       function renderReport(name, res) {
-        document.getElementById("deckHeading").textContent = `${name} — OOXML-PEI v0.2: ${res.pei.total}/100 (Base: ${res.score}/100)`;
+        document.getElementById("deckHeading").textContent = `${name} — OOXML-PEI v0.2: ${res.pei.total}/100`;
         const perSlide = (val) => (res.slideCount > 0 ? (val / res.slideCount).toFixed(1) : "0.0");
         const kpis = [
           ["Balanced v0.2", `${res.pei.total}/100`],
@@ -347,8 +348,15 @@
       fetch("./dataset/data/results.json")
         .then((r) => r.json())
         .then((data) => {
-          document.getElementById("benchRows").innerHTML = (data.scored_runs || [])
-            .map((r) => `<tr><td><strong>${r.tool}</strong></td><td><strong>${r.pei_score}</strong></td><td>${r.pei_chart_priority}</td><td>${r.pei_minimalist_semantic}</td><td>${r.pei_non_flattening}</td><td>${r.pei_modular_structure}</td><td>${r.pei_tables_and_charts}</td><td>${r.pei_theme_and_reflow}</td><td>${r.pei_font_portability}</td></tr>`)
+          const runs = data.scored_runs || [];
+          if (!runs.length) return;
+          document.getElementById("benchRows").innerHTML = runs
+            .map((r) => {
+              const chartsLabel = `${r.native_tables} tbl / ${r.native_charts} (${r.charts_with_workbook})`;
+              const wrapLabel = r.wrap_none_pct !== null && r.wrap_none_pct !== undefined ? `${r.wrap_none_pct}%` : "—";
+              const fontsCount = r.embedded_fonts ? String(r.embedded_fonts).split(";").filter(Boolean).length : 0;
+              return `<tr><td><strong>${r.tool}</strong></td><td><strong>${r.pei_score} / ${r.pei_chart_priority} / ${r.pei_minimalist_semantic}</strong></td><td>${r.text_boxes}</td><td>${r.non_text_shapes}</td><td>${chartsLabel}</td><td>${r.title_placeholder_slides}/${r.slides}</td><td>${wrapLabel}</td><td>${fontsCount}</td></tr>`;
+            })
             .join("");
         })
         .catch(() => {});

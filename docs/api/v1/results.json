@@ -33,7 +33,7 @@
         "Pitch (Pitch.com.pdf — .pptx excluded in capture)"
       ]
     },
-    "note": "5 PowerPoint-for-Mac captures were desktop rasterized captures and remain excluded from primary scoring. Dec 14 re-runs replaced earlier Gamma and PopAI captures with genuine vendor exports and added Gamma.design: Gamma and Gamma.design exported editable text boxes, while PopAI's paid Plus export via Aspose.Slides for Java produced 10/10 full-slide flattened JPEG images (0 text boxes, PEI 11/100)."
+    "note": "5 PowerPoint-for-Mac captures (Decktopus, Genspark, Presentations.AI, Slidesgo, ViziSlides) held pasted images per slide rather than vendor exports and remain excluded with no claim about their export quality. Dec 14 re-runs replaced earlier Gamma and PopAI captures with genuine vendor exports and added Gamma.design: Gamma and Gamma.design exported editable text boxes, while PopAI Plus (Aspose.Slides for Java in app.xml) delivered 10/10 full-slide JPEG images with 0 editable text boxes (PEI 11/100)."
   },
   "scored_runs": [
     {

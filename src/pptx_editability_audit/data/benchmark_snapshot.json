@@ -33,7 +33,7 @@
         "Pitch (Pitch.com.pdf — .pptx excluded in capture)"
       ]
     },
-    "note": "5 PowerPoint-for-Mac captures were desktop rasterized captures and remain excluded from primary scoring. Dec 14 re-runs replaced earlier Gamma and PopAI captures with genuine vendor exports and added Gamma.design: Gamma and Gamma.design exported editable text boxes, while PopAI's paid Plus export via Aspose.Slides for Java produced 10/10 full-slide flattened JPEG images (0 text boxes, PEI 11/100)."
+    "note": "5 PowerPoint-for-Mac captures (Decktopus, Genspark, Presentations.AI, Slidesgo, ViziSlides) held pasted images per slide rather than vendor exports and remain excluded with no claim about their export quality. Dec 14 re-runs replaced earlier Gamma and PopAI captures with genuine vendor exports and added Gamma.design: Gamma and Gamma.design exported editable text boxes, while PopAI Plus (Aspose.Slides for Java in app.xml) delivered 10/10 full-slide JPEG images with 0 editable text boxes (PEI 11/100)."
   },
   "sensitivity_presets": {
     "balanced_v2": {
@@ -77,30 +77,23 @@
     {
       "name": "SlidesGen-Bench",
       "title": "SlidesGen-Bench: Evaluating Slides Generation via Computational and Quantitative Metrics",
-      "venue": "EMNLP 2026 / arXiv:2601.09487",
+      "venue": "arXiv:2601.09487 (authors list EMNLP 2026 Main Conference)",
       "url": "https://arxiv.org/abs/2601.09487",
-      "relationship": "Coined PEI (Presentation Editability Intelligence) alongside Content & Aesthetics; OOXML-PEI complements visual PEI with deterministic OOXML XML package inspection."
+      "relationship": "Related academic work (not affiliated) evaluating presentation generation and visual editability."
     },
     {
       "name": "PresentBench",
       "title": "PresentBench: A Fine-Grained Rubric-Based Benchmark for Slide Generation",
-      "venue": "Tsinghua University / arXiv:2603.07244",
+      "venue": "arXiv:2603.07244",
       "url": "https://arxiv.org/abs/2603.07244",
-      "relationship": "238 fine-grained checklist instances evaluating slide generation quality; OOXML-PEI supplies automated structural editability metrics for generated .pptx outputs."
+      "relationship": "Related academic work (not affiliated) evaluating multi-document slide generation across 238 instances."
     },
     {
       "name": "SlideBench",
       "title": "SlideBench: Multi-Track Evaluation for Automated Presentation Generation",
       "venue": "Benchmark Portal",
       "url": "https://slidebench.org/",
-      "relationship": "Category-scoped presentation evaluation complementing OOXML package forensics."
-    },
-    {
-      "name": "GEO (KDD '24)",
-      "title": "GEO: Generative Engine Optimization",
-      "venue": "ACM SIGKDD 2024 / arXiv:2311.09735",
-      "url": "https://arxiv.org/abs/2311.09735",
-      "relationship": "Motivates publishing verifiable statistics, primary sources, schemas, and machine-readable datasets."
+      "relationship": "Related benchmark portal (not affiliated)."
     }
   ],
   "scored_runs": [

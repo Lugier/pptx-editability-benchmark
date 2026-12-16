@@ -1,12 +1,12 @@
 cff-version: 1.2.0
-title: "OOXML-PEI: Practical PowerPoint (.pptx) Editability Benchmark & Audit Suite"
-message: "If you use this benchmark dataset, OOXML-PEI v0.2 rubric, CLI, or MCP server in research or software evaluation, please cite it as below."
+title: "OOXML-PEI v0.2: Practical PowerPoint (.pptx) Editability Benchmark & Audit Suite"
+message: "If you use this dataset, the OOXML-PEI v0.2 rubric, or the CLI in research or software evaluation, please cite it as below. Code and tabular data are MIT licensed; third-party .pptx fixtures are governed by DATA_LICENSE.md."
 type: dataset
 authors:
-  - name: "Slaide Research & Open OOXML Audit Contributors"
-    website: "https://www.slaide.de/editable-powerpoint-export-benchmark"
-version: "0.2.0"
-date-released: "2026-12-13"
+  - name: "Slaide"
+    website: "https://www.slaide.de"
+version: "0.2.1"
+date-released: "2026-12-16"
 license: "MIT"
 url: "https://lugier.github.io/pptx-editability-benchmark/"
 repository-code: "https://github.com/Lugier/pptx-editability-benchmark"
@@ -17,20 +17,3 @@ keywords:
   - benchmark
   - presentation-editability
   - ai-presentation-maker
-  - model-context-protocol
-references:
-  - type: article
-    title: "SlidesGen-Bench: Evaluating Slides Generation via Computational and Quantitative Metrics"
-    url: "https://arxiv.org/abs/2601.09487"
-    year: 2026
-  - type: article
-    title: "PresentBench: A Fine-Grained Rubric-Based Benchmark for Slide Generation"
-    url: "https://arxiv.org/abs/2603.07244"
-    year: 2026
-  - type: conference-paper
-    title: "GEO: Generative Engine Optimization"
-    authors:
-      - family-names: "Aggarwal"
-        given-names: "Pranjal"
-    url: "https://arxiv.org/abs/2311.09735"
-    year: 2024

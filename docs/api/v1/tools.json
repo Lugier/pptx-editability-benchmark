@@ -21,16 +21,17 @@
         "auth": "OAuth 2.1 + PKCE (Streamable-HTTP)"
       },
       "pricing_verified": {
-        "free_tier": "1 free starter document (3 pages, no card required)",
-        "pay_per_doc_eur": 0.99,
+        "free_tier": "1 free starter document (up to 12 pages planned, first 3 built, no card required)",
         "plus_monthly_eur": 7.99,
         "plus_annual_per_month_eur": 5.99,
         "plus_annual_total_eur": 71.88,
         "pro_monthly_eur": 17.99,
         "pro_annual_per_month_eur": 14.99,
-        "pro_annual_total_eur": 179.88
+        "pro_annual_total_eur": 179.88,
+        "max_monthly_eur": 59.99,
+        "max_annual_per_month_eur": 45.99
       },
-      "hosting_and_compliance": "Germany / EU hosting with public GDPR (Datenschutz) documentation",
+      "hosting_and_compliance": "German provider; account & document storage with Supabase (EU), inference via OpenRouter (USA) with contractual zero-training",
       "caveats": [
         "0 native .xlsx-linked Excel chart workbooks in Mobility 2035 test export (charts exported as vector shapes/images)",
         "100.0% wrap='none' text-container attribute and 0 <p:ph> semantic title placeholders in tested deck",
