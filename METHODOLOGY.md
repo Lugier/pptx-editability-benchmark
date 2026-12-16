@@ -13,7 +13,7 @@ This project complements academic multimodal and agentic presentation evaluation
 
 ## 2. Deterministic Scoring Formula (`ooxml-pei-v0.2`)
 
-To remove `v0.1`'s unintended reward for high word density (`<= 120` words/slide), `OOXML-PEI v0.2` assigns **`0` points to word count**, saturates modular container decomposition at `>= 4` objects/slide, and scores five orthogonal normalized dimensions summing to `100`:
+To avoid any unintended reward for high word density, `OOXML-PEI v0.2` assigns **`0` points to word count**, saturates modular container decomposition at `>= 4` objects/slide, and scores five orthogonal normalized dimensions summing to `100`:
 
 1. **Non-Flattening & Content Coverage (`30 pts`):**
    - `20 * ((N - likely_flattened_slides) / N)`

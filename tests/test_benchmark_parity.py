@@ -210,7 +210,6 @@ def test_cli_json_and_fail_below_gate(capsys: pytest.CaptureFixture[str]) -> Non
     out = json.loads(capsys.readouterr().out)
     assert out["pei"]["total"] == 80
     assert out["sensitivity"] == {"balanced_v2": 80, "chart_priority": 72, "minimalist_semantic": 78}
-    assert out["pei_legacy_v1"]["total"] == 90
     assert out["report"]["score"] == 100
     assert out["report"]["slide_count"] == 13
 

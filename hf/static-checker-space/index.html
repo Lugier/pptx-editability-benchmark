@@ -204,7 +204,7 @@
             <table>
               <thead>
                 <tr>
-                  <th>Tool</th><th>Balanced v0.2</th><th>Chart Prio</th><th>Minimalist Sem.</th><th>Legacy v0.1</th><th>Non-Flat (30)</th><th>Modular/Vec (25)</th><th>Tbl/Chart (20)</th><th>Theme/Reflow (15)</th><th>Fonts (10)</th>
+                  <th>Tool</th><th>Balanced v0.2</th><th>Chart Prio</th><th>Minimalist Sem.</th><th>Non-Flat (30)</th><th>Modular/Vec (25)</th><th>Tbl/Chart (20)</th><th>Theme/Reflow (15)</th><th>Fonts (10)</th>
                 </tr>
               </thead>
               <tbody id="benchRows"></tbody>
@@ -348,7 +348,7 @@
         .then((r) => r.json())
         .then((data) => {
           document.getElementById("benchRows").innerHTML = (data.scored_runs || [])
-            .map((r) => `<tr><td><strong>${r.tool}</strong></td><td><strong>${r.pei_score}</strong></td><td>${r.pei_chart_priority}</td><td>${r.pei_minimalist_semantic}</td><td>${r.pei_legacy_v1}</td><td>${r.pei_non_flattening}</td><td>${r.pei_modular_structure}</td><td>${r.pei_tables_and_charts}</td><td>${r.pei_theme_and_reflow}</td><td>${r.pei_font_portability}</td></tr>`)
+            .map((r) => `<tr><td><strong>${r.tool}</strong></td><td><strong>${r.pei_score}</strong></td><td>${r.pei_chart_priority}</td><td>${r.pei_minimalist_semantic}</td><td>${r.pei_non_flattening}</td><td>${r.pei_modular_structure}</td><td>${r.pei_tables_and_charts}</td><td>${r.pei_theme_and_reflow}</td><td>${r.pei_font_portability}</td></tr>`)
             .join("");
         })
         .catch(() => {});

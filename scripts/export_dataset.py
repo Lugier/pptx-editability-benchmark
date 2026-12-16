@@ -22,7 +22,6 @@ from pptx_editability_audit import (  # noqa: E402
     SENSITIVITY_PRESETS,
     analyze_pptx,
     compute_pei,
-    compute_pei_legacy_v1,
     compute_sensitivity,
     report_to_dict,
 )
@@ -209,7 +208,6 @@ def main() -> int:
 
         pei = compute_pei(pub_report, pub_extras)
         sens = compute_sensitivity(pub_report, pub_extras)
-        legacy = compute_pei_legacy_v1(pub_report, pub_extras)
 
         row = {
             "tool": entry["tool"],
@@ -221,7 +219,6 @@ def main() -> int:
             "pei_score": pei.total,
             "pei_chart_priority": sens.chart_priority,
             "pei_minimalist_semantic": sens.minimalist_semantic,
-            "pei_legacy_v1": legacy["total"],
             "pei_non_flattening": pei.non_flattening,
             "pei_modular_structure": pei.modular_structure,
             "pei_tables_and_charts": pei.tables_and_charts,
@@ -327,7 +324,6 @@ def main() -> int:
                         "balanced_v2": r["pei_score"],
                         "chart_priority": r["pei_chart_priority"],
                         "minimalist_semantic": r["pei_minimalist_semantic"],
-                        "legacy_v0_1": r["pei_legacy_v1"],
                     }
                     for r in ordered_rows
                 ],
@@ -358,7 +354,7 @@ def main() -> int:
     for r in ordered_rows:
         print(
             f"  {r['tool']:26s} | PEI-v0.2={r['pei_score']:3d} "
-            f"(Chart={r['pei_chart_priority']:2d} Min={r['pei_minimalist_semantic']:2d} v1={r['pei_legacy_v1']:2d}) "
+            f"(Chart={r['pei_chart_priority']:2d} Min={r['pei_minimalist_semantic']:2d}) "
             f"| NF={r['pei_non_flattening']} MS={r['pei_modular_structure']} TC={r['pei_tables_and_charts']} TR={r['pei_theme_and_reflow']} FP={r['pei_font_portability']}"
         )
     print(f"Exported {len(ordered_rows)} summary rows + {len(slide_rows)} slide rows to CSV/Parquet & API v1.")

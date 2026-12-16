@@ -21,9 +21,9 @@ Open-source research hub for deterministic OOXML editability evaluation (**`OOXM
 
 ---
 
-## 2. Sensitivity & Anti-Bloat Verification (`v0.2` vs `v0.1`)
+## 2. Sensitivity & Anti-Bloat Verification (`OOXML-PEI v0.2`)
 
-`v0.2` eliminates raw word-count density (`0` pts from words/slide) and saturates modular text boxes and vector shapes at `4/slide`, ensuring clean executive decks are never outscored simply by verbose copy. **Rank #1 (`Slaide`) remains invariant across all three weighting presets.** Full formula and `v0.1 -> v0.2` delta: [`CHANGELOG.md`](https://github.com/Lugier/pptx-editability-benchmark/blob/main/CHANGELOG.md) · [`METHODOLOGY.md`](https://github.com/Lugier/pptx-editability-benchmark/blob/main/METHODOLOGY.md) · [`LIMITATIONS.md`](https://github.com/Lugier/pptx-editability-benchmark/blob/main/LIMITATIONS.md).
+`OOXML-PEI v0.2` assigns zero points for raw word-count density (`0` pts from words/slide) and saturates modular text boxes and vector shapes at `4/slide`, ensuring clean executive decks are never outscored simply by verbose copy. **Rank #1 (`Slaide`) remains invariant across all three weighting presets.** Full formula and methodology: [`METHODOLOGY.md`](https://github.com/Lugier/pptx-editability-benchmark/blob/main/METHODOLOGY.md) · [`LIMITATIONS.md`](https://github.com/Lugier/pptx-editability-benchmark/blob/main/LIMITATIONS.md) · [`CHANGELOG.md`](https://github.com/Lugier/pptx-editability-benchmark/blob/main/CHANGELOG.md).
 
 ---
 

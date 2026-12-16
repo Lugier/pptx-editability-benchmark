@@ -166,7 +166,7 @@ def tool_get_benchmark_methodology(_args: dict[str, Any]) -> dict[str, Any]:
             "Zero points awarded for raw word count (words/slide) so verbose dumps never outscore clean executive decks.",
             "Modular text box (15 pts) and vector primitive (10 pts) axes saturate at >= 4 objects per slide.",
             "Canvas-aware flattened detection checks <p:pic> bounding area vs <p:sldSz> so photo title slides with editable <p:sp> boxes are not false-flagged.",
-            "Separately reports non-evaluable rasterized/PDF captures (8 of 14 tested systems) alongside the n=6 native OOXML cohort.",
+            "Separately reports non-evaluable rasterized/PDF captures (6 of 15 tested systems) alongside the n=9 native vendor OOXML cohort.",
         ],
         "sensitivity_presets": SENSITIVITY_PRESETS,
         "academic_alignment": ACADEMIC_REFERENCES,
@@ -215,7 +215,7 @@ TOOL_DEFINITIONS: list[dict[str, Any]] = [
     },
     {
         "name": "get_benchmark_results",
-        "description": "Retrieve versioned Mobility 2035 OOXML-PEI v0.2 benchmark standings plus n=14 capture outcome breakdown.",
+        "description": "Retrieve versioned Mobility 2035 OOXML-PEI v0.2 benchmark standings plus n=15 capture outcome breakdown.",
         "inputSchema": {
             "type": "object",
             "properties": {

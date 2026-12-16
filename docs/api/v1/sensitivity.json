@@ -44,80 +44,70 @@
       "slug": "slaide",
       "balanced_v2": 80,
       "chart_priority": 72,
-      "minimalist_semantic": 78,
-      "legacy_v0_1": 90
+      "minimalist_semantic": 78
     },
     {
       "tool": "Canva",
       "slug": "canva",
       "balanced_v2": 74,
       "chart_priority": 64,
-      "minimalist_semantic": 76,
-      "legacy_v0_1": 60
+      "minimalist_semantic": 76
     },
     {
       "tool": "Manus",
       "slug": "manus-ai",
       "balanced_v2": 72,
       "chart_priority": 71,
-      "minimalist_semantic": 73,
-      "legacy_v0_1": 67
+      "minimalist_semantic": 73
     },
     {
       "tool": "Claude",
       "slug": "claude",
       "balanced_v2": 69,
       "chart_priority": 64,
-      "minimalist_semantic": 74,
-      "legacy_v0_1": 62
+      "minimalist_semantic": 74
     },
     {
       "tool": "ChatGPT",
       "slug": "chatgpt",
       "balanced_v2": 65,
       "chart_priority": 55,
-      "minimalist_semantic": 67,
-      "legacy_v0_1": 67
+      "minimalist_semantic": 67
     },
     {
       "tool": "Gamma.design",
       "slug": "gamma-design",
       "balanced_v2": 65,
       "chart_priority": 55,
-      "minimalist_semantic": 67,
-      "legacy_v0_1": 62
+      "minimalist_semantic": 67
     },
     {
       "tool": "Gamma",
       "slug": "gamma",
       "balanced_v2": 61,
       "chart_priority": 53,
-      "minimalist_semantic": 64,
-      "legacy_v0_1": 51
+      "minimalist_semantic": 64
     },
     {
       "tool": "Microsoft 365 Copilot",
       "slug": "microsoft-365-copilot",
       "balanced_v2": 47,
       "chart_priority": 41,
-      "minimalist_semantic": 53,
-      "legacy_v0_1": 43
+      "minimalist_semantic": 53
     },
     {
       "tool": "PopAI",
       "slug": "popai-pro",
       "balanced_v2": 11,
       "chart_priority": 11,
-      "minimalist_semantic": 12,
-      "legacy_v0_1": 8
+      "minimalist_semantic": 12
     },
     {
       "tool": "Control Baseline Fixture",
       "slug": "corporate-baseline",
       "balanced_v2": 61,
       "chart_priority": 56,
-      "minimalist_semantic": 63,
-      "legacy_v0_1": 52
+      "minimalist_semantic": 63
     }
   ]
 }

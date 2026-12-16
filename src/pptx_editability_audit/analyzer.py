@@ -848,37 +848,6 @@ def compute_sensitivity(report: EditabilityReport, extras: PackageExtras) -> Sen
     )
 
 
-def compute_pei_legacy_v1(report: EditabilityReport, extras: PackageExtras) -> dict[str, int]:
-    """Historical v0.1 rubric retained strictly for CHANGELOG / regression reproducibility."""
-    if report.slide_count == 0:
-        return {"non_flattening": 0, "containers": 0, "geometry_tables": 0, "packaging_fonts": 0, "chart_workbooks": 0, "total": 0}
-    n = report.slide_count
-    nf = _js_round(30 * ((n - report.likely_flattened_slides) / n))
-    containers = min(15, _js_round(15 * ((report.total_text_boxes / n) / 15.0))) + min(
-        10, _js_round(10 * ((report.total_words / n) / 120.0))
-    )
-    geom = min(15, _js_round(15 * ((report.non_text_shapes / n) / 12.0))) + (
-        5 if report.total_native_tables > 0 else 0
-    )
-    slides_with_content = sum(
-        1 for s in report.slides if s.text_boxes > 0 or s.native_tables > 0 or s.native_charts > 0
-    )
-    pkg = (
-        (5 if (report.unique_masters > 0 and report.unique_layouts > 0) else 0)
-        + min(5, _js_round(5 * (slides_with_content / n)))
-        + (5 if len(extras.embedded_fonts) >= 3 else (3 if len(extras.embedded_fonts) >= 1 else 0))
-    )
-    charts = (5 if report.total_native_charts > 0 else 0) + (5 if extras.charts_with_workbook > 0 else 0)
-    return {
-        "non_flattening": nf,
-        "containers": containers,
-        "geometry_tables": geom,
-        "packaging_fonts": pkg,
-        "chart_workbooks": charts,
-        "total": nf + containers + geom + pkg + charts,
-    }
-
-
 def report_to_dict(
     report: EditabilityReport,
     extras: PackageExtras,
@@ -892,7 +861,6 @@ def report_to_dict(
         "file_size_bytes": file_size_bytes,
         "pei": asdict(compute_pei(report, extras)),
         "sensitivity": asdict(compute_sensitivity(report, extras)),
-        "pei_legacy_v1": compute_pei_legacy_v1(report, extras),
         "report": asdict(report),
         "extras": asdict(extras),
     }

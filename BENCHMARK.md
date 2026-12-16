@@ -15,18 +15,18 @@ Standardized prompt evaluated across **15 AI presentation systems** (updated Dec
 
 `OOXML-PEI v0.2` removes raw word-count bloat bonuses and caps modular box/vector credit at `4` objects/slide so minimalist decks compete fairly:
 
-| Rank (Balanced) | Tool | **Balanced `v0.2`** | Chart-Priority (`30%` Data) | Minimalist-Semantic (`20%` Theme) | Legacy `v0.1` | Non-Flat (`30`) | Modular/Vec (`25`) | Tbl/Chart (`20`) | Theme/Reflow (`15`) | Fonts (`10`) |
-|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| **1** | **Slaide** | **`80`** | **`72`** | **`78`** | `90` | `30` | `25` | `10` (`1` tbl, `0` ch) | `5` (`0` tph, `100%` wrap) | `10` (`4` fonts) |
-| **2** | **Canva** | **`74`** | `64` | **`76`** | `60` | `29` | `25` | `0` | `10` (`0%` wrap) | `10` (`5` fonts) |
-| **3** | **Manus** | **`72`** | **`71`** | `73` | `67` | `30` | `19` | `10` (`1` `.xlsx` ch) | `7` (`56.5%` wrap) | `6` (`2` fonts) |
-| **4** | **Claude** | **`69`** | `64` | **`74`** | `62` | `30` | `19` | `5` (`4` XML ch) | **`15`** (`11/11` tph, `7.3%` wrap) | `0` |
-| **5** | **ChatGPT** | **`65`** | `55` | `67` | `67` | `30` | `25` | `0` | `10` (`0%` wrap) | `0` |
-| **6** | **Gamma.design** | **`65`** | `55` | `67` | `62` | `30` | `25` | `0` | `10` (`0%` wrap) | `0` |
-| **7** | **Gamma** | **`61`** | `53` | `64` | `51` | `30` | `15` | `0` | `6` (`76.7%` wrap) | `10` (`3` fonts) |
-| — | *Control Baseline* | *`61`* | *`56`* | *`63`* | *`52`* | *`30`* | *`11`* | *`10` (`1` tbl)* | *`10` (`0%` wrap)* | *`0`* |
-| **8** | **Microsoft 365 Copilot** | **`47`** | `41` | `53` | `43` | `30` | `7` | `0` | `10` (`0%` wrap) | `0` |
-| **9** | **PopAI (Plus)** | **`11`** | `11` | `12` | `8` | `0` (`10/10` flat) | `0` | `0` | `5` (master only) | `6` (`2` fonts) |
+| Rank (Balanced) | Tool | **Balanced `v0.2`** | Chart-Priority (`30%` Data) | Minimalist-Semantic (`20%` Theme) | Non-Flat (`30`) | Modular/Vec (`25`) | Tbl/Chart (`20`) | Theme/Reflow (`15`) | Fonts (`10`) |
+|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| **1** | **Slaide** | **`80`** | **`72`** | **`78`** | `30` | `25` | `10` (`1` tbl, `0` ch) | `5` (`0` tph, `100%` wrap) | `10` (`4` fonts) |
+| **2** | **Canva** | **`74`** | `64` | **`76`** | `29` | `25` | `0` | `10` (`0%` wrap) | `10` (`5` fonts) |
+| **3** | **Manus** | **`72`** | **`71`** | `73` | `30` | `19` | `10` (`1` `.xlsx` ch) | `7` (`56.5%` wrap) | `6` (`2` fonts) |
+| **4** | **Claude** | **`69`** | `64` | **`74`** | `30` | `19` | `5` (`4` XML ch) | **`15`** (`11/11` tph, `7.3%` wrap) | `0` |
+| **5** | **ChatGPT** | **`65`** | `55` | `67` | `30` | `25` | `0` | `10` (`0%` wrap) | `0` |
+| **6** | **Gamma.design** | **`65`** | `55` | `67` | `30` | `25` | `0` | `10` (`0%` wrap) | `0` |
+| **7** | **Gamma** | **`61`** | `53` | `64` | `30` | `15` | `0` | `6` (`76.7%` wrap) | `10` (`3` fonts) |
+| — | *Control Baseline* | *`61`* | *`56`* | *`63`* | *`30`* | *`11`* | *`10` (`1` tbl)* | *`10` (`0%` wrap)* | *`0`* |
+| **8** | **Microsoft 365 Copilot** | **`47`** | `41` | `53` | `30` | `7` | `0` | `10` (`0%` wrap) | `0` |
+| **9** | **PopAI (Plus)** | **`11`** | `11` | `12` | `0` (`10/10` flat) | `0` | `0` | `5` (master only) | `6` (`2` fonts) |
 
 ### Key Analytical Takeaways
 

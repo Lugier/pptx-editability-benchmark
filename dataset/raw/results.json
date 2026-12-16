@@ -114,7 +114,6 @@
       "pei_score": 80,
       "pei_chart_priority": 72,
       "pei_minimalist_semantic": 78,
-      "pei_legacy_v1": 90,
       "pei_non_flattening": 30,
       "pei_modular_structure": 25,
       "pei_tables_and_charts": 10,
@@ -153,7 +152,6 @@
       "pei_score": 74,
       "pei_chart_priority": 64,
       "pei_minimalist_semantic": 76,
-      "pei_legacy_v1": 60,
       "pei_non_flattening": 29,
       "pei_modular_structure": 25,
       "pei_tables_and_charts": 0,
@@ -192,7 +190,6 @@
       "pei_score": 72,
       "pei_chart_priority": 71,
       "pei_minimalist_semantic": 73,
-      "pei_legacy_v1": 67,
       "pei_non_flattening": 30,
       "pei_modular_structure": 19,
       "pei_tables_and_charts": 10,
@@ -231,7 +228,6 @@
       "pei_score": 69,
       "pei_chart_priority": 64,
       "pei_minimalist_semantic": 74,
-      "pei_legacy_v1": 62,
       "pei_non_flattening": 30,
       "pei_modular_structure": 19,
       "pei_tables_and_charts": 5,
@@ -270,7 +266,6 @@
       "pei_score": 65,
       "pei_chart_priority": 55,
       "pei_minimalist_semantic": 67,
-      "pei_legacy_v1": 67,
       "pei_non_flattening": 30,
       "pei_modular_structure": 25,
       "pei_tables_and_charts": 0,
@@ -309,7 +304,6 @@
       "pei_score": 65,
       "pei_chart_priority": 55,
       "pei_minimalist_semantic": 67,
-      "pei_legacy_v1": 62,
       "pei_non_flattening": 30,
       "pei_modular_structure": 25,
       "pei_tables_and_charts": 0,
@@ -348,7 +342,6 @@
       "pei_score": 61,
       "pei_chart_priority": 53,
       "pei_minimalist_semantic": 64,
-      "pei_legacy_v1": 51,
       "pei_non_flattening": 30,
       "pei_modular_structure": 15,
       "pei_tables_and_charts": 0,
@@ -387,7 +380,6 @@
       "pei_score": 47,
       "pei_chart_priority": 41,
       "pei_minimalist_semantic": 53,
-      "pei_legacy_v1": 43,
       "pei_non_flattening": 30,
       "pei_modular_structure": 7,
       "pei_tables_and_charts": 0,
@@ -426,7 +418,6 @@
       "pei_score": 11,
       "pei_chart_priority": 11,
       "pei_minimalist_semantic": 12,
-      "pei_legacy_v1": 8,
       "pei_non_flattening": 0,
       "pei_modular_structure": 0,
       "pei_tables_and_charts": 0,
@@ -465,7 +456,6 @@
       "pei_score": 61,
       "pei_chart_priority": 56,
       "pei_minimalist_semantic": 63,
-      "pei_legacy_v1": 52,
       "pei_non_flattening": 30,
       "pei_modular_structure": 11,
       "pei_tables_and_charts": 10,
@@ -522,14 +512,6 @@
         "balanced_v2": 80,
         "chart_priority": 72,
         "minimalist_semantic": 78
-      },
-      "pei_legacy_v1": {
-        "non_flattening": 30,
-        "containers": 25,
-        "geometry_tables": 20,
-        "packaging_fonts": 15,
-        "chart_workbooks": 0,
-        "total": 90
       },
       "report": {
         "slide_count": 13,
@@ -819,14 +801,6 @@
         "chart_priority": 64,
         "minimalist_semantic": 76
       },
-      "pei_legacy_v1": {
-        "non_flattening": 30,
-        "containers": 9,
-        "geometry_tables": 7,
-        "packaging_fonts": 14,
-        "chart_workbooks": 0,
-        "total": 60
-      },
       "report": {
         "slide_count": 7,
         "total_words": 189,
@@ -1023,14 +997,6 @@
         "balanced_v2": 72,
         "chart_priority": 71,
         "minimalist_semantic": 73
-      },
-      "pei_legacy_v1": {
-        "non_flattening": 30,
-        "containers": 12,
-        "geometry_tables": 2,
-        "packaging_fonts": 13,
-        "chart_workbooks": 10,
-        "total": 67
       },
       "report": {
         "slide_count": 10,
@@ -1273,14 +1239,6 @@
         "balanced_v2": 69,
         "chart_priority": 64,
         "minimalist_semantic": 74
-      },
-      "pei_legacy_v1": {
-        "non_flattening": 30,
-        "containers": 15,
-        "geometry_tables": 2,
-        "packaging_fonts": 10,
-        "chart_workbooks": 5,
-        "total": 62
       },
       "report": {
         "slide_count": 11,
@@ -1528,14 +1486,6 @@
         "balanced_v2": 65,
         "chart_priority": 55,
         "minimalist_semantic": 67
-      },
-      "pei_legacy_v1": {
-        "non_flattening": 30,
-        "containers": 17,
-        "geometry_tables": 10,
-        "packaging_fonts": 10,
-        "chart_workbooks": 0,
-        "total": 67
       },
       "report": {
         "slide_count": 12,
@@ -1802,14 +1752,6 @@
         "chart_priority": 41,
         "minimalist_semantic": 53
       },
-      "pei_legacy_v1": {
-        "non_flattening": 30,
-        "containers": 3,
-        "geometry_tables": 0,
-        "packaging_fonts": 10,
-        "chart_workbooks": 0,
-        "total": 43
-      },
       "report": {
         "slide_count": 8,
         "total_words": 109,
@@ -2014,14 +1956,6 @@
         "balanced_v2": 61,
         "chart_priority": 53,
         "minimalist_semantic": 64
-      },
-      "pei_legacy_v1": {
-        "non_flattening": 30,
-        "containers": 6,
-        "geometry_tables": 0,
-        "packaging_fonts": 15,
-        "chart_workbooks": 0,
-        "total": 51
       },
       "report": {
         "slide_count": 8,
@@ -2232,14 +2166,6 @@
         "chart_priority": 55,
         "minimalist_semantic": 67
       },
-      "pei_legacy_v1": {
-        "non_flattening": 30,
-        "containers": 16,
-        "geometry_tables": 6,
-        "packaging_fonts": 10,
-        "chart_workbooks": 0,
-        "total": 62
-      },
       "report": {
         "slide_count": 8,
         "total_words": 495,
@@ -2444,14 +2370,6 @@
         "balanced_v2": 11,
         "chart_priority": 11,
         "minimalist_semantic": 12
-      },
-      "pei_legacy_v1": {
-        "non_flattening": 0,
-        "containers": 0,
-        "geometry_tables": 0,
-        "packaging_fonts": 8,
-        "chart_workbooks": 0,
-        "total": 8
       },
       "report": {
         "slide_count": 10,
@@ -2688,14 +2606,6 @@
         "balanced_v2": 61,
         "chart_priority": 56,
         "minimalist_semantic": 63
-      },
-      "pei_legacy_v1": {
-        "non_flattening": 30,
-        "containers": 6,
-        "geometry_tables": 6,
-        "packaging_fonts": 10,
-        "chart_workbooks": 0,
-        "total": 52
       },
       "report": {
         "slide_count": 5,

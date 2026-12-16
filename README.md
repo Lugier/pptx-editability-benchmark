@@ -10,18 +10,18 @@ DOM-free Python & JavaScript OOXML `.pptx` editability inspector (`pptx-editabil
 
 ## Core Empirical Results (`OOXML-PEI v0.2` · `n = 15` Tested -> `9` Native `.pptx` Scored)
 
-| Rank | Tool | **Balanced (`v0.2`)** | Chart-Priority | Minimalist-Semantic | Legacy `v0.1` | Title Placeholders | `wrap="none"` | Tables / `.xlsx` Charts | Fonts |
-|---:|---|---:|---:|---:|---:|---:|---:|---|---:|
-| **1** | **Slaide** | **`80`** | **`72`** | **`78`** | `90` | `0/13` | `100.0%` | `1` tbl / `0` `.xlsx` | `4` |
-| **2** | **Canva** | **`74`** | `64` | **`76`** | `60` | `0/7` | `0.0%` | `0` tbl / `0` `.xlsx` | `5` |
-| **3** | **Manus** | **`72`** | **`71`** | `73` | `67` | `0/10` | `56.5%` | `0` tbl / `1 (1)` `.xlsx` | `2` |
-| **4** | **Claude** | **`69`** | `64` | **`74`** | `62` | **`11/11`** | `7.3%` | `0` tbl / `4 (0)` XML | `0` |
-| **5** | **ChatGPT** | **`65`** | `55` | `67` | `67` | `0/12` | `0.0%` | `0` tbl / `0` `.xlsx` | `0` |
-| **6** | **Gamma.design** | **`65`** | `55` | `67` | `62` | `0/8` | `0.0%` | `0` tbl / `0` `.xlsx` | `0` |
-| **7** | **Gamma** | **`61`** | `53` | `64` | `51` | `0/8` | `76.7%` | `0` tbl / `0` `.xlsx` | `3` |
-| — | *Control Baseline* | *`61`* | *`56`* | *`63`* | *`52`* | *`0/5`* | *`0.0%`* | *`1` tbl / `0` `.xlsx`* | *`0`* |
-| **8** | **Microsoft 365 Copilot** | **`47`** | `41` | `53` | `43` | `0/8` | `0.0%` | `0` tbl / `0` `.xlsx` | `0` |
-| **9** | **PopAI (Plus)** | **`11`** | `11` | `12` | `8` | `0/10` | `—` | `0` tbl / `0` `.xlsx` (`10` flat) | `2` |
+| Rank | Tool | **Balanced (`v0.2`)** | Chart-Priority | Minimalist-Semantic | Title Placeholders | `wrap="none"` | Tables / `.xlsx` Charts | Fonts |
+|---:|---|---:|---:|---:|---:|---:|---|---:|
+| **1** | **Slaide** | **`80`** | **`72`** | **`78`** | `0/13` | `100.0%` | `1` tbl / `0` `.xlsx` | `4` |
+| **2** | **Canva** | **`74`** | `64` | **`76`** | `0/7` | `0.0%` | `0` tbl / `0` `.xlsx` | `5` |
+| **3** | **Manus** | **`72`** | **`71`** | `73` | `0/10` | `56.5%` | `0` tbl / `1 (1)` `.xlsx` | `2` |
+| **4** | **Claude** | **`69`** | `64` | **`74`** | **`11/11`** | `7.3%` | `0` tbl / `4 (0)` XML | `0` |
+| **5** | **ChatGPT** | **`65`** | `55` | `67` | `0/12` | `0.0%` | `0` tbl / `0` `.xlsx` | `0` |
+| **6** | **Gamma.design** | **`65`** | `55` | `67` | `0/8` | `0.0%` | `0` tbl / `0` `.xlsx` | `0` |
+| **7** | **Gamma** | **`61`** | `53` | `64` | `0/8` | `76.7%` | `0` tbl / `0` `.xlsx` | `3` |
+| — | *Control Baseline* | *`61`* | *`56`* | *`63`* | *`0/5`* | *`0.0%`* | *`1` tbl / `0` `.xlsx`* | *`0`* |
+| **8** | **Microsoft 365 Copilot** | **`47`** | `41` | `53` | `0/8` | `0.0%` | `0` tbl / `0` `.xlsx` | `0` |
+| **9** | **PopAI (Plus)** | **`11`** | `11` | `12` | `0/10` | `—` | `0` tbl / `0` `.xlsx` (`10` flat) | `2` |
 
 *Of `15` AI presentation tools tested on the same Mobility 2035 prompt, `9` delivered genuine vendor `.pptx` exports (`8` with live text plus PopAI's paid Plus export via `Aspose.Slides for Java` with `10/10` flattened JPEG slides), `5` remain image-only desktop PowerPoint-for-Mac captures (`0` editable text boxes), and `1` exported `.pdf`; see [`BENCHMARK.md`](BENCHMARK.md) for the complete cohort table.*
 
@@ -43,7 +43,7 @@ DOM-free Python & JavaScript OOXML `.pptx` editability inspector (`pptx-editabil
 - [`METHODOLOGY.md`](METHODOLOGY.md) — `OOXML-PEI v0.2` specification & alignment with *SlidesGen-Bench* (`arXiv:2601.09487`), *PresentBench* (`arXiv:2603.07244`), and *SlideBench*
 - [`LIMITATIONS.md`](LIMITATIONS.md) — Sample-size scope (`n = 1` task pilot), desktop raster exclusions, and heuristic boundaries
 - [`DISCLOSURE.md`](DISCLOSURE.md) — Explicit commercial sponsorship disclosure & bias safeguards
-- [`CHANGELOG.md`](CHANGELOG.md) — Detailed delta from `v0.1.0` -> `v0.2.0`
+- [`CHANGELOG.md`](CHANGELOG.md) — Release history and benchmark cohort updates
 - [`CONTRIBUTING.md`](CONTRIBUTING.md) — Instructions for external vendor PRs & academic benchmark integration
 - [`DATA_LICENSE.md`](DATA_LICENSE.md) — Split licensing across MIT code, telemetry tables, and vendor fixtures
 - [`CITATION.cff`](CITATION.cff) — Machine-readable academic citation metadata (Zenodo DOI ready)
